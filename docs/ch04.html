@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4장. 고객 문의 답장 초안을 쓰게 하기: 도구 설계와 컨텍스트 관리</title><meta name="description" content="자연스럽게 쓴 답장 초안에서 고객의 부탁이 빠졌다면?">
+<meta property="og:title" content="4장. 고객 문의 답장 초안을 쓰게 하기: 도구 설계와 컨텍스트 관리"><meta property="og:description" content="자연스럽게 쓴 답장 초안에서 고객의 부탁이 빠졌다면?"><meta property="og:image" content="https://eminoart.github.io/ai-agent-step-by-step/assets/cover.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="ch"><div><p class="up"><a href="./">전체 차례</a></p><p class="no">4장</p><h1>고객 문의 답장 초안을 쓰게 하기: 도구 설계와 컨텍스트 관리</h1><p>자연스럽게 쓴 답장 초안에서 고객의 부탁이 빠졌다면?</p><p class="meta">약 60분 · 먼저 읽을 장 2·3장 · 키 없이 다시 보기 가능</p></div><img src="assets/ch04.jpg" alt="" width="960" height="640"></header><main><aside><div class="gain"><b>이 장에서 얻을 것</b><ul><li>잘게 나뉜 API를 업무에 맞는 도구로 묶기</li><li>모델이 다음에 할 일을 오류 메시지에 적기</li><li>긴 대화를 줄일 때 지킬 부탁을 원문으로 남기기</li></ul></div><nav class="toc"><b>따라 할 것</b><ol><li><a href="#s1">도구 15개를 업무 단위 도구 4개로 묶기</a></li><li><a href="#s2">오류에 다음에 할 일 적기</a></li><li><a href="#s3">세 구성을 재 보기</a></li><li><a href="#s4">틀린 초안을 읽고 도구 결과 고치기</a></li><li><a href="#s5">직접 써 보기: 도구가 돌려줄 내용</a></li><li><a href="#s6">지시문만 고친 구성과 견주기</a></li><li><a href="#s7">긴 대화를 줄여 넘기기</a></li></ol></nav></aside><article><section><h2>시작하기</h2><p>저장소를 받은 폴더에서 이 장의 폴더로 이동해 설치합니다. 앞 장 폴더가 없어도 됩니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>cd code/ch04
+uv sync</pre></div><p>uv 설치와 저장소 받기는 <a href="./#start">첫 화면</a>에 있습니다. 폴더 내용은 <a href="https://github.com/eminoart/ai-agent-step-by-step/tree/main/code/ch04">GitHub</a>에서 봅니다.</p></section><section id="s1"><h2><label><input type="checkbox" id="ch04-1"> <span>도구 15개를 업무 단위 도구 4개로 묶기</span></label></h2><p>주문, 상품, 배송처럼 답장에 필요한 것을 보는 사내 API를 하나씩 옮기면 도구가 15개입니다. <code>code/ch04</code>로 이동해 두 목록을 견줍니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python _steps/1-tool-lists/compare_lists.py</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>API 그대로: 도구 15개, 설명 4,354자
+...
+  list_orders(customer_id) - 고객의 주문 목록을 조회한다.
+  get_order(order_no) - 주문을 조회한다.
+  list_order_items(order_no) - 주문에 든 상품 번호, 수량, 단가를 조회한다.
+  get_product(sku) - 상품을 조회한다.
+...
+업무 단위: 도구 4개, 설명 1,210자
+  read_inquiry(없음) - 지금 답할 문의에서 고객과 상담원이 주고받은 글을 읽는다.
+  look_up_orders(order_no) - 이 고객의 주문을 상품, 배송 상태, 도착일과 함께 본다.
+  get_reply_rules(topic) - 주제에 맞는 답장 규칙의 원문을 모두 본다.
+  save_draft(body, evidence) - 답장 초안을 초안함에 저장한다. 고객에게 보내지는 않는다.</pre></div></section><section id="s2"><h2><label><input type="checkbox" id="ch04-2"> <span>오류에 다음에 할 일 적기</span></label></h2><p>주문 번호가 틀렸을 때 API 오류를 그대로 옮기면 모델은 <code>NOT_FOUND</code>만 받습니다. 위 코드는 다음에 무엇을 부르면 되는지도 적습니다. 고칠 방법을 알려 주는 오류 메시지(actionable error message)입니다. 키 없이 볼 수 있는 문의는 <code>Q-102</code>뿐이고, 나머지는 <code>--live</code>로 부릅니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python -m mulpure.tasks.inquiries Q-102</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>[모델이 요청] read_inquiry {}
+  [결과] #1 2026-12-14 고객: 오늘 오는 행주요. 문 앞 말고 경비실로 바꿔 주세요. 주문 번호 MO-26050이에요.
+[모델이 요청] look_up_orders {&#x27;order_no&#x27;: &#x27;MO-26050&#x27;}
+  [오류] 이 고객에게 MO-26050 주문은 없음. 있는 주문: MO-26004, MO-26005. order_no를 비우면 상품 이름까지 볼 수 있음
+[모델이 요청] look_up_orders {&#x27;order_no&#x27;: None}
+...
+[초안함]
+고객님, 오늘(12월 14일) 도착 예정인 빨아 쓰는 행주 10장입(주문번호 MO-26005) 건으로 문의해 주셨습니다.</pre></div></section><section id="s3"><h2><label><input type="checkbox" id="ch04-3"> <span>세 구성을 재 보기</span></label> <span class="tag">직접 고치기</span></h2><p>도구를 줄이면 더 잘 맞힐 것으로 예상했습니다. 지시문, 가림 처리, 호출 상한은 같게 두고 도구만 바꿔 비교했습니다.</p><p>쓸 수 있는 초안 비율(usable draft rate)은 과제마다 정한 사실이 모두 있고 틀린 표현이 없는 초안만 셉니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python evals/ch04_tools.py</pre></div><div class="scroll"><table>
+<thead>
+<tr>
+<th>구성</th>
+<th>쓸 수 있는 초안</th>
+<th>도구 호출</th>
+<th>입력 토큰</th>
+<th>비용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API 그대로(15개)</td>
+<td>90%(100번 중 90번, 78~99%)</td>
+<td>8.7번</td>
+<td>13,828</td>
+<td>$0.00508</td>
+</tr>
+<tr>
+<td>업무 단위(4개)</td>
+<td>86%(100번 중 86번, 73~96%)</td>
+<td>4.3번</td>
+<td>4,461</td>
+<td>$0.00188</td>
+</tr>
+<tr>
+<td>업무 단위 + 오류 메시지</td>
+<td>91%(100번 중 91번, 79~100%)</td>
+<td>4.3번</td>
+<td>4,506</td>
+<td>$0.00191</td>
+</tr>
+</tbody>
+</table></div><p>과제 20개 × 5회, <code>gemini-3.5-flash-lite</code>, 2026-12-22 실행. 괄호 안 범위는 95% 구간. 호출·토큰·비용은 실행 하나의 평균</p><p><strong>고를 것</strong>은 오류 메시지를 더한 업무 단위 구성입니다.</p><p><strong>확실한 것</strong>은 비용과 권한입니다. 이 과제 20개에서는 API 그대로보다 비용이 62% 적습니다. 토큰(token)은 모델이 글을 나눠 읽는 단위입니다. 도구 설명과 앞의 결과는 부를 때마다 다시 보내므로, 줄이면 입력도 줄어듭니다.</p><p>권한도 좁습니다. API 그대로에서는 모델이 고객 번호를 고르고 문의 상태도 바꿀 수 있었습니다. 상태를 바꾼 실행은 100번 가운데 0번이지만, 막아 둔 것은 아닙니다.</p><p>비용이 줄고 권한이 좁아진 것은 모두 도구를 업무 단위로 묶은 덕입니다. 오류 메시지는 성공률 때문에 고른 것이 아닙니다. 비용이 거의 같고, 사람이 기록을 읽을 때도 다음에 할 일이 보여서 둡니다.</p><p><strong>모르는 것</strong>은 성공률이 오르는지입니다. 업무 단위와 API 그대로의 차이는 -4%포인트, 95% 구간 -13~+4로 구분하지 못했습니다.</p><p>오류 메시지를 더한 구성은 5%포인트(+1~+10) 높았습니다. 하지만 줄어든 실패는 틀린 기한이나 빈 초안처럼 도구의 오류와 이어지지 않았습니다. 그래서 오류 메시지 덕이라고 볼 근거는 없습니다.</p></section><section id="s4"><h2><label><input type="checkbox" id="ch04-4"> <span>틀린 초안을 읽고 도구 결과 고치기</span></label></h2><p>앞의 실험 명령은 <code>_output/ch04-tools-drafts.jsonl</code>에 초안을 새로 남깁니다. <code>grep</code>이 없으면 편집기에서 <code>Q-105</code>를 찾습니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>grep &#x27;Q-105.*&quot;passed&quot;: false&#x27; _output/ch04-tools-drafts.jsonl | tail -1</pre></div></section><section id="s5"><h2><label><input type="checkbox" id="ch04-5"> <span>직접 써 보기: 도구가 돌려줄 내용</span></label> <span class="tag">직접 고치기</span></h2><p>완성본은 복사해 두고, 직접 채울 곳이 두 군데 빈 연습용 파일로 바꿉니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>cp src/mulpure/tasks/inquiries.py inquiries.done
+cp _steps/6-own-tool/inquiries.py src/mulpure/tasks/inquiries.py
+uv run pytest -q tests/test_inquiries.py</pre></div><p><code>3 failed, 14 passed</code>가 나오면 그 파일의 97행, 109행부터 채웁니다.</p><div class="src"><div class="bar"><span>python</span><button type="button">복사</button></div><pre>def memo_change(expected_on: date) -&gt; str:
+    # 직접 쓰기 1. 전날 18시를 구해 지금(mulpure.NOW)과 견준다
+    # 돌려줄 글: &quot;12월 14일 18시까지 가능&quot;, &quot;…18시에 끝나 지금은 불가&quot;
+    return &quot;&quot;
+# ...
+    found = [row for row in rows if row[&quot;topic&quot;] == topic]
+    if linked:
+        # 직접 쓰기 2. found의 글에 적힌 규칙 번호를 찾아 그 규칙도 더한다
+        pass</pre></div><p><code>mulpure.NOW</code>는 <code>datetime</code>이고, <code>rows</code>의 한 줄에는 <code>rule_id</code>와 <code>text</code>가 있습니다. 채우고 확인합니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run pytest -q tests/test_inquiries.py
+uv run python _steps/3-call-tools/call_tools.py</pre></div><p>테스트는 <code>17 passed</code>로 바뀌고, 모델이 받을 글에 <code>12월 15일 18시까지 가능</code>과 R-04가 나옵니다. 막히면 볼 답입니다.</p><div class="src"><div class="bar"><span>python</span><button type="button">복사</button></div><pre>def memo_change(expected_on: date) -&gt; str:
+    until = datetime.combine(expected_on - timedelta(days=1), time(18))
+    word = &quot;까지 가능&quot; if mulpure.NOW &lt;= until else &quot;에 끝나 지금은 불가&quot;
+    return f&quot;{until.month}월 {until.day}일 18시{word}&quot;
+# ...
+    if linked:
+        named = set(re.findall(r&quot;R-\d+&quot;, &quot; &quot;.join(r[&quot;text&quot;] for r in found)))
+        found += [r for r in rows if r[&quot;rule_id&quot;] in named and r not in found]</pre></div><p>테스트가 통과해도 글이 완성본과 한 글자라도 다르면 <code>Q-102</code> 다시 보기는 <code>MissingRecording</code>으로 멈춥니다. 마치면 되돌립니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>mv inquiries.done src/mulpure/tasks/inquiries.py</pre></div></section><section id="s6"><h2><label><input type="checkbox" id="ch04-6"> <span>지시문만 고친 구성과 견주기</span></label></h2><p>도구는 두고, 이어진 규칙을 읽고 기한을 먼저 계산하라는 두 줄만 지시문에 더해 비교했습니다. 실패를 본 뒤에 고쳤으므로, 앞의 과제 20개에 새 과제 6개를 더하고 따로도 셌습니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python evals/ch04_judged.py</pre></div></section><section id="s7"><h2><label><input type="checkbox" id="ch04-7"> <span>긴 대화를 줄여 넘기기</span></label></h2><p class='note'>이 실험은 다시 재고 있습니다. 결과가 나오면 명령과 함께 올립니다.</p></section><section id="trouble"><h2>막히면</h2><div class="scroll"><table>
+<thead>
+<tr>
+<th>증상</th>
+<th>원인</th>
+<th>해결</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>상태가 <code>repeated_call</code>로 끝남</td>
+<td>지운 결과를 모델이 다시 조회함</td>
+<td>남길 개수를 늘리거나 지우지 않습니다</td>
+</tr>
+<tr>
+<td>상태가 <code>empty_reply</code>인데 초안은 저장됨</td>
+<td>저장한 뒤 모델이 빈 답을 보냄</td>
+<td>초안함에 남은 것으로 판정합니다</td>
+</tr>
+<tr>
+<td><code>MissingRecording</code></td>
+<td>도구 설명이나 결과를 고치고 다시 보기</td>
+<td><code>--live</code></td>
+</tr>
+</tbody>
+</table></div></section><nav class="around"><a href="ch03.html">앞: 3장. 주문과 배송을 조회하게 하기: MCP 서버와 클라이언트</a><a href="ch05.html">다음: 5장. 협력사 메일을 읽고 회신 초안을 쓰게 하기: 프롬프트 인젝션 막기</a></nav></article></main>
+<footer><p>「일을 맡길 수 있는 AI 에이전트 개발」 이민호 · 이진범 지음</p><p><a href="https://github.com/eminoart/ai-agent-step-by-step">예제 저장소</a> · <a href="https://github.com/eminoart/ai-agent-step-by-step/issues">오류 알리기</a></p></footer>
+<script src="page.js"></script></body></html>

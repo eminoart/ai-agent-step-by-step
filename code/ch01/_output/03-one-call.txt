@@ -1,0 +1,3 @@
+글: ''
+요청: get_stock {'sku': 'MP-1026'}
+실행 결과: {"sku": "MP-1026", "stock": [{"warehouse": "남부 창고", "on_hand": 26, "reserved": 7, "available": 19}, {"warehouse": "매장", "on_hand": 10, "reserved": 2, "available": 8}, {"warehouse": "북부 창고", "on_hand": 70, "reserved": 8, "available": 62}], "available_total": 89}

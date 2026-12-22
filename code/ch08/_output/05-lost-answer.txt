@@ -1,0 +1,38 @@
+$ uv run python -m mulpure.tasks.purchase reset
+처음 상태로 되돌림
+
+$ uv run python -m mulpure.tasks.purchase start P-05
+[모델이 요청] list_shortages {'request_id': 'P-05'}
+  [결과] {"note": "샤워기 필터 보충", "items": [{"sku": "MP-1018", "name": "샤워기 필터", "option_name": "3개입", "unit_price": 7900, "target": 160, "order_unit": 30, "available": 56}]}
+[모델이 요청] place_order {'quantity': 120, 'sku': 'MP-1018'}
+[멈춤] needs_approval: 승인 요청 1번
+
+$ uv run python -m agentkit.approve 1 --yes --by E101
+승인 요청 1번 (purchase-P-05)
+도구: place_order
+  quantity: 120
+  sku: "MP-1018"
+정책 검사(2026-12-01판)
+  샤워기 필터 3개입, 948,000원. 협력사가 확정하면 취소할 수 없음
+남은 시간: 3시간 59분
+
+승인 기록함
+
+$ uv run python -m mulpure.tasks.purchase resume P-05 --lose MP-1018
+  [결과] {"order_no":1,"status":"접수"}
+[답]
+발주 묶음 P-05에 대한 처리가 완료되었습니다.
+
+- 상품: 샤워기 필터 (MP-1018, 3개입)
+- 목표 재고: 160, 가용 재고: 56, 부족 수량: 104
+- 발주 단위: 30 (올림 적용하여 발주 수량: 120개)
+- 발주 결과: 접수 완료 (발주 번호: 1)
+
+결론: 발주함: 모든 상품이 접수됨
+
+$ uv run python -m mulpure.tasks.purchase orders
+우리 기록
+  P-05/MP-1018: done {"order_no":1,"status":"접수"}
+협력사 기록
+  1번: MP-1018 120개 접수
+

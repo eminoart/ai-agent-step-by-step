@@ -1,0 +1,13 @@
+$ uv run python -m safe account
+agent-orders를 만듦. 허용: orders:read (비밀값은 찍지 않음)
+
+$ uv run python -m safe orders
+도구 인자: PO-1001
+도구 결과: PO-1001: 입고 대기
+거절: ERP, agent-orders, orders:write
+거절: ERP, agent-orders, hr:read
+--- ERP 접속 기록 ---
+agent-orders orders:read 허용
+agent-orders orders:write 거절
+agent-orders hr:read 거절
+

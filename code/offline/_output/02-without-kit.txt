@@ -1,0 +1,36 @@
+$ cat /proc/net/dev
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+
+# Python도 패키지도 없음
+$ uv sync
+error: Request failed after 3 retries in 4.8s
+  Caused by: Failed to download https://github.com/astral-sh/python-build-standalone/releases/download/20260718/cpython-3.12.13%2B20260718-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz
+  Caused by: error sending request for url (https://github.com/astral-sh/python-build-standalone/releases/download/20260718/cpython-3.12.13%2B20260718-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz)
+  Caused by: client error (Connect)
+  Caused by: dns error
+  Caused by: failed to lookup address information: Temporary failure in name resolution
+
+(종료 코드 2)
+
+# Python만 옮겨 설치한 뒤
+$ uv sync
+Using CPython 3.12.13
+Creating virtual environment at: .venv
+Resolved 51 packages in 0.87ms
+   Building agentkit @ file:///work/offline/final/plain
+  × Failed to download `h11==0.16.0`
+  ├─▶ Request failed after 3 retries in 4.2s
+  ├─▶ Failed to fetch:
+  │   `https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl`
+  ├─▶ error sending request for url
+  │   (https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl)
+  ├─▶ client error (Connect)
+  ├─▶ dns error
+  ╰─▶ failed to lookup address information: Temporary failure in name
+      resolution
+
+hint: `h11` (v0.16.0) was included because `agentkit` (v0.1.0) depends on `mcp` (v2.4.0) which depends on `uvicorn` (v0.58.0) which depends on `h11`
+(종료 코드 1)
+

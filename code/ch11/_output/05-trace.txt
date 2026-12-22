@@ -1,0 +1,21 @@
+# 실제로 부른 실행의 추적(gpt-6-luna, 2026-12-22). 다시 보기로 돌리면 모델 시간이 0초로 나온다
+night-N-02
+invoke_agent night-agent  4.4초
+  chat gpt-6-luna  0.5초  토큰 677/14
+       read_report {}
+  execute_tool read_report  0.0초
+      read_report {} -> {"report_id": "N-02", "received_at": "2026-12-14T01:12:00", "channel": "
+  chat gpt-6-luna  0.7초  토큰 771/32
+       get_service {"service": "결제"}
+  execute_tool get_service  0.0초
+      get_service {"service": "결제"} -> {"service": "결제", "core": true, "usual_error_percent": 0.
+  chat gpt-6-luna  1.3초  토큰 860/57
+       label_report {"service": "결제", "severity": "긴급", "sure": true}
+  execute_tool label_report  0.0초
+      label_report {"service": "결제", "severity": "긴급", "sure": true} -> {"saved": "긴급", "team": 
+  chat gpt-6-luna  0.8초  토큰 943/42
+       page_oncall {"message": "N-02 결제 핵심 기능 실패 신고, 오류율 평소 대비 102.5배로 긴급"}
+  execute_tool page_oncall  0.0초
+      page_oncall {"message": "N-02 결제 핵심 기능 실패 신고, 오류율 평소 대비 102.5배로 긴급"} -> 당직자 E104을(를) 깨움
+  chat gpt-6-luna  1.1초  토큰 1008/38
+      N-02를 결제 서비스 긴급으로 분류해 저장했고, 오류율이 평소의 102.5배라 당직자를 호출했습니다.

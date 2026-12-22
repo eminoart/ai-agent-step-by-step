@@ -1,0 +1,2 @@
+{"model": "gemma4:e4b", "recorded_on": "2026-12-22"}
+{"key": "모양#1/01-4271ff456aee3a35", "reply": {"message": {"role": "model", "calls": [{"id": "call_3v9d5sli", "name": "get_employee", "args": {"employee_id": "E105"}}], "provider": "openai", "raw": [{"arguments": "{\"employee_id\":\"E105\"}", "call_id": "call_3v9d5sli", "name": "get_employee", "type": "function_call", "id": "fc_resp_L7BR46UB5NFFQFSDSTXAH6TOJJ_0", "status": "completed"}]}, "usage": {"input": 520, "output": 20}, "model": "gemma4:e4b", "seconds": 41.41338659200028}}

@@ -1,0 +1,4 @@
+버전: Python 3.12.3, google-genai 3.12.0, mcp 2.4.0, pydantic 2.14.4
+새로 부르기: 건너뜀(--live를 붙이면 확인)
+다시 보기: gemini-3.5-flash-lite: 준비됨
+데이터베이스: products 40행, stock 120행

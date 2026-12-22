@@ -1,0 +1,51 @@
+$ uv run python connect.py
+
+[typescript] MCP 2026-07-28
+  맞는 요청: done
+    모델이 읽음: {"order_no":"MO-26004","customer_id":"C102","ordered_on":"2026-12-05","status":"취소","tracking_no":"MT-7004","total":58000}
+  남의 주문: done
+    모델이 읽음: C101의 주문 가운데 MO-26004이(가) 없음
+  빠진 인자: done
+    모델이 읽음: Input validation error: Invalid arguments for tool get_order: order_no: Invalid input: expected string, received undefined
+  서버 장애: server_error
+  답이 없음: server_error
+
+[java (옛 판)] MCP 2025-11-25
+  맞는 요청: done
+    모델이 읽음: {"order_no":"MO-26004","customer_id":"C102","ordered_on":"2026-12-05","status":"취소","tracking_no":"MT-7004","total":58000}
+  남의 주문: done
+    모델이 읽음: C101의 주문 가운데 MO-26004이(가) 없음
+  빠진 인자: done
+    모델이 읽음: Tool (get_order) input validation failed: Validation failed: JSON schema validation errors: [: required property 'order_no' not found]
+  서버 장애: server_error
+  답이 없음: server_error
+
+[java (새 판)] MCP 2026-07-28
+  맞는 요청: done
+    모델이 읽음: {"order_no":"MO-26004","customer_id":"C102","ordered_on":"2026-12-05","status":"취소","tracking_no":"MT-7004","total":58000}
+  남의 주문: done
+    모델이 읽음: C101의 주문 가운데 MO-26004이(가) 없음
+  빠진 인자: done
+    모델이 읽음: Invalid arguments: Validation failed: JSON schema validation errors: [: required property 'order_no' not found]
+  서버 장애: server_error
+  답이 없음: server_error
+
+[csharp] MCP 2026-07-28
+  맞는 요청: done
+    모델이 읽음: {"order_no": "MO-26004", "customer_id": "C102", "ordered_on": "2026-12-05", "status": "취소", "tracking_no": "MT-7004", "total": 58000}
+  남의 주문: done
+    모델이 읽음: C101의 주문 가운데 MO-26004이(가) 없음
+  빠진 인자: done
+    모델이 읽음: order_no은(는) 글자로 꼭 적어야 함
+  서버 장애: server_error
+  답이 없음: server_error
+
+[spring] MCP 2026-07-28
+  맞는 요청: done
+    모델이 읽음: {"order_no":"MO-26004","customer_id":"C102","ordered_on":"2026-12-05","status":"취소","tracking_no":"MT-7004","total":58000}
+  남의 주문: done
+    모델이 읽음: C101의 주문 가운데 MO-26004이(가) 없음
+  빠진 인자: done
+    모델이 읽음: Invalid arguments: Validation failed: JSON schema validation errors: [: required property 'order_no' not found]
+  서버 장애: server_error
+  답이 없음: server_error

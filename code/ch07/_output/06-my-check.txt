@@ -1,0 +1,8 @@
+맞는 토큰: 통과
+대상이 여럿: 이 서버의 토큰이 아님: ['http://ledger/mcp', 'http://accounts/mcp']
+장부 서버용: 이 서버의 토큰이 아님: http://ledger/mcp
+주소 앞부분만 같음: 이 서버의 토큰이 아님: http://accounts/mcp-test
+대상 없음: 이 서버의 토큰이 아님: None
+만료됨: 만료된 토큰
+조회 범위만: 범위가 모자람: access:grant
+비슷한 범위: 범위가 모자람: access:grant

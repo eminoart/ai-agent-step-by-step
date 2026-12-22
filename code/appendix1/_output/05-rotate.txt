@@ -1,0 +1,44 @@
+$ uv run python -m safe rotate --die-after 2
+(종료 코드 9)
+
+$ uv run python -m safe status
+  order-team: 끝남 (보관함)
+  stock-team: 끝남 (server/)
+  delivery-team: 바꾸는 중 (server/)
+  close-team: 할 차례 (보관함)
+
+$ uv run python -m safe rotate
+바꾼 계정 2개
+  order-team: 끝남 (보관함)
+  stock-team: 끝남 (server/)
+  delivery-team: 끝남 (server/)
+  close-team: 끝남 (보관함)
+
+$ uv run python -m safe check
+맞음 이름이 나온 계정을 모두 바꿈
+맞음 옛 비밀번호가 모두 거절됨
+맞음 새 비밀번호로는 들어가짐
+맞음 설정 파일에 비밀번호 대신 이름만 있음
+맞음 에이전트가 읽던 곳에 새 비밀값이 없음
+맞음 에이전트는 보관함을 열 수 없음
+보지 못한 것: 이름 없이 비밀번호만 적힌 계정, 메신저와 백업, 이미 누가 썼는지
+
+$ uv run python -m safe open 사람 people/vault.json
+사람: people/vault.json 열림(257자, 내용은 찍지 않음)
+
+$ uv run python -m safe open 에이전트 server/stock-team
+거절: 에이전트: server/stock-team
+(종료 코드 1)
+
+$ uv run python -m safe rotate
+바꾼 계정 0개
+  order-team: 끝남 (보관함)
+  stock-team: 끝남 (server/)
+  delivery-team: 끝남 (server/)
+  close-team: 끝남 (보관함)
+
+$ uv run python -m safe find
+shared/handover.md:4  비밀번호처럼 보이는 값
+agent/runs/leak-1.jsonl:4  비밀번호처럼 보이는 값
+바꿀 계정: order-team, stock-team, delivery-team, close-team
+

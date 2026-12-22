@@ -1,0 +1,32 @@
+[project]
+name = "agentkit"
+version = "0.1.0"
+description = "일을 맡길 수 있는 AI 에이전트 예제"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "google-genai==3.12.0",
+    # 배송 REST API를 부르는 쪽(httpx2)과 띄우는 쪽(starlette, uvicorn)
+    "httpx2==2.18.1",
+    "mcp==2.4.0",
+    "pydantic==2.14.4",
+    # 로컬 인증 서버와 토큰 확인. mcp가 이미 쓰는 것
+    "pyjwt[crypto]==2.15.1",
+    "python-dotenv==1.2.4",
+    "starlette==1.11.2",
+    "uvicorn==0.58.0",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "pytest-asyncio==1.5.0"]
+
+[build-system]
+requires = ["hatchling==1.31.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentkit", "src/mulpure"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

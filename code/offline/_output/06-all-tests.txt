@@ -1,0 +1,17 @@
+appendix1: 57 passed in 23.64s
+appendix2: 125 passed in 1.16s
+appendix3: 30 passed in 4.41s
+appendix4: 116 passed in 4.34s
+ch00: 24 passed in 0.40s
+ch01: 48 passed in 0.92s
+ch02: 66 passed in 0.98s
+ch03: 100 passed in 8.85s
+ch04: 210 passed in 9.29s
+ch05: 255 passed in 9.21s
+ch06: 205 passed in 9.93s
+ch07: 234 passed in 26.11s
+ch08: 349 passed in 83.58s (0:01:23)
+ch09: 511 passed, 1 skipped in 55.31s
+ch10: 661 passed, 1 skipped in 59.24s
+ch11: 860 passed, 1 skipped in 67.58s (0:01:07)
+ch12: 1005 passed, 2 skipped in 72.90s (0:01:12)

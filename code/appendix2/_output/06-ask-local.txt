@@ -1,0 +1,15 @@
+[모델이 요청] get_employee {'employee_id': 'E105'}
+  [결과] {"employee_id": "E105", "name": "정마루", "hired_on": "2021-02-01", "employment": "정규직", "team": "물류팀", "workplace": "물류센터", "birth_year": 1985}
+[모델이 요청] search_rules {'query': '출산 휴가'}
+  [결과] {"rules": [{"title": "HR-06 배우자 출산휴가", "line": "# HR-06 배우자 출산휴가"}, {"title": "HR-01 연차휴가", "line": "# HR-01 연차휴가"}, {"title": "HR-02 계약직과 시간제의 휴가", "line": "# HR-02 계약직과 시간제의 휴가"}, {"title": "HR-04 경
+[모델이 요청] read_rule {'rule_id': 'HR-06'}
+  [결과] # HR-06 배우자 출산휴가
+시행일 2025-01-01
+
+- 배우자가 출산하면 휴가 20일을 쓴다.
+- 출산한 날부터 120일 안에 쓴다. 세 번까지 나누어 쓴다.
+
+[답]
+결론: 20일
+
+연 규정: HR-06

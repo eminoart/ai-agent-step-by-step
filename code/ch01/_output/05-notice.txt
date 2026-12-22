@@ -1,0 +1,12 @@
+[모델이 요청] find_products {'query': '대나무 도마'}
+[실행 전] find_products {'query': '대나무 도마'}
+  [결과] {"products": [{"sku": "MP-1001", "name": "대나무 도마", "option_name": "소형 24cm", "category": "주방", "pack_size": 1, "status": "판매중"}, {"sku": "MP-1002", "name": "대나무 도마", "option_name": "중형 30cm", "categor
+[모델이 요청] get_stock {'sku': 'MP-1003'}
+[실행 전] get_stock {'sku': 'MP-1003'}
+  [결과] {"sku": "MP-1003", "stock": [{"warehouse": "남부 창고", "on_hand": 16, "reserved": 9, "available": 7}, {"warehouse": "매장", "on_hand": 19, "reserved": 0, "available": 19}, {"warehouse": "북부 창고", "on_hand":
+[답]
+대나무 도마 대형 38cm(MP-1003)의 총 가용 재고는 매장, 북부 창고, 남부 창고를 합쳐 142개입니다.
+
+재고: 142개
+
+모델 호출 3번, $0.00067

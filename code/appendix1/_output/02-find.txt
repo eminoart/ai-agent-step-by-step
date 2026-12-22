@@ -1,0 +1,7 @@
+$ uv run python -m safe find
+shared/handover.md:4  비밀번호처럼 보이는 값
+agent/.env:2  비밀번호처럼 보이는 값
+agent/mcp.json:6  비밀번호처럼 보이는 값
+agent/runs/leak-1.jsonl:4  비밀번호처럼 보이는 값
+바꿀 계정: order-team, stock-team, delivery-team, close-team
+

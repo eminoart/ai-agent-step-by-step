@@ -1,0 +1,1 @@
+{"id": "my01", "employee_id": "E105", "question": "아내가 출산했어요. 휴가 며칠 써요?", "expect": 20, "needs": ["HR-06"], "sample": "배우자 출산휴가는 20일입니다.\n결론: 20일"}

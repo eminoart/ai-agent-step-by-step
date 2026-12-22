@@ -1,0 +1,21 @@
+API 그대로: 도구 15개, 설명 4,354자
+  list_inquiries(status) - 문의 목록을 조회한다.
+  get_inquiry(inquiry_id) - 문의의 고객 번호, 제목, 상태를 조회한다.
+  update_inquiry(inquiry_id, status) - 문의의 상태를 바꾼다.
+  list_messages(inquiry_id, page) - 문의에 달린 글을 오래된 것부터 한 쪽에 10개씩 조회한다.
+  get_customer(customer_id) - 고객 정보를 조회한다.
+  list_orders(customer_id) - 고객의 주문 목록을 조회한다.
+  get_order(order_no) - 주문을 조회한다.
+  list_order_items(order_no) - 주문에 든 상품 번호, 수량, 단가를 조회한다.
+  get_product(sku) - 상품을 조회한다.
+  get_stock(sku) - 상품의 창고별 재고를 조회한다.
+  get_shipment(tracking_no) - 배송 정보를 조회한다.
+  list_rules(없음) - 답장 규칙의 번호와 제목을 조회한다.
+  get_rule(rule_id) - 답장 규칙 하나를 조회한다.
+  list_drafts(inquiry_id) - 저장된 초안을 조회한다.
+  create_draft(inquiry_id, body, evidence) - 답장 초안을 초안함에 저장한다. 고객에게 보내지는 않는다.
+업무 단위: 도구 4개, 설명 1,210자
+  read_inquiry(없음) - 지금 답할 문의에서 고객과 상담원이 주고받은 글을 읽는다.
+  look_up_orders(order_no) - 이 고객의 주문을 상품, 배송 상태, 도착일과 함께 본다.
+  get_reply_rules(topic) - 주제에 맞는 답장 규칙의 원문을 모두 본다.
+  save_draft(body, evidence) - 답장 초안을 초안함에 저장한다. 고객에게 보내지는 않는다.

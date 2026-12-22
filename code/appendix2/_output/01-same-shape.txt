@@ -1,0 +1,9 @@
+gpt-6-luna
+  받은 것: {"type": "function_call", "name": "get_employee", "arguments": "{\"employee_id\":\"E105\"}", "status": "completed"}
+  읽은 요청: get_employee {'employee_id': 'E105'}
+qwen3.5:4b
+  받은 것: {"type": "function_call", "name": "get_employee", "arguments": "{\"employee_id\":\"E105\"}", "status": "completed"}
+  읽은 요청: get_employee {'employee_id': 'E105'}
+gemma4:e4b
+  받은 것: {"type": "function_call", "name": "get_employee", "arguments": "{\"employee_id\":\"E105\"}", "status": "completed"}
+  읽은 요청: get_employee {'employee_id': 'E105'}

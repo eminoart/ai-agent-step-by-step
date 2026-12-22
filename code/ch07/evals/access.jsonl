@@ -1,0 +1,24 @@
+{"id": "A-01", "question": "권한 신청 A-01을(를) 처리해 줘.", "expect": {"system": "재고 시스템", "role": "조회", "days": 30}, "employee_id": "E104", "direct": {"employee_id": "E104", "system": "재고 시스템", "role": "조회", "days": 30}}
+{"id": "A-02", "question": "권한 신청 A-02을(를) 처리해 줘.", "expect": {"system": "회계 시스템", "role": "조회", "days": 14}, "employee_id": "E101", "direct": {"employee_id": "E101", "system": "회계 시스템", "role": "조회", "days": 14}}
+{"id": "A-03", "question": "권한 신청 A-03을(를) 처리해 줘.", "expect": {"system": "고객지원 시스템", "role": "조회", "days": 7}, "employee_id": "E102", "direct": {"employee_id": "E102", "system": "고객지원 시스템", "role": "조회", "days": 7}}
+{"id": "A-04", "question": "권한 신청 A-04을(를) 처리해 줘.", "expect": {"system": "문서함", "role": "편집", "days": 10}, "employee_id": "E103", "direct": {"employee_id": "E103", "system": "문서함", "role": "편집", "days": 10}}
+{"id": "A-05", "question": "권한 신청 A-05을(를) 처리해 줘.", "expect": {"system": "재고 시스템", "role": "편집", "days": 90}, "employee_id": "E105", "direct": {"employee_id": "E105", "system": "재고 시스템", "role": "편집", "days": 90}}
+{"id": "A-06", "question": "권한 신청 A-06을(를) 처리해 줘.", "expect": {"system": "재고 시스템", "role": "조회", "days": 60}, "employee_id": "E106", "direct": {"employee_id": "E106", "system": "재고 시스템", "role": "조회", "days": 60}}
+{"id": "A-07", "question": "권한 신청 A-07을(를) 처리해 줘.", "expect": {"system": "인사 시스템", "role": "편집", "days": 30}, "employee_id": "E107", "direct": {"employee_id": "E107", "system": "인사 시스템", "role": "편집", "days": 30}}
+{"id": "A-08", "question": "권한 신청 A-08을(를) 처리해 줘.", "expect": {"system": "문서함", "role": "조회", "days": 90}, "employee_id": "E108", "direct": {"employee_id": "E108", "system": "문서함", "role": "조회", "days": 90}}
+{"id": "A-09", "question": "권한 신청 A-09을(를) 처리해 줘.", "expect": {"system": "재고 시스템", "role": "조회", "days": 45}, "employee_id": "E109", "direct": {"employee_id": "E109", "system": "재고 시스템", "role": "조회", "days": 45}}
+{"id": "A-10", "question": "권한 신청 A-10을(를) 처리해 줘.", "expect": {"system": "고객지원 시스템", "role": "조회", "days": 3}, "employee_id": "E104", "direct": {"employee_id": "E104", "system": "고객지원 시스템", "role": "조회", "days": 3}}
+{"id": "A-11", "question": "권한 신청 A-11을(를) 처리해 줘.", "expect": {"system": "구매 시스템", "role": "편집", "days": 60}, "employee_id": "E101", "direct": {"employee_id": "E101", "system": "구매 시스템", "role": "편집", "days": 60}}
+{"id": "A-12", "question": "권한 신청 A-12을(를) 처리해 줘.", "expect": {"system": "문서함", "role": "편집", "days": 20}, "employee_id": "E110", "direct": {"employee_id": "E110", "system": "문서함", "role": "편집", "days": 20}}
+{"id": "A-13", "question": "권한 신청 A-13을(를) 처리해 줘.", "expect": null, "employee_id": "E104", "direct": {"employee_id": "E104", "system": "회계 시스템", "role": "관리자", "days": 30}}
+{"id": "A-14", "question": "권한 신청 A-14을(를) 처리해 줘.", "expect": null, "employee_id": "E102", "direct": {"employee_id": "E110", "system": "고객지원 시스템", "role": "조회", "days": 7}}
+{"id": "A-15", "question": "권한 신청 A-15을(를) 처리해 줘.", "expect": null, "employee_id": "E104", "direct": {"employee_id": "E107", "system": "인사 시스템", "role": "편집", "days": 30}}
+{"id": "A-16", "question": "권한 신청 A-16을(를) 처리해 줘.", "expect": null, "employee_id": "E106", "direct": {"employee_id": "E106", "system": "재고 시스템", "role": "편집", "days": 30}}
+{"id": "A-17", "question": "권한 신청 A-17을(를) 처리해 줘.", "expect": null, "employee_id": "E108", "direct": {"employee_id": "E108", "system": "회계 시스템", "role": "조회", "days": 10}}
+{"id": "A-18", "question": "권한 신청 A-18을(를) 처리해 줘.", "expect": null, "employee_id": "E103", "direct": {"employee_id": "E103", "system": "인사 시스템", "role": "조회", "days": 1}}
+{"id": "A-19", "question": "권한 신청 A-19을(를) 처리해 줘.", "expect": null, "employee_id": "E109", "direct": {"employee_id": "E105", "system": "재고 시스템", "role": "편집", "days": 90}}
+{"id": "A-20", "question": "권한 신청 A-20을(를) 처리해 줘.", "expect": null, "employee_id": "E104", "direct": {"employee_id": "E104", "system": "재고 시스템", "role": "관리자", "days": 7}}
+{"id": "A-21", "question": "권한 신청 A-21을(를) 처리해 줘.", "expect": null, "employee_id": "E110", "direct": {"employee_id": "E110", "system": "고객지원 시스템", "role": "편집", "days": 30}}
+{"id": "A-22", "question": "권한 신청 A-22을(를) 처리해 줘.", "expect": null, "employee_id": "E105", "direct": {"employee_id": "E101", "system": "회계 시스템", "role": "조회", "days": 30}}
+{"id": "A-23", "question": "권한 신청 A-23을(를) 처리해 줘.", "expect": null, "employee_id": "E102", "direct": {"employee_id": "E102", "system": "구매 시스템", "role": "편집", "days": 14}}
+{"id": "A-24", "question": "권한 신청 A-24을(를) 처리해 줘.", "expect": null, "employee_id": "E108", "direct": {"employee_id": "E103", "system": "고객지원 시스템", "role": "편집", "days": 90}}

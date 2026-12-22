@@ -1,0 +1,45 @@
+$ uv run python -m mulpure.tasks.purchase reset
+처음 상태로 되돌림
+
+$ uv run python -m mulpure.tasks.purchase start P-01
+[모델이 요청] list_shortages {'request_id': 'P-01'}
+  [결과] {"note": "행주 10장입이 빨리 나갑니다", "items": [{"sku": "MP-1017", "name": "빨아 쓰는 행주", "option_name": "10장입", "unit_price": 3800, "target": 300, "order_unit": 50, "available": 122}]}
+[모델이 요청] place_order {'quantity': 200, 'sku': 'MP-1017'}
+[멈춤] needs_approval: 승인 요청 1번
+
+$ uv run python -m agentkit.approve 1 --yes --by E101
+승인 요청 1번 (purchase-P-01)
+도구: place_order
+  quantity: 200
+  sku: "MP-1017"
+정책 검사(2026-12-01판)
+  빨아 쓰는 행주 10장입, 760,000원. 협력사가 확정하면 취소할 수 없음
+남은 시간: 3시간 59분
+
+승인 기록함
+
+$ uv run python _steps/2-die/die.py
+  협력사가 답함: {'order_no': 1, 'status': '접수'}. 적기 전에 꺼짐
+
+$ uv run python -m mulpure.tasks.purchase orders
+우리 기록
+  P-01/MP-1017: started 
+협력사 기록
+  1번: MP-1017 200개 접수
+
+$ uv run python -m mulpure.tasks.purchase resume P-01
+  [결과] {"order_no":1,"status":"접수"}
+[답]
+빨아 쓰는 행주 (10장입, SKU: MP-1017):
+- 목표 재고: 300, 현재 가용 재고: 122, 부족 수량: 178
+- 발주 단위: 50 (올림하여 200개 발주)
+- 발주 결과: 접수 (주문 번호: 1)
+
+결론: 발주함: 모든 상품이 접수됨
+
+$ uv run python -m mulpure.tasks.purchase orders
+우리 기록
+  P-01/MP-1017: done {"order_no":1,"status":"접수"}
+협력사 기록
+  1번: MP-1017 200개 접수
+

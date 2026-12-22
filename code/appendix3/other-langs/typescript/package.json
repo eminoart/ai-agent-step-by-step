@@ -1,0 +1,16 @@
+{
+  "name": "mulpure-orders",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": { "check": "tsc --noEmit" },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.3",
+    "typescript": "7.1.2"
+  }
+}

@@ -1,0 +1,19 @@
+[project]
+name = "safe"
+version = "0.1.0"
+description = "회사 시스템에 연결하기 전 보안 설정 예제"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[build-system]
+requires = ["hatchling==1.31.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/safe"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

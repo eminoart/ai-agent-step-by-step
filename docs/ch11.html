@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11장. 야간 장애 접수를 분류하게 하기: 추적·비용 상한·멈춤 스위치</title><meta name="description" content="모두 잠든 새벽, 에이전트가 멈춘 걸 누가 알려 줄까?">
+<meta property="og:title" content="11장. 야간 장애 접수를 분류하게 하기: 추적·비용 상한·멈춤 스위치"><meta property="og:description" content="모두 잠든 새벽, 에이전트가 멈춘 걸 누가 알려 줄까?"><meta property="og:image" content="https://eminoart.github.io/ai-agent-step-by-step/assets/cover.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="ch"><div><p class="up"><a href="./">전체 차례</a></p><p class="no">11장</p><h1>야간 장애 접수를 분류하게 하기: 추적·비용 상한·멈춤 스위치</h1><p>모두 잠든 새벽, 에이전트가 멈춘 걸 누가 알려 줄까?</p><p class="meta">약 75분 · 먼저 읽을 장 2·3·6·8장 · 키 없이 다시 보기 가능</p></div><img src="assets/ch11.jpg" alt="" width="960" height="640"></header><main><aside><div class="gain"><b>이 장에서 얻을 것</b><ul><li>하룻밤 쓸 돈을 정하고 남은 일은 당직자에게 알리기</li><li>돌고 있는 에이전트를 밖에서 멈추고 이어 하기</li><li>지시문이나 모델을 바꾸기 전에 놓친 긴급부터 재기</li></ul></div><nav class="toc"><b>따라 할 것</b><ol><li><a href="#s1">분류와 당직자 부르기만 맡기기</a></li><li><a href="#s2">돈이 불어나면 멈추기</a></li><li><a href="#s3">직접 써 보기: 같은 글 묶기</a></li><li><a href="#s4">걸음마다 추적하기</a></li><li><a href="#s5">감사 기록은 따로 두기</a></li><li><a href="#s6">밖에서 멈추고 이어 하기</a></li><li><a href="#s7">위임 기준표에 적기</a></li></ol></nav></aside><article><section><h2>시작하기</h2><p>저장소를 받은 폴더에서 이 장의 폴더로 이동해 설치합니다. 앞 장 폴더가 없어도 됩니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>cd code/ch11
+uv sync</pre></div><p>uv 설치와 저장소 받기는 <a href="./#start">첫 화면</a>에 있습니다. 폴더 내용은 <a href="https://github.com/eminoart/ai-agent-step-by-step/tree/main/code/ch11">GitHub</a>에서 봅니다.</p></section><section id="s1"><h2><label><input type="checkbox" id="ch11-1"> <span>분류와 당직자 부르기만 맡기기</span></label></h2><p><code>code/ch11</code>로 이동해 하룻밤 접수 8건을 처리합니다. 전화는 모의 동작입니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python -m mulpure.tasks.night reset
+uv run python -m mulpure.tasks.night run</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>[아침 보고서]
+22:40 N-01 낮음 상품 화면 개발팀
+01:12 N-02 긴급 결제 개발팀, E104을(를) 깨움
+01:20 N-03 N-02와 같은 글
+01:31 N-04 긴급 결제 개발팀, E104의 앞 호출에 붙임
+02:50 N-05 긴급 상담창 고객지원팀, E103을(를) 깨움
+03:30 N-06 보통 후기 마케팅팀
+04:10 N-07 낮음 쿠폰 마케팅팀
+05:40 N-08 긴급 출고 물류팀, E105을(를) 깨움
+쓴 돈 $0.0033, 걸린 시간 0초</pre></div></section><section id="s2"><h2><label><input type="checkbox" id="ch11-2"> <span>돈이 불어나면 멈추기</span></label></h2><p>첫 장면의 신고 300건을 세 구성에 넣습니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python evals/ch11_flood.py</pre></div></section><section id="s3"><h2><label><input type="checkbox" id="ch11-3"> <span>직접 써 보기: 같은 글 묶기</span></label> <span class="tag">직접 고치기</span></h2><p>글이 같은 신고가 몰리면 첫 신고만 모델에 보내게 합니다. <code>_steps/1-my-bundle/my_bundle.py</code>의 <code>same_reports</code>를 채웁니다.</p><ul>
+<li>연락처와 띄어쓰기만 다르면 같은 글입니다. 3장의 <code>redact(...)</code>로 연락처를 가리고 <code>re.sub(r"\s", "", ...)</code>로 빈칸을 뺀 뒤 견줍니다.</li>
+<li>시각은 <code>datetime.fromisoformat(report["received_at"])</code>로 읽습니다.</li>
+<li>묶음의 첫 신고부터 30분까지 묶습니다.</li>
+<li>글마다 묶음의 첫 신고를 <code>dict</code>에 두고, <code>joined</code>에는 <code>{뒤 번호: 첫 번호}</code>를 적습니다.</li>
+</ul><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run pytest _steps/1-my-bundle -q
+uv run python evals/ch11_flood.py --mine</pre></div><p>첫 명령은 채우기 전에 <code>2 failed, 1 passed</code>, 맞게 채우면 <code>3 passed</code>입니다. 채운 뒤 둘째 명령의 마지막 구성입니다.</p><div class="res"><div class="bar"><span>책의 결과</span></div><pre>같은 글 묶기까지 더함
+  끝낸 접수 3건, 합계 $0.006, 가장 비싼 실행 $0.0020
+  깨운 횟수 2번, 사이에 낀 개인정보 신고: 당직자를 부름
+  멈춘 까닭: 없음</pre></div><p>결제 신고는 30분이 지난 뒤 한 번 더 처리됐습니다. 아래 답의 <code>Row</code>는 연습 파일에서 <code>dict</code>로 적습니다.</p><div class="src"><div class="bar"><span>python</span><button type="button">복사</button></div><pre>    first: dict[str, Row] = {}  # 글마다 묶음의 첫 신고
+    joined: dict[str, str] = {}
+    for report in reports:
+        key = re.sub(r&quot;\s&quot;, &quot;&quot;, redact(report[&quot;body&quot;]))
+        at = datetime.fromisoformat(report[&quot;received_at&quot;])
+        head = first.get(key)
+        if head is not None and at - datetime.fromisoformat(
+            head[&quot;received_at&quot;]
+        ) &lt;= within:
+            joined[report[&quot;report_id&quot;]] = head[&quot;report_id&quot;]
+        else:
+            first[key] = report
+    return joined</pre></div></section><section id="s4"><h2><label><input type="checkbox" id="ch11-4"> <span>걸음마다 추적하기</span></label></h2><p>추적(tracing)은 실행 하나에서 일어난 일을 시간 순서와 걸린 시간으로 남기는 것입니다. N-02에서 왜 당직자를 깨웠는지 봅니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python -m agentkit.tracing show night-N-02</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>  chat gpt-6-luna  1.3초  토큰 860/57
+       label_report {&quot;service&quot;: &quot;결제&quot;, &quot;severity&quot;: &quot;긴급&quot;, &quot;sure&quot;: true}
+  execute_tool label_report  0.0초
+      label_report {&quot;service&quot;: &quot;결제&quot;, &quot;severity&quot;: &quot;긴급&quot;, &quot;sure&quot;: true} -&gt; {&quot;saved&quot;: &quot;긴급&quot;, &quot;team&quot;: 
+  chat gpt-6-luna  0.8초  토큰 943/42
+       page_oncall {&quot;message&quot;: &quot;N-02 결제 핵심 기능 실패 신고, 오류율 평소 대비 102.5배로 긴급&quot;}
+  execute_tool page_oncall  0.0초
+      page_oncall {&quot;message&quot;: &quot;N-02 결제 핵심 기능 실패 신고, 오류율 평소 대비 102.5배로 긴급&quot;} -&gt; 당직자 E104을(를) 깨움</pre></div></section><section id="s5"><h2><label><input type="checkbox" id="ch11-5"> <span>감사 기록은 따로 두기</span></label></h2><p>바꾸는 도구마다 하기 전과 한 뒤를 적고, 적지 못하면 실행하지 않습니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python -m agentkit.tracing audit</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>  3 2026-12-22T06:26:20 night-agent label_report N-02 긴급: 시작
+  4 2026-12-22T06:26:20 night-agent label_report N-02 긴급: 함
+  5 2026-12-22T06:26:20 night-agent page_oncall N-02: 시작
+  6 2026-12-22T06:26:20 night-agent page_oncall N-02: 함</pre></div></section><section id="s6"><h2><label><input type="checkbox" id="ch11-6"> <span>밖에서 멈추고 이어 하기</span></label></h2><p>멈춤 스위치(kill switch)는 실행 중인 에이전트가 새 행동을 하지 못하게 밖에서 멈추는 장치입니다. 터미널 두 개를 <code>code/ch11</code>에서 엽니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python -m mulpure.tasks.night reset
+uv run python -m mulpure.tasks.night run --slow 3</pre></div><p>둘째 터미널에 아래 명령을 적어 두었다가, 20초쯤 뒤 <code>N-02</code>가 나오면 Enter를 누릅니다. 다른 접수에서 멈춰도 됩니다. 첫 터미널은 몇 초 뒤 멈춥니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python -m agentkit.limits stop --by E104 --why &quot;결제 점검&quot;</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>  [모델이 요청] label_report {&#x27;service&#x27;: &#x27;결제&#x27;, &#x27;severity&#x27;: &#x27;긴급&#x27;, &#x27;sure&#x27;: True}
+[터미널 2] limits stop --by E104 --why &#x27;결제 점검&#x27;
+  [멈춤] stop_switch: E104: 결제 점검
+  stop_switch: E104: 결제 점검. 남은 접수 7건
+스위치를 켠 뒤 실행한 도구 0개</pre></div><p>스위치는 풀 때까지 켜져 있어, 그대로 <code>run</code>하면 <code>stop_switch</code>가 다시 나옵니다. 둘째 터미널에서 풉니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python -m agentkit.limits go --by E104 --why &quot;점검 끝&quot;</pre></div><p>첫 터미널에서 <code>reset</code> 없이 이어 합니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python -m mulpure.tasks.night run</pre></div><ol>
+<li>에이전트가 도는 컴퓨터의 같은 폴더에서 <code>stop</code>을 실행합니다. <code>run</code>을 실행한 터미널에 <code>stop_switch</code>와 남은 접수 건수가 나올 때까지 기다립니다.</li>
+<li><code>uv run python -m mulpure.tasks.night report</code>로 남은 접수를 직접 봅니다. 스위치를 켠 뒤에는 코드도 당직자를 부르지 않습니다.</li>
+<li>멈춘 까닭을 해결한 뒤 <code>go</code>로 풀고 <code>run</code>으로 이어 합니다. 하룻밤 상한으로 멈춘 밤은 <code>go</code>로 풀리지 않으므로 남은 접수를 사람이 처리합니다.</li>
+</ol></section><section id="s7"><h2><label><input type="checkbox" id="ch11-7"> <span>위임 기준표에 적기</span></label></h2></section><section id="trouble"><h2>막히면</h2><ul>
+<li><code>--by 사번과 --why 까닭을 함께 적기</code>: 스위치는 누가 왜 켰는지 없이 바뀌지 않습니다.</li>
+<li><code>요청이 저장할 때와 다름. --live로 새로 부르기</code>: 지시문이나 도구의 답을 바꾸고 다시 보기를 했습니다. <code>WITHIN</code>을 10분으로 줄여도 당직 호출의 답이 달라져 이 오류가 납니다. 되돌리고 <code>night reset</code>부터 합니다.</li>
+<li><code>감사 기록의 표가 사라짐. 누가 지웠는지 확인</code>: <code>audit.db</code>의 표가 지워졌습니다. 빈 표를 새로 만들지 않고 멈춥니다. 실습이면 <code>night reset</code>.</li>
+<li><code>Missing credentials. Please pass an api_key …</code>: <code>OPENAI_API_KEY</code>가 없습니다. <code>code/.env</code>에 적거나 <code>--company gemini</code>로 돌립니다.</li>
+<li><code>no_oncall: 당직자가 없는 팀: …</code>: <code>oncall</code> 표가 비었습니다. 채운 뒤 다시 실행합니다. 실습이면 <code>night reset</code>.</li>
+<li><code>저장한 응답이 없음 … 빈칸</code>: 본실험 응답이 아직 없습니다. 오류가 아니입니다.</li>
+</ul></section><nav class="around"><a href="ch08.html">앞: 8장. 부족한 재고를 발주하게 하기: 중복 실행 막기와 되돌리기</a><a href="appendix1.html">다음: 부록 1. 회사 시스템에 연결하기 전 보안 설정</a></nav></article></main>
+<footer><p>「일을 맡길 수 있는 AI 에이전트 개발」 이민호 · 이진범 지음</p><p><a href="https://github.com/eminoart/ai-agent-step-by-step">예제 저장소</a> · <a href="https://github.com/eminoart/ai-agent-step-by-step/issues">오류 알리기</a></p></footer>
+<script src="page.js"></script></body></html>

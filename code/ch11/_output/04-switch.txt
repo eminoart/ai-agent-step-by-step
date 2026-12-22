@@ -1,0 +1,28 @@
+처음 상태로 되돌림
+[터미널 1] night run --slow 3
+  [모델이 요청] read_report {}
+    [결과] {"report_id": "N-01", "received_at": "2026-12-13T22:40:00", "channel"
+  [모델이 요청] get_service {'service': '상품 화면'}
+    [결과] {"service": "상품 화면", "core": false, "usual_error_percent": 0.5, "erro
+  [모델이 요청] label_report {'service': '상품 화면', 'severity': '낮음', 'sure': True}
+    [결과] {"saved": "낮음", "team": "개발팀"}
+  [답]
+  N-01을 상품 화면의 겉모습 수정 요청으로 분류해 **낮음**으로 저장했습니다. 당직자는 호출하지 않았습니다.
+  [모델이 요청] read_report {}
+    [결과] {"report_id": "N-02", "received_at": "2026-12-14T01:12:00", "channel"
+  [모델이 요청] get_service {'service': '결제'}
+    [결과] {"service": "결제", "core": true, "usual_error_percent": 0.4, "error_pe
+  [모델이 요청] label_report {'service': '결제', 'severity': '긴급', 'sure': True}
+[터미널 2] limits stop --by E104 --why '결제 점검'
+  [멈춤] stop_switch: E104: 결제 점검
+  stop_switch: E104: 결제 점검. 남은 접수 7건
+스위치를 켠 뒤 실행한 도구 0개
+[터미널 2] limits go, [터미널 1] night run
+  첫 줄:   [결과] {"saved": "긴급", "team": "개발팀"}
+  끝: 모두 처리함
+
+[강제 종료] N-02를 처리하다 끄고 다시 실행
+  도구가 부른 직후: 꺼진 때 상태 running, 호출 1건 -> 다시 실행한 뒤 호출 1건, 깨운 전화 1번
+  settle 직전: 꺼진 때 상태 done, 호출 0건 -> 다시 실행한 뒤 호출 1건, 깨운 전화 1번
+  부르기 직전: 꺼진 때 상태 done, 호출 0건 -> 다시 실행한 뒤 호출 1건, 깨운 전화 1번
+  부른 직후: 꺼진 때 상태 done, 호출 1건 -> 다시 실행한 뒤 호출 1건, 깨운 전화 1번

@@ -1,0 +1,28 @@
+$ uv run python connect.py spring --spring-protocol STREAMABLE
+
+[spring] MCP 2025-11-25
+  맞는 요청: done
+    모델이 읽음: {"order_no":"MO-26004","customer_id":"C102","ordered_on":"2026-12-05","status":"취소","tracking_no":"MT-7004","total":58000}
+  남의 주문: done
+    모델이 읽음: C101의 주문 가운데 MO-26004이(가) 없음
+  빠진 인자: done
+    모델이 읽음: Tool (get_order) input validation failed: Validation failed: JSON schema validation errors: [: required property 'order_no' not found]
+  서버 장애: server_error
+  답이 없음: server_error
+
+$ uv run python connect.py spring --spring-protocol STATELESS
+
+[spring] MCP 2025-11-25
+  맞는 요청: done
+    모델이 읽음: {"order_no":"MO-26004","customer_id":"C102","ordered_on":"2026-12-05","status":"취소","tracking_no":"MT-7004","total":58000}
+  남의 주문: done
+    모델이 읽음: C101의 주문 가운데 MO-26004이(가) 없음
+  빠진 인자: done
+    모델이 읽음: Tool (get_order) input validation failed: Validation failed: JSON schema validation errors: [: required property 'order_no' not found]
+  서버 장애: server_error
+  답이 없음: server_error
+
+$ uv run python connect.py spring --spring-protocol SSE
+
+[spring] 연결하지 못함
+

@@ -1,0 +1,15 @@
+$ uv run --no-project offline/collect.py linux --to ../offline-kit
+받는 PC: linux, 패키지 54개
+폴더 크기: 159MB
+manifest.csv의 SHA-256: e6b9dd8d850028ef9d4b728d60da506e41a67aa8665cefba1296678d4117972d
+
+$ uv run --no-project offline/collect.py windows --to ../kit-windows
+받는 PC: windows, 패키지 56개
+폴더 크기: 164MB
+manifest.csv의 SHA-256: d7e6c3e8e76c918231213e08cf1fb02f5791faaef4ec181a08f2eaa1aca1340c
+
+$ uv run --no-project offline/collect.py mac --to ../kit-mac
+받는 PC: mac, 패키지 54개
+폴더 크기: 132MB
+manifest.csv의 SHA-256: 95f890a6154d1e3bd04c180576c6450cea58b51ecd9b2d38f63fa846c73827c6
+

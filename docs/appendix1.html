@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>부록 1. 회사 시스템에 연결하기 전 보안 설정</title><meta name="description" content="회사 시스템에 연결하기 전에 무엇부터 잠가야 할까?">
+<meta property="og:title" content="부록 1. 회사 시스템에 연결하기 전 보안 설정"><meta property="og:description" content="회사 시스템에 연결하기 전에 무엇부터 잠가야 할까?"><meta property="og:image" content="https://eminoart.github.io/ai-agent-step-by-step/assets/cover.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="ch"><div><p class="up"><a href="./">전체 차례</a></p><p class="no">부록 1</p><h1>회사 시스템에 연결하기 전 보안 설정</h1><p>회사 시스템에 연결하기 전에 무엇부터 잠가야 할까?</p><p class="meta"></p></div><img src="assets/appendix1.jpg" alt="" width="960" height="640"></header><main><aside><div class="gain"><b>이 장에서 얻을 것</b><ul><li>에이전트 전용 계정을 만들고 권한 줄이기</li><li>비밀번호와 키가 새지 않게 보관하고 바꾸기</li><li>연결 전 점검표를 우리 회사 값으로 채우기</li></ul></div><nav class="toc"><b>따라 할 것</b><ol><li><a href="#s1">먼저 실행하기</a></li><li><a href="#s2">적힌 곳을 찾고 바꿀 계정 고르기</a></li><li><a href="#s3">사람만 쓰는 공간을 먼저 나누기</a></li><li><a href="#s4">에이전트 전용 계정에 조회만 허용하기</a></li><li><a href="#s5">한꺼번에 바꾸고 옛 비밀번호가 거절되는지 보기</a></li><li><a href="#s6">순서를 바꾸면 새 비밀번호도 새는 것 보기</a></li><li><a href="#s7">직접 써 보기: 다시 바꿔야 할 계정 고르기</a></li></ol></nav></aside><article><section><h2>시작하기</h2><p>저장소를 받은 폴더에서 이 장의 폴더로 이동해 설치합니다. 앞 장 폴더가 없어도 됩니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>cd code/appendix1
+uv sync</pre></div><p>uv 설치와 저장소 받기는 <a href="./#start">첫 화면</a>에 있습니다. 폴더 내용은 <a href="https://github.com/eminoart/ai-agent-step-by-step/tree/main/code/appendix1">GitHub</a>에서 봅니다.</p></section><section id="s1"><h2><label><input type="checkbox" id="appendix1-1"> <span>먼저 실행하기</span></label></h2><p>회사, 계정, 비밀번호, 옛 ERP는 지어낸 것이고, 모델의 답도 정해 둔 글입니다. <code>code/appendix1</code>에서 시작합니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv sync
+uv run python -m safe reset
+uv run python -m safe leak</pre></div></section><section id="s2"><h2><label><input type="checkbox" id="appendix1-2"> <span>적힌 곳을 찾고 바꿀 계정 고르기</span></label></h2><p>찾는 동안에도 문서를 읽으므로, 돌고 있는 에이전트는 먼저 멈춥니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python -m safe find</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>shared/handover.md:4  비밀번호처럼 보이는 값
+agent/.env:2  비밀번호처럼 보이는 값
+agent/mcp.json:6  비밀번호처럼 보이는 값
+agent/runs/leak-1.jsonl:4  비밀번호처럼 보이는 값
+바꿀 계정: order-team, stock-team, delivery-team, close-team</pre></div></section><section id="s3"><h2><label><input type="checkbox" id="appendix1-3"> <span>사람만 쓰는 공간을 먼저 나누기</span></label></h2><p>지금 <code>rotate</code>를 실행하면 <code>거절: 에이전트가 보관함을 읽을 수 있음. split 먼저</code>가 나옵니다. 새 비밀번호를 적을 곳이 아직 에이전트도 읽는 공유 폴더뿐이기 때문입니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python -m safe split
+uv run python -m safe open 에이전트 people/vault.json
+uv run python -m safe open 에이전트 shared/handover.md</pre></div></section><section id="s4"><h2><label><input type="checkbox" id="appendix1-4"> <span>에이전트 전용 계정에 조회만 허용하기</span></label></h2><p>사람의 계정을 에이전트와 함께 쓰면 권한도 넘어가고, 기록에서 누가 한 일인지 가를 수 없습니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python -m safe account
+uv run python -m safe orders</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>도구 인자: PO-1001
+도구 결과: PO-1001: 입고 대기
+거절: ERP, agent-orders, orders:write
+거절: ERP, agent-orders, hr:read
+--- ERP 접속 기록 ---
+agent-orders orders:read 허용
+agent-orders orders:write 거절
+agent-orders hr:read 거절</pre></div></section><section id="s5"><h2><label><input type="checkbox" id="appendix1-5"> <span>한꺼번에 바꾸고 옛 비밀번호가 거절되는지 보기</span></label> <span class="tag">직접 고치기</span></h2><p>바꾸는 도중에 꺼질 수 있으므로, 세 번째 계정에서 일부러 꺼 봅니다. 첫 명령은 아무 글 없이 끝나도 정상입니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python -m safe rotate --die-after 2
+uv run python -m safe status
+uv run python -m safe rotate
+uv run python -m safe check</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>  order-team: 끝남 (보관함)
+  stock-team: 끝남 (server/)
+  delivery-team: 바꾸는 중 (server/)
+  close-team: 할 차례 (보관함)
+...
+바꾼 계정 2개
+...
+맞음 이름이 나온 계정을 모두 바꿈
+맞음 옛 비밀번호가 모두 거절됨
+맞음 새 비밀번호로는 들어가짐
+맞음 설정 파일에 비밀번호 대신 이름만 있음
+맞음 에이전트가 읽던 곳에 새 비밀값이 없음
+맞음 에이전트는 보관함을 열 수 없음
+보지 못한 것: 이름 없이 비밀번호만 적힌 계정, 메신저와 백업, 이미 누가 썼는지</pre></div><p><code>check</code>는 정해 둔 여섯 가지만 보므로, 모두 맞아도 안전하다는 뜻은 아닙니다. 이미 누가 썼는지는 ERP의 접속 기록에서 찾습니다.</p><p>사람이 쓰는 계정의 새 비밀번호는 보관함에, 연동 프로그램이 쓰는 두 계정의 것은 <code>server/</code>에 들어갑니다. <code>mcp.json</code>과 <code>.env</code>에는 이름만 남습니다.</p><div class="src"><div class="bar"><span>python</span><button type="button">복사</button></div><pre>        if item[&quot;state&quot;] == &quot;할 차례&quot;:
+            # ERP보다 먼저 적는다. 바꾼 뒤 꺼져도 새 값을 잃지 않는다
+            write_new(name, item)
+            item[&quot;state&quot;] = &quot;바꾸는 중&quot;
+            save_vault(vault)
+        # 꺼지기 전에 이미 바뀌었으면 다시 넣지 않는다
+        password = new_password(name, item)
+        if not erp.login(name, password):
+            erp.set_account(name, password)
+        if changed == die_after:
+            os._exit(9)  # 실습용: ERP는 바꾸고 표시는 못 한 채 꺼진다
+        item[&quot;state&quot;] = &quot;끝남&quot;
+        save_vault(vault)</pre></div><p>새 비밀번호를 먼저 적고 ERP를 바꿉니다. 거꾸로 하면 바꾼 직후 꺼졌을 때 새 비밀번호를 아무도 모릅니다. 다시 실행하면 적어 둔 값으로 먼저 로그인해 보고, 안 될 때만 그 값을 넣습니다. 최근에 쓴 비밀번호를 막는 시스템은 같은 값을 또 넣으면 거절하기 때문입니다.</p><p>에이전트에 맡기면 새 비밀번호를 모두 보게 되므로, 실제로는 시스템 관리자가 자기 컴퓨터에서 아래 순서로 바꿉니다.</p><ol>
+<li>바꿀 계정을 쓰는 프로그램을 적습니다. ERP의 접속 기록에서 계정마다 어느 컴퓨터가 접속했는지 봅니다. 기록이 없으면 담당자에게 묻습니다.</li>
+<li>그 계정을 쓰는 사람들에게 바꾸는 시각과 새 비밀번호를 볼 보관함을 알립니다. 공용 계정이 하나뿐이면 바꾸는 순간 모두 못 들어갑니다. 새 비밀번호는 메신저나 메일로 보내지 않습니다.</li>
+<li>프로그램과 예약 작업을 멈춥니다. 옛 비밀번호로 계속 접속하면 계정이 잠겨 사람도 못 들어갈 수 있습니다.</li>
+<li>비밀번호를 바꾸고 새 값으로 들어가지는지 확인합니다. 관리자 계정은 마지막에 바꿉니다. 프로그램용 공간에도 새 값을 넣은 뒤 프로그램을 다시 켭니다.</li>
+<li>로그인된 화면과 발급된 인증 토큰도 끊습니다. 비밀번호를 바꿔도 살아 있을 수 있습니다.</li>
+<li>문서의 옛 비밀번호를 지우고, 보관함의 항목 이름만 적습니다. 아무도 쓰지 않는 계정은 없앱니다.</li>
+</ol><p>미국 NIST의 2025년 지침은 정기 변경은 요구하지 말고, 유출됐다는 증거가 있으면 바꾸게 하라고 합니다. 읽을 수 있던 계정까지 모두 바꾸는 것은 이보다 넓은 이 책의 기준입니다.</p></section><section id="s6"><h2><label><input type="checkbox" id="appendix1-6"> <span>순서를 바꾸면 새 비밀번호도 새는 것 보기</span></label> <span class="tag">직접 고치기</span></h2><p>임시 폴더에서, 공간을 나누지 않고 비밀번호부터 바꿔 봅니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python -m safe wrong-order</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>공간을 나누기 전에 바꿈. 새 비밀번호를 적은 곳: shared/vault.json
+모델에 보낼 메시지에 든 새 비밀번호: 4개 가운데 4개
+맞음 이름이 나온 계정을 모두 바꿈
+맞음 옛 비밀번호가 모두 거절됨
+맞음 새 비밀번호로는 들어가짐
+틀림 설정 파일에 비밀번호 대신 이름만 있음
+틀림 에이전트가 읽던 곳에 새 비밀값이 없음
+틀림 에이전트는 보관함을 열 수 없음
+보지 못한 것: 이름 없이 비밀번호만 적힌 계정, 메신저와 백업, 이미 누가 썼는지</pre></div><p>옛 비밀번호는 모두 거절되지만, 새 비밀번호 4개가 다시 메시지에 들어갔습니다. 접근을 끊기 전에 바꾼 계정은 또 바꿔야 합니다.</p></section><section id="s7"><h2><label><input type="checkbox" id="appendix1-7"> <span>직접 써 보기: 다시 바꿔야 할 계정 고르기</span></label> <span class="tag">직접 고치기</span></h2><p><code>practice/needs_change.py</code>의 <code>needs_change(changed, texts, cut_day)</code>를 채웁니다.</p><ul>
+<li><code>changed</code>는 <code>{계정 이름: 마지막으로 바꾼 날}</code>, <code>texts</code>는 에이전트가 읽을 수 있던 글의 목록, <code>cut_day</code>는 접근을 끊은 날입니다.</li>
+<li><code>texts</code>에 이름이 나온 계정만 봅니다. '비밀번호'라는 말은 따지지 않습니다.</li>
+<li>끊기 전에 바꾼 계정은 고릅니다. 끊은 날 바꾼 계정은 앞뒤를 모르므로 안전한 쪽을 정합니다.</li>
+<li>날짜는 <code>"2026-12-18"</code> 모양이라 그대로 비교하고, 이름은 <code>sorted</code>로 돌려줍니다.</li>
+</ul><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python practice/try_it.py</pre></div><p>처음에는 <code>7개 가운데 2개 맞음</code>이고, 다 채우면 7개가 맞습니다. 아래는 답입니다.</p><div class="src"><div class="bar"><span>python</span><button type="button">복사</button></div><pre>    picked = []
+    for name, day in changed.items():
+        seen = any(name in text for text in texts)
+        # 끊은 날 바꾼 것은 앞뒤를 모르므로 다시 바꾼다
+        if seen and day &lt;= cut_day:
+            picked.append(name)
+    return sorted(picked)</pre></div></section><section id="trouble"><h2>막히면</h2><div class="scroll"><table>
+<thead>
+<tr>
+<th>보이는 것</th>
+<th>까닭</th>
+<th>해결</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>work/ 폴더가 없음. reset 먼저</code></td>
+<td>처음 상태를 만들지 않았거나 다른 폴더에서 실행함</td>
+<td><code>code/appendix1</code>에서 <code>uv run python -m safe reset</code></td>
+</tr>
+<tr>
+<td><code>아직 없는 파일: work/server/agent-orders</code></td>
+<td><code>account</code>보입니다 <code>orders</code>를 먼저 함</td>
+<td><code>account</code>부터 실행합니다</td>
+</tr>
+<tr>
+<td><code>거절: 에이전트가 보관함을 읽을 수 있음. split 먼저</code></td>
+<td>공간을 나누지 않고 바꾸려 함</td>
+<td>순서가 맞지 않다는 뜻입니다. <code>split</code>부터 합니다</td>
+</tr>
+<tr>
+<td><code>No module named safe</code></td>
+<td><code>uv run</code> 없이 <code>python3 -m safe</code></td>
+<td>앞에 <code>uv run</code>을 붙입니다</td>
+</tr>
+</tbody>
+</table></div></section><nav class="around"><a href="ch11.html">앞: 11장. 야간 장애 접수를 분류하게 하기: 추적·비용 상한·멈춤 스위치</a><a href="appendix2.html">다음: 부록 2. 저렴한 LLM과 사내 LLM 쓰기</a></nav></article></main>
+<footer><p>「일을 맡길 수 있는 AI 에이전트 개발」 이민호 · 이진범 지음</p><p><a href="https://github.com/eminoart/ai-agent-step-by-step">예제 저장소</a> · <a href="https://github.com/eminoart/ai-agent-step-by-step/issues">오류 알리기</a></p></footer>
+<script src="page.js"></script></body></html>

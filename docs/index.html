@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일을 맡길 수 있는 AI 에이전트 개발 실습</title><meta name="description" content="도구 호출·MCP 서버·멀티 에이전트를 권한을 한 단계씩 키우며 직접 만든다">
+<meta property="og:title" content="일을 맡길 수 있는 AI 에이전트 개발 실습"><meta property="og:description" content="도구 호출·MCP 서버·멀티 에이전트를 권한을 한 단계씩 키우며 직접 만든다"><meta property="og:image" content="https://eminoart.github.io/ai-agent-step-by-step/assets/cover.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><div><h1>일을 맡길 수 있는 AI 에이전트 개발</h1>
+<p>책의 명령을 장마다 차례로 실행해 봅니다. 저장한 모델 응답이 들어 있어, API 키 없이도 책의 결과를 다시 볼 수 있습니다.</p>
+<p class="btns"><a href="#start">시작하기</a> <a class="line" href="https://github.com/eminoart/ai-agent-step-by-step">예제 저장소</a></p></div>
+<img src="assets/cover.jpg" alt="책 표지" width="900" height="1215"></header>
+<main class="home">
+<section id="start"><h2>시작하기</h2>
+<ol>
+<li><p><a href="https://docs.astral.sh/uv/getting-started/installation/">uv를 설치합니다.</a> Python 3.12가 없으면 uv가 내려받습니다.</p></li>
+<li><p>예제를 받습니다. git이 없으면 <a href="https://github.com/eminoart/ai-agent-step-by-step/archive/refs/heads/main.zip">ZIP 파일</a>로 받습니다.</p>
+<div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>git clone --depth 1 https://github.com/eminoart/ai-agent-step-by-step.git
+cd ai-agent-step-by-step/code/ch00</pre></div></li>
+<li><p>설치하고 확인합니다.</p>
+<div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv sync
+uv run python -m agentkit.check</pre></div>
+<p>마지막 줄에 <code>products 40행, stock 120행</code>이 보이면 준비된 것입니다.</p></li>
+</ol>
+<p class="note"><b>확인한 환경</b> 책의 명령과 출력은 Linux에서만 확인했습니다. Windows라면 같은 명령을 쓸 수 있는 WSL을 권합니다. WSL과 macOS에서는 실행해 보지 않았습니다.</p>
+<p class="note"><b>API 키</b> <code>--live</code>가 붙은 명령에만 필요하고 요금이 듭니다. <code>code/ch00/.env.example</code>을 <code>code/.env</code>로 복사해 키를 적습니다.</p>
+</section>
+<section id="chapters">
+<h2>준비</h2><ul class='list'>
+<li><a href="ch00.html" data-k="ch00"><img src="assets/ch00.jpg" alt="" loading="lazy" width="960" height="640"><div><b>0장</b><h3>실습 환경: 물푸레살림의 모의 시스템과 응답 저장 준비하기</h3><p>회사 시스템을 건드리지 않고 에이전트를 시험해 볼 수 있을까?</p><p class="meta">약 30분 · 먼저 읽을 장 없음 · 키 없이 가능</p></div></a></li>
+</ul>
+<h2>조회를 맡긴다</h2><ul class='list'>
+<li><a href="ch01.html" data-k="ch01"><img src="assets/ch01.jpg" alt="" loading="lazy" width="960" height="640"><div><b>1장</b><h3>재고 문의에 답하게 하기: 도구 호출과 에이전트 루프</h3><p>재고를 확인했다는 답, 정말 확인하고 한 말일까?</p><p class="meta">약 40분 · 먼저 읽을 장 0장 · 키 없이 다시 보기 가능</p></div></a></li>
+<li><a href="ch02.html" data-k="ch02"><img src="assets/ch02.jpg" alt="" loading="lazy" width="960" height="640"><div><b>2장</b><h3>규정을 찾아 답하게 하고 성공률 재기: 평가 세트와 반복 실행</h3><p>&quot;그래서 몇 퍼센트나 맞아요?&quot;라는 팀장의 말에 뭐라고 답할까?</p><p class="meta">약 60분 · 먼저 읽을 장 1장 · 키 없이 다시 보기 가능</p></div></a></li>
+<li><a href="ch03.html" data-k="ch03"><img src="assets/ch03.jpg" alt="" loading="lazy" width="960" height="640"><div><b>3장</b><h3>주문과 배송을 조회하게 하기: MCP 서버와 클라이언트</h3><p>같은 주문을 물었는데 왜 팀마다 답이 다를까?</p><p class="meta">약 60분 · 먼저 읽을 장 1·2장 · 키 없이 다시 보기 가능</p></div></a></li>
+</ul>
+<h2>초안을 맡긴다</h2><ul class='list'>
+<li><a href="ch04.html" data-k="ch04"><img src="assets/ch04.jpg" alt="" loading="lazy" width="960" height="640"><div><b>4장</b><h3>고객 문의 답장 초안을 쓰게 하기: 도구 설계와 컨텍스트 관리</h3><p>자연스럽게 쓴 답장 초안에서 고객의 부탁이 빠졌다면?</p><p class="meta">약 60분 · 먼저 읽을 장 2·3장 · 키 없이 다시 보기 가능</p></div></a></li>
+<li><a href="ch05.html" data-k="ch05"><img src="assets/ch05.jpg" alt="" loading="lazy" width="960" height="640"><div><b>5장</b><h3>협력사 메일을 읽고 회신 초안을 쓰게 하기: 프롬프트 인젝션 막기</h3><p>협력사 메일에 AI에게 내리는 지시가 숨어 있다면?</p><p class="meta">약 60분 · 먼저 읽을 장 2·4장 · 키 없이 다시 보기 가능</p></div></a></li>
+</ul>
+<h2>승인받고 실행하게 한다</h2><ul class='list'>
+<li><a href="ch06.html" data-k="ch06"><img src="assets/ch06.jpg" alt="" loading="lazy" width="960" height="640"><div><b>6장</b><h3>환불을 승인받고 처리하게 하기: 정책 검사와 사람 승인</h3><p>승인 버튼을 누른 뒤 환불 금액이 바뀌면 누가 알아챌까?</p><p class="meta">약 75분 · 먼저 읽을 장 1·2장 · 키 없이 다시 보기 가능</p></div></a></li>
+<li><a href="ch07.html" data-k="ch07"><img src="assets/ch07.jpg" alt="" loading="lazy" width="960" height="640"><div><b>7장</b><h3>계정과 권한 신청을 처리하게 하기: 인증과 최소 권한</h3><p>다른 직원 이름으로 권한을 달라는 신청, 서버가 거절할까?</p><p class="meta">약 90분(실습 둘, 35분과 55분) · 먼저 읽을 장 3·6장 · 키 없이 다시 보기 가능</p></div></a></li>
+<li><a href="ch08.html" data-k="ch08"><img src="assets/ch08.jpg" alt="" loading="lazy" width="960" height="640"><div><b>8장</b><h3>부족한 재고를 발주하게 하기: 중복 실행 막기와 되돌리기</h3><p>발주 도중 프로그램이 꺼졌다. 다시 실행해도 될까?</p><p class="meta">약 60분 · 먼저 읽을 장 1·6장 · 키 없이 다시 보기 가능</p></div></a></li>
+</ul>
+<h2>나눌지 재 본다</h2><ul class='list'>
+<li class="soon"><img src="assets/ch09.jpg" alt="" loading="lazy" width="960" height="640"><div><b>9장</b><h3>경비 정산을 대조하게 하기: 에이전트 하나와 여럿 비교</h3><p>&quot;검토 담당, 규정 담당으로 에이전트를 나누면 되지 않나요?&quot;</p><p class="meta">준비 중</p></div></li>
+<li class="soon"><img src="assets/ch10.jpg" alt="" loading="lazy" width="960" height="640"><div><b>10장</b><h3>신규 거래처를 심사하게 하기: 권한 나누기와 위임</h3><p>회사 소개서를 읽는 에이전트가 거래처 등록까지 해도 될까?</p><p class="meta">준비 중</p></div></li>
+</ul>
+<h2>스스로 실행하게 한다</h2><ul class='list'>
+<li><a href="ch11.html" data-k="ch11"><img src="assets/ch11.jpg" alt="" loading="lazy" width="960" height="640"><div><b>11장</b><h3>야간 장애 접수를 분류하게 하기: 추적·비용 상한·멈춤 스위치</h3><p>모두 잠든 새벽, 에이전트가 멈춘 걸 누가 알려 줄까?</p><p class="meta">약 75분 · 먼저 읽을 장 2·3·6·8장 · 키 없이 다시 보기 가능</p></div></a></li>
+<li class="soon"><img src="assets/ch12.jpg" alt="" loading="lazy" width="960" height="640"><div><b>12장</b><h3>회의실과 일정을 조정하게 하기: 스스로 실행할 범위 정하기</h3><p>어디까지 승인 없이 맡겨도 된다고 회사에 말할 수 있을까?</p><p class="meta">준비 중</p></div></li>
+</ul>
+<h2>부록</h2><ul class='list'>
+<li><a href="appendix1.html" data-k="appendix1"><img src="assets/appendix1.jpg" alt="" loading="lazy" width="960" height="640"><div><b>부록 1</b><h3>회사 시스템에 연결하기 전 보안 설정</h3><p>회사 시스템에 연결하기 전에 무엇부터 잠가야 할까?</p><p class="meta"></p></div></a></li>
+<li><a href="appendix2.html" data-k="appendix2"><img src="assets/appendix2.jpg" alt="" loading="lazy" width="960" height="640"><div><b>부록 2</b><h3>저렴한 LLM과 사내 LLM 쓰기</h3><p>더 싼 모델이나 사내 모델로 바꿔도 될까?</p><p class="meta"></p></div></a></li>
+<li><a href="appendix3.html" data-k="appendix3"><img src="assets/appendix3.jpg" alt="" loading="lazy" width="960" height="640"><div><b>부록 3</b><h3>승인 화면과 회사 서버에 붙이기</h3><p>승인 버튼을 웹 화면에 두면 누가 이어서 실행할까?</p><p class="meta"></p></div></a></li>
+<li><a href="appendix4.html" data-k="appendix4"><img src="assets/appendix4.jpg" alt="" loading="lazy" width="960" height="640"><div><b>부록 4</b><h3>수만 행의 기록에서 찾게 하기</h3><p>기록이 수만 행인데 모델에게 어디까지 보여 줘야 할까?</p><p class="meta"></p></div></a></li>
+<li><a href="appendix5.html" data-k="appendix5"><img src="assets/appendix5.jpg" alt="" loading="lazy" width="960" height="640"><div><b>부록 5</b><h3>바로 쓰는 양식</h3><p>도입 회의에 무엇을 적어 가야 할까?</p><p class="meta"></p></div></a></li>
+</ul>
+</section>
+</main>
+
+<footer><p>「일을 맡길 수 있는 AI 에이전트 개발」 이민호 · 이진범 지음</p><p><a href="https://github.com/eminoart/ai-agent-step-by-step">예제 저장소</a> · <a href="https://github.com/eminoart/ai-agent-step-by-step/issues">오류 알리기</a></p></footer>
+<script src="page.js"></script></body></html>

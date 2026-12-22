@@ -1,0 +1,17 @@
+찍지 않음
+  답: pong (프로토콜 2026-07-28), 1.3초
+도구 안에서
+  클라이언트 오류: Failed to parse JSONRPC message from server
+    읽지 못한 줄: 도구 실행 로그
+  답: pong (프로토콜 2026-07-28), 1.0초
+도구 안에서 바로 내보냄
+  서버의 표준 오류: 도구 실행 로그
+  답: pong (프로토콜 2026-07-28), 1.3초
+시작 전에 한 줄
+  클라이언트 오류: Failed to parse JSONRPC message from server
+    읽지 못한 줄: 서버 준비 로그
+  답: pong (프로토콜 2026-07-28), 1.1초
+시작 전에 줄바꿈 없이
+  클라이언트 오류: Failed to parse JSONRPC message from server
+    읽지 못한 줄: 서버 준비 중... {"jsonrpc":"2.0","id":1,"resu
+  답: pong (프로토콜 2026-07-28), 10.3초

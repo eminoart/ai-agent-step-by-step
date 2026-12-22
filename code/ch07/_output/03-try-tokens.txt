@@ -1,0 +1,23 @@
+토큰에 적힌 것
+  sub: access-agent
+  aud: http://127.0.0.1:<포트>/mcp
+  scope: access:read access:grant
+  exp - iat: 300초
+
+토큰 없음
+  401 invalid_token: Authentication required
+만료됨
+  401 invalid_token: Authentication required
+글자를 바꿈
+  401 invalid_token: Authentication required
+회계 장부 서버용
+  401 invalid_token: Authentication required
+조회 범위 없음
+  403 insufficient_scope: Required scope: access:read
+조회 범위만
+  200 도구 오류: Error executing tool grant_access: 이 토큰에는 부여할 범위(access:grant)가 없음
+맞는 토큰
+  200 됨: 통과(토큰의 주체: access-agent)
+
+대상을 확인하지 않는 서버에 회계 장부 서버용 토큰
+  200 됨: 통과(토큰의 주체: access-agent)

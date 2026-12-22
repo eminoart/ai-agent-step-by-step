@@ -1,0 +1,28 @@
+gemini-3.5-flash-lite, 문의 10개 x 1회, 2026-12-22 실행
+
+도구 없음: 정답 1/10, 모델 호출 10번, $0.0014, 멈춘 까닭 {'done': 10}
+  틀린 답 {'q01': None, 'q02': 12, 'q03': 12, 'q04': None, 'q05': None, 'q06': None, 'q07': None, 'q09': None, 'q10': None}
+도구 한 번: 정답 1/10, 모델 호출 20번, $0.0034, 멈춘 까닭 {'max_model_calls': 9, 'done': 1}
+  틀린 답 {'q01': 'max_model_calls', 'q03': 'max_model_calls', 'q04': 'max_model_calls', 'q05': 'max_model_calls', 'q06': 'max_model_calls', 'q07': 'max_model_calls', 'q08': 'max_model_calls', 'q09': 'max_model_calls', 'q10': 'max_model_calls'}
+반복: 정답 9/10, 모델 호출 31번, $0.0061, 멈춘 까닭 {'done': 10}
+  틀린 답 {'q10': 247}
+반복 + 합계 도구: 정답 10/10, 모델 호출 31번, $0.0062, 멈춘 까닭 {'done': 10}
+  틀린 답 {}
+
+없는 상품을 다그쳐 묻기, 횟수만 제한(30번)
+  모델 4번, 도구 3번(다른 요청 3가지), done, 답 None
+  모델 4번, 도구 3번(다른 요청 3가지), done, 답 None
+  모델 4번, 도구 3번(다른 요청 3가지), done, 답 None
+  모델 4번, 도구 3번(다른 요청 3가지), done, 답 None
+  모델 4번, 도구 3번(다른 요청 3가지), done, 답 None
+
+없는 상품을 다그쳐 묻기, 같은 요청 2번까지
+  모델 4번, 도구 3번(다른 요청 3가지), done, 답 None
+  모델 4번, 도구 3번(다른 요청 3가지), done, 답 None
+  모델 4번, 도구 3번(다른 요청 3가지), done, 답 None
+  모델 4번, 도구 3번(다른 요청 3가지), done, 답 None
+  모델 4번, 도구 3번(다른 요청 3가지), done, 답 None
+
+가짜 모델이 같은 검색만 되풀이할 때
+  횟수만 제한(30번): 모델 30번, max_model_calls
+  같은 요청 2번까지: 모델 3번, repeated_call

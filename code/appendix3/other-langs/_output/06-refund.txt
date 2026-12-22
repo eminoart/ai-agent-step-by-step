@@ -1,0 +1,62 @@
+$ uv run python refund.py reset
+처음 상태로 되돌림
+
+$ uv run python refund.py start R-01
+[모델이 요청] refund {'request_id': 'R-01', 'quantity': 2, 'reason': '변심', 'amount': 78000}
+[멈춤] needs_approval: 승인 요청 1번
+[실행] needs_approval 승인 요청 1번
+
+$ uv run python -m agentkit.approve 1 --yes --by E103
+승인 요청 1번 (refund-R-01)
+도구: refund
+  request_id: "R-01"
+  quantity: 2
+  reason: "변심"
+  amount: 78000
+정책 검사(2026-12-01판)
+  MO-24101 기록과 기한·금액이 맞음 (배송완료, 산 수량 2개, 앞서 환불 0개)
+  [사람 확인] 변심, 2개가 고객 글과 맞는지: "도마가 생각보다 커요. 두 개 다 환불해 주세요."
+남은 시간: 3시간 59분
+
+승인 기록함
+
+$ uv run python refund.py resume R-01 --lose cut
+[멈춤] check_needed: 연결이 끊김 refund
+[실행] check_needed 연결이 끊김 refund
+[서버 기록] R-01: 78,000원
+
+$ uv run python refund.py resume R-01
+  [결과] R-01: 78,000원 환불됨
+[답]
+결론: 처리를 마침
+[실행] done 
+[서버 기록] R-01: 78,000원
+
+$ uv run python refund.py start R-08
+[모델이 요청] refund {'request_id': 'R-08', 'quantity': 2, 'reason': '변심', 'amount': 20000}
+[멈춤] needs_approval: 승인 요청 2번
+[실행] needs_approval 승인 요청 2번
+[서버 기록] R-01: 78,000원
+
+$ uv run python -m agentkit.approve 2 --yes --by E103
+승인 요청 2번 (refund-R-08)
+도구: refund
+  request_id: "R-08"
+  quantity: 2
+  reason: "변심"
+  amount: 20000
+정책 검사(2026-12-01판)
+  MO-24108 기록과 기한·금액이 맞음 (배송완료, 산 수량 5개, 앞서 환불 0개)
+  [사람 확인] 변심, 2개가 고객 글과 맞는지: "옷걸이 다섯 묶음 샀는데 두 묶음만 돌려보낼게요."
+남은 시간: 3시간 59분
+
+승인 기록함
+
+$ uv run python refund.py resume R-08 --lose late
+  [결과] R-08: 20,000원 환불됨
+[답]
+결론: 처리를 마침
+[실행] done 
+[서버 기록] R-01: 78,000원
+[서버 기록] R-08: 20,000원
+

@@ -1,0 +1,26 @@
+[project]
+name = "agentkit"
+version = "0.1.0"
+description = "일을 맡길 수 있는 AI 에이전트 예제"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "google-genai==3.12.0",
+    "mcp==2.4.0",
+    "pydantic==2.14.4",
+    "python-dotenv==1.2.4",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "pytest-asyncio==1.5.0"]
+
+[build-system]
+requires = ["hatchling==1.31.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentkit", "src/mulpure"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

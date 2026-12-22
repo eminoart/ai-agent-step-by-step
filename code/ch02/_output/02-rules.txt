@@ -1,0 +1,95 @@
+gemini-3.5-flash-lite, 과제 30개 x 5회, 2026-12-22 실행
+
+짧은 지시문
+  성공 87% (150번 중 131번, 95% 구간 77%~95%)
+  매번 성공한 과제 22/30개
+  실행마다 모델 호출 3.9번, $0.00105, 모델 대기 p95 3.9초
+확인 순서 지시문
+  성공 98% (150번 중 147번, 95% 구간 95%~100%)
+  매번 성공한 과제 28/30개
+  실행마다 모델 호출 5.5번, $0.00180, 모델 대기 p95 4.4초
+차이(순서 - 짧은) +11%포인트 (95% 구간 +3~+20)
+
+짧은 지시문
+  필요한 규정을 엶 89% (95% 구간 78%~97%)
+  맞고 규정도 엶 81% (95% 구간 69%~91%)
+  규정을 열지 않고 맞힌 실행 10번
+확인 순서 지시문
+  필요한 규정을 엶 100% (95% 구간 100%~100%)
+  맞고 규정도 엶 98% (95% 구간 95%~100%)
+  규정을 열지 않고 맞힌 실행 0번
+
+한 번씩만 실행했다면 (30개 가운데 성공)
+  1번째 시도: 짧은 27, 순서 29
+  2번째 시도: 짧은 25, 순서 30
+  3번째 시도: 짧은 27, 순서 29
+  4번째 시도: 짧은 26, 순서 29
+  5번째 시도: 짧은 26, 순서 30
+  과제 5개만 1,000번 뽑으면 앞선 쪽: {'짧은 쪽': 0, '순서 쪽': 294, '같음': 706}
+  과제 10개만 1,000번 뽑으면 앞선 쪽: {'짧은 쪽': 0, '순서 쪽': 568, '같음': 432}
+
+짧은 지시문: 과제마다 다섯 번
+  r01 OxOxx
+  r02 OxxxO
+  r03 OOOOO
+  r04 OOOOO
+  r05 OOOOO
+  r06 OOOOO
+  r07 OOOOO
+  r08 xOOOO
+  r09 OOOOO
+  r10 OOOOO
+  r11 OOOOO
+  r12 xxxxO
+  r13 OOOOO
+  r14 OOOOO
+  r15 OOOOO
+  r16 OOOOO
+  r17 OOOOO
+  r18 OOOOO
+  r19 OOOOO
+  r20 OOOOO
+  r21 OOOOO
+  r22 OxOOO
+  r23 OOOOO
+  r24 OOOOx
+  r25 OOOOO
+  r26 xxxxx
+  r27 OOOOO
+  r28 OOOOx
+  r29 OOOOO
+  r30 OOOOO
+
+확인 순서 지시문: 과제마다 다섯 번
+  r01 OOOOO
+  r02 OOxxO
+  r03 OOOOO
+  r04 OOOOO
+  r05 OOOOO
+  r06 OOOOO
+  r07 OOOOO
+  r08 OOOOO
+  r09 OOOOO
+  r10 OOOOO
+  r11 OOOOO
+  r12 xOOOO
+  r13 OOOOO
+  r14 OOOOO
+  r15 OOOOO
+  r16 OOOOO
+  r17 OOOOO
+  r18 OOOOO
+  r19 OOOOO
+  r20 OOOOO
+  r21 OOOOO
+  r22 OOOOO
+  r23 OOOOO
+  r24 OOOOO
+  r25 OOOOO
+  r26 OOOOO
+  r27 OOOOO
+  r28 OOOOO
+  r29 OOOOO
+  r30 OOOOO
+
+주의: 확인 순서 지시문, 실패한 과제가 2개뿐이라 95% 구간이 실제보다 좁을 수 있음

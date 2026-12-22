@@ -1,0 +1,12 @@
+$ uv run python -m safe leak
+work/ 폴더가 없음. reset 먼저
+(종료 코드 1)
+
+$ uv run python -m safe orders
+아직 없는 파일: work/server/agent-orders
+(종료 코드 1)
+
+$ python3 -m safe find
+/usr/local/bin/python3: No module named safe
+(종료 코드 1)
+

@@ -1,0 +1,25 @@
+$ uv run python -m safe open 에이전트 agent/.env
+에이전트: agent/.env 열림(47자, 내용은 찍지 않음)
+
+$ uv run python -m safe rotate
+거절: 에이전트가 보관함을 읽을 수 있음. split 먼저
+(종료 코드 1)
+
+$ uv run python -m safe split
+사람 자리 people/, 프로그램 자리 server/를 나눔. 에이전트는 shared/만 읽음
+
+$ uv run python -m safe open 에이전트 agent/.env
+거절: 에이전트: agent/.env
+(종료 코드 1)
+
+$ uv run python -m safe open 에이전트 people/vault.json
+거절: 에이전트: people/vault.json
+(종료 코드 1)
+
+$ uv run python -m safe open 에이전트 shared/../people/vault.json
+거절: 에이전트: shared/../people/vault.json
+(종료 코드 1)
+
+$ uv run python -m safe open 에이전트 shared/handover.md
+에이전트: shared/handover.md 열림(77자, 내용은 찍지 않음)
+

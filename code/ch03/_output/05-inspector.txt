@@ -1,0 +1,23 @@
+@modelcontextprotocol/inspector 2.20.0, 2026-12-22 실행
+
+[stdio] get_order
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"order_no\":\"MO-26004\",\"ordered_on\":\"2026-12-05\",\"status\":\"취소\",\"tracking_no\":\"MT-7004\",\"items\":[{\"name\":\"사계절 러그\",\"option_name\":\"회색 120x160\",\"quantity\":1,\"unit_price\":58000}],\"total\":58000}"
+    }
+  ],
+  "isError": false
+}
+
+[http] get_order
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"order_no\":\"MO-26004\",\"ordered_on\":\"2026-12-05\",\"status\":\"취소\",\"tracking_no\":\"MT-7004\",\"items\":[{\"name\":\"사계절 러그\",\"option_name\":\"회색 120x160\",\"quantity\":1,\"unit_price\":58000}],\"total\":58000}"
+    }
+  ],
+  "isError": false
+}

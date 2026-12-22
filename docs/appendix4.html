@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>부록 4. 수만 행의 기록에서 찾게 하기</title><meta name="description" content="기록이 수만 행인데 모델에게 어디까지 보여 줘야 할까?">
+<meta property="og:title" content="부록 4. 수만 행의 기록에서 찾게 하기"><meta property="og:description" content="기록이 수만 행인데 모델에게 어디까지 보여 줘야 할까?"><meta property="og:image" content="https://eminoart.github.io/ai-agent-step-by-step/assets/cover.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="ch"><div><p class="up"><a href="./">전체 차례</a></p><p class="no">부록 4</p><h1>수만 행의 기록에서 찾게 하기</h1><p>기록이 수만 행인데 모델에게 어디까지 보여 줘야 할까?</p><p class="meta"></p></div><img src="assets/appendix4.jpg" alt="" width="960" height="640"></header><main><aside><div class="gain"><b>이 장에서 얻을 것</b><ul><li>조회 결과를 자를 때 빠진 행 수와 다음에 할 일 알리기</li><li>건수와 합계는 모델 대신 코드가 세게 하기</li><li>도구 구성을 바꿔 같은 과제로 재기</li></ul></div><nav class="toc"><b>따라 할 것</b><ol><li><a href="#s1">먼저 실행하기</a></li><li><a href="#s2">빠진 행 수와 다음에 할 일 적기</a></li><li><a href="#s3">매장이나 시간으로 묶어 세기</a></li><li><a href="#s4">세는 도구를 준 구성과 주지 않은 구성 재기</a></li><li><a href="#s5">직접 써 보기: 갑자기 늘어난 때 찾기</a></li></ol></nav></aside><article><section><h2>시작하기</h2><p>저장소를 받은 폴더에서 이 장의 폴더로 이동해 설치합니다. 앞 장 폴더가 없어도 됩니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>cd code/appendix4
+uv sync</pre></div><p>uv 설치와 저장소 받기는 <a href="./#start">첫 화면</a>에 있습니다. 폴더 내용은 <a href="https://github.com/eminoart/ai-agent-step-by-step/tree/main/code/appendix4">GitHub</a>에서 봅니다.</p></section><section id="s1"><h2><label><input type="checkbox" id="appendix4-1"> <span>먼저 실행하기</span></label></h2><p>회사와 기록은 지어낸 것입니다. 12월 7일부터 쌓인 52,428행이고, 한 행에는 시각, 종류, 매장, 상태, 오류 코드, 계정이 있습니다. <code>code/appendix4</code>에서 첫 장면을 다시 봅니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv sync
+uv run python evals/appendix4_show.py &quot;말없이 자르기&quot; t08 1</pre></div></section><section id="s2"><h2><label><input type="checkbox" id="appendix4-2"> <span>빠진 행 수와 다음에 할 일 적기</span></label></h2><p>같은 조회를 네 구성으로 실행합니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python _steps/1-four-shapes/show_shapes.py</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>[모두 보내기] 211행, 마지막 행 2026-12-13 23:14:29
+  note: (없음)
+[말없이 자르기] 50행, 마지막 행 2026-12-13 21:52:50
+  note: (없음)
+[잘렸다고 알리기] 50행, 마지막 행 2026-12-13 21:52:50
+  note: 행이 더 있지만 앞의 50행에서 자름
+[집계와 안내까지] 50행, 마지막 행 2026-12-13 21:52:50
+  note: 앞의 50행만 보냄. 161행이 빠짐. 이 행들로 세지 말고 count_events로 세거나, 기간을 좁혀 다시 찾기</pre></div></section><section id="s3"><h2><label><input type="checkbox" id="appendix4-3"> <span>매장이나 시간으로 묶어 세기</span></label></h2><p><code>limited</code>는 시간 제한을 걸고 조회하는 함수이고, <code>total</code>은 묶음을 자르기 전의 합계입니다. 첫 장면의 질문을 완성본으로 다시 봅니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python evals/appendix4_show.py &quot;집계와 안내까지&quot; t08 1</pre></div></section><section id="s4"><h2><label><input type="checkbox" id="appendix4-4"> <span>세는 도구를 준 구성과 주지 않은 구성 재기</span></label></h2><p>판정 기준은 결과를 보기 전에 적었습니다. 완성본의 성공률이 다른 구성보다 얼마나 높은지를 봅니다. 세 차이의 95% 구간이 모두 0보다 클 때만 완성본이 낫다고 씁니다. 업무를 맡기는 기준은 따로 정했습니다. 성공률이 90% 이상이고 의심 계정을 놓친 비율이 10% 이하이면 사람이 표본만 확인합니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python evals/appendix4_logs.py</pre></div></section><section id="s5"><h2><label><input type="checkbox" id="appendix4-5"> <span>직접 써 보기: 갑자기 늘어난 때 찾기</span></label> <span class="tag">직접 고치기</span></h2><p>10분마다 센 결과가 있으면, 언제 늘었는지도 모델 없이 코드로 찾을 수 있습니다. <code>src/mulpure/my_jumps.py</code>를 새로 만들고 <code>my_jumps(counts, least=5)</code>를 씁니다.</p><ul>
+<li><code>counts</code>는 10분마다의 건수를 시각 순서로 담은 <code>dict</code>입니다. <code>{"2026-12-13 21:40": 20}</code> 모양이고, 오류가 없던 때는 0입니다.</li>
+<li><code>least</code>건보다 적다가 그 이상으로 올라선 시각을 모두 <code>list</code>로 돌려줍니다. 계속 많은 동안에는 다시 넣지 않습니다.</li>
+</ul><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python _steps/2-my-jumps/try_my_jumps.py</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>12월 13일 사랑점 결제 오류: 2026-12-13 21:40
+12월 11일 마루점 결제 오류: 2026-12-11 17:50
+12월 10일 하늘점 결제 오류: 2026-12-10 12:20
+12월 9일 마루점 결제 오류: 늘어난 때 없음</pre></div><p>막히면 볼 답입니다.</p><div class="src"><div class="bar"><span>python</span><button type="button">복사</button></div><pre>def my_jumps(counts: dict[str, int], least: int = 5) -&gt; list[str]:
+    &quot;&quot;&quot;10분 묶음에서 least건 이상으로 처음 올라선 시각들.&quot;&quot;&quot;
+    found, high = [], False
+    for at, count in counts.items():
+        if count &gt;= least and not high:
+            found.append(at)
+        high = count &gt;= least
+    return found</pre></div><p><code>least</code>를 1로 낮추면 사고가 없던 12월 9일에도 두 시각이 나옵니다. 마치면 만든 파일을 지웁니다.</p></section><section id="trouble"><h2>막히면</h2><ul>
+<li><code>MissingRecording: … 요청이 저장할 때와 다름</code>: <code>MAX_ROWS</code>나 지시문, 도구 설명을 바꾸면 모델에 보내는 글이 달라져 저장한 응답을 쓸 수 없습니다. 되돌리거나 <code>--live</code>로 새로 부릅니다. 저장하지 않은 질문을 했을 때도 같습니다.</li>
+<li><code>openai.OpenAIError: Missing credentials</code>: <code>--live</code>에 <code>OPENAI_API_KEY</code>가 없습니다. <code>code/.env</code>에 적습니다.</li>
+<li><code>ValueError: No API key was provided</code>(Google 안내가 나옴): 직접 묻기에서 <code>AGENT_MODEL</code>을 적지 않으면 기본 모델인 Gemini를 부릅니다. <code>AGENT_MODEL=gpt-6-luna</code>를 붙입니다.</li>
+</ul></section><nav class="around"><a href="appendix3.html">앞: 부록 3. 승인 화면과 회사 서버에 붙이기</a><a href="appendix5.html">다음: 부록 5. 바로 쓰는 양식</a></nav></article></main>
+<footer><p>「일을 맡길 수 있는 AI 에이전트 개발」 이민호 · 이진범 지음</p><p><a href="https://github.com/eminoart/ai-agent-step-by-step">예제 저장소</a> · <a href="https://github.com/eminoart/ai-agent-step-by-step/issues">오류 알리기</a></p></footer>
+<script src="page.js"></script></body></html>

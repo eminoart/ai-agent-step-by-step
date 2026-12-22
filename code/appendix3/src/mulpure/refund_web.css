@@ -1,0 +1,21 @@
+body { margin: 0; background: #f6f6f8; color: #1a1a24;
+  font: 16px/1.6 Pretendard, "Noto Sans KR", "Malgun Gothic", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 24px; }
+header { display: flex; justify-content: space-between;
+  align-items: baseline; }
+h1 { font-size: 24px; } h2 { font-size: 18px; margin-top: 28px; }
+h3 { font-size: 17px; margin: 0; }
+article { background: #fff; border: 1px solid #d5d5de; border-radius: 8px;
+  padding: 16px 20px; margin: 12px 0; }
+article form { display: inline-block; margin-right: 16px; }
+article p, article ul { margin: 8px 0; }
+.small { color: #5b5b6a; font-size: 14px; }
+.notice { background: #efeafe; border-left: 4px solid #7a5af5;
+  padding: 10px 16px; }
+button, input, select { font: inherit; padding: 6px 14px;
+  border: 1px solid #8a8a99; border-radius: 6px; background: #fff; }
+button[value="yes"] { background: #7a5af5; border-color: #7a5af5;
+  color: #fff; }
+table { width: 100%; border-collapse: collapse; background: #fff;
+  font-size: 14px; }
+th, td { border: 1px solid #d5d5de; padding: 6px 10px; text-align: left; }

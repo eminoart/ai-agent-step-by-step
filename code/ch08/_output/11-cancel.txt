@@ -1,0 +1,57 @@
+$ uv run python -m mulpure.tasks.purchase reset
+처음 상태로 되돌림
+
+$ uv run python -m mulpure.tasks.purchase start P-06 --fake
+[모델이 요청] place_order {'sku': 'MP-1022', 'quantity': 75}
+[모델이 요청] place_order {'sku': 'MP-1025', 'quantity': 75}
+[멈춤] needs_approval: 승인 요청 1번
+
+$ uv run python -m agentkit.approve 1 --yes --by E101
+승인 요청 1번 (purchase-P-06)
+도구: place_order
+  sku: "MP-1022"
+  quantity: 75
+정책 검사(2026-12-01판)
+  면 샤워타월 베이지, 255,000원. 협력사가 확정하면 취소할 수 없음
+남은 시간: 3시간 59분
+
+승인 기록함
+
+$ uv run python -m mulpure.tasks.purchase resume P-06 --fake
+  [결과] {"order_no": 1, "status": "접수"}
+[멈춤] needs_approval: 승인 요청 2번
+
+$ uv run python -m agentkit.approve 2 --no "칫솔꽂이를 다른 상품으로 바꾸기로 함" --by E101
+승인 요청 2번 (purchase-P-06)
+도구: place_order
+  sku: "MP-1025"
+  quantity: 75
+정책 검사(2026-12-01판)
+  칫솔꽂이 도자기, 307,500원. 협력사가 확정하면 취소할 수 없음
+남은 시간: 3시간 59분
+
+거절 기록함
+
+$ uv run python -m mulpure.tasks.purchase resume P-06 --fake
+  [오류] 담당자가 거절함: 칫솔꽂이를 다른 상품으로 바꾸기로 함. 같은 요청은 다시 하지 말 것
+[답]
+결론: 확인 필요
+[멈춤] needs_cancel: 빠진 상품 MP-1025. 취소할지 정할 발주: P-06/MP-1022
+
+$ uv run python -m mulpure.tasks.purchase cancel P-06
+취소할 발주
+  P-06/MP-1022: 75개 {"order_no": 1, "status": "접수"}
+세트에서 접수되지 않은 상품
+  MP-1025 칫솔꽂이: 지금 팔 수 있는 수량 75, 목표 150
+취소하려면 --yes, 그대로 두려면 --no 까닭. --by 사번도 적기
+
+$ uv run python -m mulpure.tasks.purchase cancel P-06 --yes --by E101
+undone: 빠진 상품 MP-1025. 나머지를 취소함
+
+$ uv run python -m mulpure.tasks.purchase orders
+우리 기록
+  P-06/MP-1022: undone {"order_no": 1, "status": "접수"}
+    2026-12-22 07:01 UTC, E101: 취소를 승인함
+협력사 기록
+  1번: MP-1022 75개 취소
+

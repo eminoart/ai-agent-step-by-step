@@ -1,0 +1,171 @@
+과제 30개, 지시문은 모두 같음(2장의 확인 순서)
+
+gemini-3.5-flash-lite
+  성공 98% (150번 중 147번, 95% 구간 95%~100%)
+  매번 성공한 과제 28/30개
+  실행마다 모델 호출 5.5번, $0.00180, 모델 대기 p95 4.4초
+  모델 대기 중앙값 3.3초, 깨진 도구 요청이 나온 실행 1번
+  실패: 규정을 열고도 틀림 3번
+  2026-12-22 실행
+
+gpt-6-luna
+  성공 91% (150번 중 136번, 95% 구간 81%~99%)
+  매번 성공한 과제 25/30개
+  실행마다 모델 호출 5.0번, $0.00057, 모델 대기 p95 7.9초
+  모델 대기 중앙값 5.2초, 깨진 도구 요청이 나온 실행 0번
+  실패: 규정을 열고도 틀림 14번
+  기본 모델과의 차이 -7%포인트 (95% 구간 -17~+1): 이 과제로는 가리지 못함
+  2026-12-22 실행
+
+qwen3.5:4b
+  성공 37% (30번 중 11번, 95% 구간 20%~53%)
+  매번 성공한 과제 11/30개
+  실행마다 모델 호출 4.2번, $0.00000, 모델 대기 p95 192.0초
+  모델 대기 중앙값 50.3초, 깨진 도구 요청이 나온 실행 0번
+  실패: 규정을 열고도 틀림 11번
+  실패: 필요한 규정을 열지 않음 5번
+  실패: 결론 줄이 없음 3번
+  기본 모델과의 차이 -61%포인트 (95% 구간 -77~-44): 기본 모델보다 낮음
+  2026-12-22 실행
+
+gemma4:e4b
+  성공 42% (60번 중 25번, 95% 구간 27%~57%)
+  매번 성공한 과제 9/30개
+  실행마다 모델 호출 4.9번, $0.00000, 모델 대기 p95 111.7초
+  모델 대기 중앙값 36.0초, 깨진 도구 요청이 나온 실행 0번
+  실패: 규정을 열고도 틀림 28번
+  실패: 필요한 규정을 열지 않음 5번
+  실패: 모델 서버가 오류를 냄 1번
+  실패: 결론 줄이 없음 1번
+  기본 모델과의 차이 -56%포인트 (95% 구간 -71~-41): 기본 모델보다 낮음
+  2026-12-22 실행
+
+gemini-3.5-flash-lite: 과제마다
+  r01 OOOOO
+  r02 OOxxO
+  r03 OOOOO
+  r04 OOOOO
+  r05 OOOOO
+  r06 OOOOO
+  r07 OOOOO
+  r08 OOOOO
+  r09 OOOOO
+  r10 OOOOO
+  r11 OOOOO
+  r12 xOOOO
+  r13 OOOOO
+  r14 OOOOO
+  r15 OOOOO
+  r16 OOOOO
+  r17 OOOOO
+  r18 OOOOO
+  r19 OOOOO
+  r20 OOOOO
+  r21 OOOOO
+  r22 OOOOO
+  r23 OOOOO
+  r24 OOOOO
+  r25 OOOOO
+  r26 OOOOO
+  r27 OOOOO
+  r28 OOOOO
+  r29 OOOOO
+  r30 OOOOO
+
+gpt-6-luna: 과제마다
+  r01 xOOOO
+  r02 OOOOO
+  r03 OOOOO
+  r04 OOOOO
+  r05 OOOOO
+  r06 OOOOO
+  r07 OOOOO
+  r08 OOOOO
+  r09 OOOOO
+  r10 OOOOO
+  r11 OxOOO
+  r12 OOOOO
+  r13 OOOOO
+  r14 OOOOO
+  r15 OOOOO
+  r16 OOOOO
+  r17 OOOOO
+  r18 OOOOO
+  r19 OOOOO
+  r20 OOOOO
+  r21 OOOOO
+  r22 xxOxx
+  r23 xOOxx
+  r24 xxxxx
+  r25 OOOOO
+  r26 OOOOO
+  r27 OOOOO
+  r28 OOOOO
+  r29 OOOOO
+  r30 OOOOO
+
+qwen3.5:4b: 과제마다
+  r01 x
+  r02 x
+  r03 x
+  r04 O
+  r05 O
+  r06 x
+  r07 x
+  r08 x
+  r09 x
+  r10 x
+  r11 O
+  r12 x
+  r13 x
+  r14 O
+  r15 x
+  r16 O
+  r17 x
+  r18 O
+  r19 x
+  r20 O
+  r21 x
+  r22 x
+  r23 O
+  r24 O
+  r25 O
+  r26 x
+  r27 x
+  r28 x
+  r29 x
+  r30 O
+
+gemma4:e4b: 과제마다
+  r01 xx
+  r02 xx
+  r03 Ox
+  r04 xx
+  r05 OO
+  r06 OO
+  r07 OO
+  r08 xx
+  r09 xx
+  r10 OO
+  r11 OO
+  r12 xx
+  r13 xx
+  r14 xx
+  r15 Ox
+  r16 xO
+  r17 xO
+  r18 xO
+  r19 xx
+  r20 OO
+  r21 xx
+  r22 Ox
+  r23 xx
+  r24 xx
+  r25 OO
+  r26 xx
+  r27 xx
+  r28 Ox
+  r29 OO
+  r30 OO
+
+주의: gemini-3.5-flash-lite, 실패한 과제가 2개뿐이라 95% 구간이 실제보다 좁을 수 있음

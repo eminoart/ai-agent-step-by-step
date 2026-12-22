@@ -1,0 +1,34 @@
+$ python3.12 install.py --pip --to ../agent-book-pip
+파일 59개가 목록과 같음
+설치함: appendix1
+설치함: appendix2
+설치함: appendix3
+설치함: appendix4
+설치함: ch00
+설치함: ch01
+설치함: ch02
+설치함: ch03
+설치함: ch04
+설치함: ch05
+설치함: ch06
+설치함: ch07
+설치함: ch08
+설치함: ch09
+설치함: ch10
+설치함: ch11
+설치함: ch12
+
+$ cd ../agent-book-pip/code/ch00
+
+$ source .venv/bin/activate
+
+$ python -m agentkit.check
+버전: Python 3.12.3, google-genai 3.12.0, mcp 2.4.0, pydantic 2.14.4
+새로 부르기: 건너뜀(--live를 붙이면 확인)
+다시 보기: gemini-3.5-flash-lite: 준비됨
+데이터베이스: products 40행, stock 120행
+
+$ pytest -q
+........................                                                 [100%]
+24 passed in 0.48s
+

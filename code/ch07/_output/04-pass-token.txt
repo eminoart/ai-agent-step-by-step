@@ -1,0 +1,11 @@
+신청자를 대신하는 토큰에 적힌 것
+  sub: E104
+  act: {'sub': 'access-agent'}
+  aud: http://127.0.0.1:<포트>/mcp
+  scope: access:read access:grant
+
+받은 토큰을 그대로 넘김
+  대상을 확인하는 장부 서버 -> 거절됨: The MCP server rejected the access token
+  확인하지 않는 장부 서버 -> 장부 기록: 부른 쪽 access-agent, 주체 E104
+계정 서버가 장부 서버용 토큰을 따로 받음
+  대상을 확인하는 장부 서버 -> 장부 기록: 부른 쪽 accounts-server, 주체 accounts-server

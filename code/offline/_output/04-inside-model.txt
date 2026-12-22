@@ -1,0 +1,17 @@
+$ sed -i s/127.0.0.1:11434/10.20.0.5:11434/ src/agentkit/llm.py
+
+$ grep -n ^LOCAL_URL src/agentkit/llm.py
+28:LOCAL_URL = "http://10.20.0.5:11434/v1"
+
+$ AGENT_MODEL=qwen3.5:4b uv run python -m mulpure.tasks.rules E105 "아내가 출산했어요. 휴가 며칠 써요?" --live
+[모델이 요청] get_employee {'employee_id': 'E105'}
+  [결과] {"employee_id": "E105", "name": "정마루", "hired_on": "2021-02-01", "employment": "정규직", "team": "물류팀", "workplace": "물류센터", "birth_year": 1985}
+[답]
+가짜 서버가 정해 둔 답입니다.
+결론: 0일
+
+연 규정: 없음
+
+# 가짜 서버가 받은 요청
+10.20.0.5 - - [22/Dec/2026 14:25:17] "POST /v1/responses HTTP/1.1" 200 -
+10.20.0.5 - - [22/Dec/2026 14:25:17] "POST /v1/responses HTTP/1.1" 200 -

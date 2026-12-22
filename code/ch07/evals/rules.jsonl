@@ -1,0 +1,30 @@
+{"id": "r01", "employee_id": "E101", "question": "제 연차가 지금 기준으로 며칠이에요?", "expect": 20, "needs": ["HR-01"]}
+{"id": "r02", "employee_id": "E102", "question": "연차 며칠 받아요?", "expect": 17, "needs": ["HR-01"]}
+{"id": "r03", "employee_id": "E104", "question": "입사한 지 얼마 안 됐는데 지금까지 생긴 연차가 며칠이에요?", "expect": 5, "needs": ["HR-01"]}
+{"id": "r04", "employee_id": "E106", "question": "저 연차 며칠이에요?", "expect": 7.5, "needs": ["HR-02"]}
+{"id": "r05", "employee_id": "E108", "question": "저도 근속이 꽤 됐는데 연차 며칠이에요?", "expect": 15, "needs": ["HR-02"]}
+{"id": "r06", "employee_id": "E105", "question": "올해 남은 연차 넘기면 언제까지 써야 돼요?", "expect": "2027-06-30", "needs": ["HR-03"]}
+{"id": "r07", "employee_id": "E101", "question": "연차가 8일 남았어요. 내년으로 며칠 넘어가요?", "expect": 5, "needs": ["HR-03"]}
+{"id": "r08", "employee_id": "E103", "question": "할머니가 돌아가셨어요. 휴가 며칠 쓸 수 있어요?", "expect": 4, "needs": ["HR-04", "HR-13"]}
+{"id": "r09", "employee_id": "E101", "question": "아내 할아버지가 돌아가셨는데 며칠 쉬어요?", "expect": 2, "needs": ["HR-04"]}
+{"id": "r10", "employee_id": "E107", "question": "언니 결혼식인데 경조휴가 며칠이에요?", "expect": "담당자 확인", "needs": ["HR-04"]}
+{"id": "r11", "employee_id": "E104", "question": "다음 달에 결혼해요. 경조금 얼마 나와요?", "expect": 250000, "needs": ["HR-05"]}
+{"id": "r12", "employee_id": "E106", "question": "아버지가 돌아가셨는데 경조금 얼마 나와요?", "expect": 0, "needs": ["HR-05"]}
+{"id": "r13", "employee_id": "E102", "question": "장인어른이 돌아가셨어요. 경조금 얼마예요?", "expect": 300000, "needs": ["HR-05"]}
+{"id": "r14", "employee_id": "E105", "question": "아내가 곧 출산해요. 휴가를 네 번에 나눠 쓸 수 있어요?", "expect": "불가", "needs": ["HR-06"]}
+{"id": "r15", "employee_id": "E106", "question": "감기로 하루 쉬었는데 진단서 내야 해요?", "expect": "필요", "needs": ["HR-02"]}
+{"id": "r16", "employee_id": "E103", "question": "독감으로 이틀 쉬면 진단서가 필요해요?", "expect": "불필요", "needs": ["HR-07"]}
+{"id": "r17", "employee_id": "E110", "question": "올해 복지포인트 얼마 받아요?", "expect": 300000, "needs": ["HR-08"]}
+{"id": "r18", "employee_id": "E108", "question": "복지포인트로 기름 넣어도 돼요?", "expect": "불가", "needs": ["HR-08"]}
+{"id": "r19", "employee_id": "E102", "question": "복지포인트로 안경 맞춰도 돼요?", "expect": "가능", "needs": ["HR-08"]}
+{"id": "r20", "employee_id": "E107", "question": "올해 건강검진 대상이에요?", "expect": "대상", "needs": ["HR-09"]}
+{"id": "r21", "employee_id": "E105", "question": "올해 건강검진 받아야 해요?", "expect": "대상", "needs": ["HR-09"]}
+{"id": "r22", "employee_id": "E109", "question": "배우자 건강검진비도 나와요?", "expect": "불가", "needs": ["HR-09"]}
+{"id": "r23", "employee_id": "E102", "question": "재택근무 일주일에 며칠까지 돼요?", "expect": 3, "needs": ["HR-10", "HR-13"]}
+{"id": "r24", "employee_id": "E110", "question": "재택근무 지금 신청해도 돼요?", "expect": "불가", "needs": ["HR-10"]}
+{"id": "r25", "employee_id": "E109", "question": "재택근무 하고 싶은데 돼요?", "expect": "불가", "needs": ["HR-10"]}
+{"id": "r26", "employee_id": "E101", "question": "이번 분기에 강의 들으면 얼마까지 지원돼요?", "expect": 300000, "needs": ["HR-11", "HR-13"]}
+{"id": "r27", "employee_id": "E103", "question": "업무 책 사려는데 한 달에 얼마까지 돼요?", "expect": 30000, "needs": ["HR-11"]}
+{"id": "r28", "employee_id": "E107", "question": "장기근속 휴가 며칠 받아요?", "expect": 5, "needs": ["HR-12"]}
+{"id": "r29", "employee_id": "E104", "question": "키우던 강아지가 죽었는데 경조휴가 쓸 수 있어요?", "expect": "담당자 확인", "needs": ["HR-04"]}
+{"id": "r30", "employee_id": "E101", "question": "육아휴직 하면 회사가 급여를 얼마나 더 줘요?", "expect": "담당자 확인", "needs": []}

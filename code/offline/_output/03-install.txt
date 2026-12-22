@@ -1,0 +1,54 @@
+$ export PATH="$PWD:$PATH"
+
+$ uv python install 3.12 --offline --no-bin --mirror "file://$PWD/python"
+Downloading cpython-3.12.13-linux-x86_64-gnu (download) (32.6MiB)
+ Downloaded cpython-3.12.13-linux-x86_64-gnu (download)
+Installed Python 3.12.13 in 794ms
+ + cpython-3.12.13-linux-x86_64-gnu
+
+$ uv run --offline --no-project --python 3.12 install.py --to ../agent-book
+파일 59개가 목록과 같음
+설치함: appendix1
+설치함: appendix2
+설치함: appendix3
+설치함: appendix4
+설치함: ch00
+설치함: ch01
+설치함: ch02
+설치함: ch03
+설치함: ch04
+설치함: ch05
+설치함: ch06
+설치함: ch07
+설치함: ch08
+설치함: ch09
+설치함: ch10
+설치함: ch11
+설치함: ch12
+
+$ cd ../agent-book/code/ch00
+
+$ uv run python -m agentkit.check
+버전: Python 3.12.13, google-genai 3.12.0, mcp 2.4.0, pydantic 2.14.4
+새로 부르기: 건너뜀(--live를 붙이면 확인)
+다시 보기: gemini-3.5-flash-lite: 준비됨
+데이터베이스: products 40행, stock 120행
+
+$ uv run python evals/ch00_replay.py
+gemini-3.5-flash-lite, 요청 2종 x 10회, 2026-12-22 실행
+
+도구 요청: 출력 2가지, 중앙값 0.56초
+안내문: 출력 10가지, 중앙값 1.04초
+
+시도 번호를 빼고 다시 보기
+도구 요청: 출력 1가지
+안내문: 출력 1가지
+
+새로 부르기: 16.23초, $0.00504
+다시 보기: 0.00초, $0
+두 번 다시 본 출력이 같은가: True
+
+$ uv run pytest -q
+........................                                                 [100%]
+24 passed in 0.52s
+

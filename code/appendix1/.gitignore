@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+*.db
+# reset이 만드는 실습 폴더
+work/

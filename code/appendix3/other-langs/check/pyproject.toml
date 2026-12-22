@@ -1,0 +1,22 @@
+[project]
+name = "other-langs-check"
+version = "0.1.0"
+description = "다른 언어로 만든 서버와 계산을 파이썬에서 확인하기"
+requires-python = ">=3.12,<3.13"
+dependencies = ["agentkit", "rfc8785==0.1.4"]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "pytest-asyncio==1.5.0"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+# 6장의 승인, 7장의 토큰 인자, 8장의 run_once가 함께 들어 있다
+agentkit = { path = "../../../ch08", editable = true }
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]

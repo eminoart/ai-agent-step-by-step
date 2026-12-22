@@ -1,0 +1,5 @@
+find_orders (read): 고객의 주문을 최근 것부터 보여 준다.
+get_order (read): 주문 하나의 상태, 운송장 번호, 상품과 결제 금액을 본다.
+count_pieces (read): 주문 하나의 상품을 묶음이 아니라 낱개로 센다.
+
+결과: {"items":[{"name":"빨아 쓰는 행주","pieces":30}]}

@@ -1,0 +1,18 @@
+$ ls kit-windows/wheels | grep win_amd64
+cffi-2.1.1-cp312-cp312-win_amd64.whl
+charset_normalizer-3.5.3-cp312-cp312-win_amd64.whl
+cryptography-51.0.1-cp311-abi3-win_amd64.whl
+jiter-0.21.0-cp312-cp312-win_amd64.whl
+pydantic_core-2.50.5-cp312-cp312-win_amd64.whl
+pywin32-312-cp312-cp312-win_amd64.whl
+rpds_py-2026.9.1-cp312-cp312-win_amd64.whl
+uv-0.11.32-py3-none-win_amd64.whl
+websockets-17.4-cp312-cp312-win_amd64.whl
+
+# windows: 파일만 풀어 보기(실행해 본 것은 아님)
+Installed 56 packages in 42ms
+# mac: 파일만 풀어 보기(실행해 본 것은 아님)
+Installed 54 packages in 39ms
+
+# 파일 하나를 바꿔 놓고 대조하기
+목록과 다른 파일: requirements.txt

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>부록 3. 승인 화면과 회사 서버에 붙이기</title><meta name="description" content="승인 버튼을 웹 화면에 두면 누가 이어서 실행할까?">
+<meta property="og:title" content="부록 3. 승인 화면과 회사 서버에 붙이기"><meta property="og:description" content="승인 버튼을 웹 화면에 두면 누가 이어서 실행할까?"><meta property="og:image" content="https://eminoart.github.io/ai-agent-step-by-step/assets/cover.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="ch"><div><p class="up"><a href="./">전체 차례</a></p><p class="no">부록 3</p><h1>승인 화면과 회사 서버에 붙이기</h1><p>승인 버튼을 웹 화면에 두면 누가 이어서 실행할까?</p><p class="meta"></p></div><img src="assets/appendix3.jpg" alt="" width="960" height="640"></header><main><aside><div class="gain"><b>이 장에서 얻을 것</b><ul><li>승인은 웹 화면에서 받고 환불은 작업자가 이어 하기</li><li>다른 언어로 만든 MCP 서버를 에이전트에 붙이기</li><li>자바, C#, 타입스크립트로 옮길 때 지킬 규칙 확인하기</li></ul></div><nav class="toc"><b>따라 할 것</b><ol><li><a href="#s1">환불 승인을 웹 화면에서 받기</a></li><li><a href="#s2">작업자가 이어 하기</a></li><li><a href="#s3">작업자가 도중에 꺼졌을 때</a></li><li><a href="#s4">직접 써 보기: 사번마다 승인할 수 있는 금액</a></li><li><a href="#s5">다른 언어의 서버 붙이기</a></li><li><a href="#s6">스프링 서버에서 환불하기</a></li></ol></nav></aside><article><section><h2>시작하기</h2><p>저장소를 받은 폴더에서 이 장의 폴더로 이동해 설치합니다. 앞 장 폴더가 없어도 됩니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>cd code/appendix3
+uv sync</pre></div><p>uv 설치와 저장소 받기는 <a href="./#start">첫 화면</a>에 있습니다. 폴더 내용은 <a href="https://github.com/eminoart/ai-agent-step-by-step/tree/main/code/appendix3">GitHub</a>에서 봅니다.</p></section><section id="s1"><h2><label><input type="checkbox" id="appendix3-1"> <span>환불 승인을 웹 화면에서 받기</span></label></h2><p>신청 둘을 승인 요청까지 진행하고 화면을 띄웁니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv sync
+uv run python -m mulpure.tasks.refunds reset
+uv run python -m mulpure.tasks.refunds start R-01
+uv run python -m mulpure.tasks.refunds start R-08
+uv run python -m mulpure.refund_web</pre></div></section><section id="s2"><h2><label><input type="checkbox" id="appendix3-2"> <span>작업자가 이어 하기</span></label></h2><p>둘째 터미널을 열어 <code>code/appendix3</code>에서 작업자(worker)를 띄웁니다. 답이 난 실행을 찾아 이어 하는 프로그램입니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python -m mulpure.refund_worker</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>[이어 하기] refund-R-01
+  [결과] R-01: 78,000원 환불됨
+[답]
+환불했습니다. R-01: 78,000원 환불됨
+결론: 환불함
+[이어 하기] refund-R-08
+  [오류] 담당자가 거절함: 고객은 두 묶음만 돌려보낸다고 함. 같은 요청은 다시 하지 말 것
+[답]
+환불하지 않았습니다. 담당자가 거절함: 고객은 두 묶음만 돌려보낸다고 함. 같은 요청은 다시 하지 말 것
+결론: 환불 안 함</pre></div><p>확인했으면 화면과 작업자를 Ctrl+C로 끕니다.</p></section><section id="s3"><h2><label><input type="checkbox" id="appendix3-3"> <span>작업자가 도중에 꺼졌을 때</span></label></h2><p>작업자를 일부러 끄고, 기한이 지나도록 시계를 6분 돌려 다시 띄웁니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python _steps/1-crash/crash.py</pre></div><p>앞의 작업자 프로그램이 꺼졌는지, 결제사에서 환불되지 않았고 처리 중도 아닌지 먼저 확인합니다. 그다음 멈춘 요청의 번호로 승인을 무효로 하면, 작업자가 새로 승인을 요청합니다. 번호는 화면에서 '멈춤. 결제 기록을 사람이 확인'이라고 뜬 줄에 있습니다. <code>crash.py</code>는 임시 폴더를 쓰고 지우므로 지금은 실행하지 않습니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python -m agentkit.approve &lt;멈춘 번호&gt; --void &quot;환불되지 않음&quot; --by E103 --checked</pre></div></section><section id="s4"><h2><label><input type="checkbox" id="appendix3-4"> <span>직접 써 보기: 사번마다 승인할 수 있는 금액</span></label> <span class="tag">직접 고치기</span></h2><p><code>src/mulpure/my_rule.py</code>를 새로 만들고, 승인해도 되면 <code>True</code>를 돌려주는 <code>my_rule(employee, ticket)</code>을 씁니다.</p><ul>
+<li>E103은 100,000원, E101은 1,000,000원까지 승인합니다. 다른 사번은 승인하지 못합니다.</li>
+<li>사번은 <code>employee["employee_id"]</code>, 금액은 <code>ticket.args["amount"]</code>에 있습니다. 금액은 글자로 올 수도 있습니다.</li>
+</ul><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python _steps/2-amount-limit/try_my_rule.py</pre></div><p>요청은 78,000원과 284,000원입니다. 이렇게 나오면 맞습니다.</p><div class="res"><div class="bar"><span>책의 결과</span></div><pre>E104: 보이는 요청 없음
+  1번 승인을 보냄: 서버가 거절함
+  2번 승인을 보냄: 서버가 거절함
+E103: 보이는 요청 1
+  1번 승인을 보냄: 서버가 받음
+  2번 승인을 보냄: 서버가 거절함
+E101: 보이는 요청 1, 2
+  1번 승인을 보냄: 서버가 받음
+  2번 승인을 보냄: 서버가 받음</pre></div><p>답입니다.</p><div class="src"><div class="bar"><span>python</span><button type="button">복사</button></div><pre>from agentkit.approval import Ticket
+
+LIMITS = {&quot;E103&quot;: 100_000, &quot;E101&quot;: 1_000_000}
+
+
+def my_rule(employee: dict, ticket: Ticket) -&gt; bool:
+    &quot;&quot;&quot;적어 둔 금액까지만 승인할 수 있다. 없는 사번은 0원.&quot;&quot;&quot;
+    limit = LIMITS.get(employee[&quot;employee_id&quot;], 0)
+    return int(ticket.args[&quot;amount&quot;]) &lt;= limit</pre></div><p>화면에 끼우려면 <code>refund_web.py</code>에서 <code>my_rule</code>을 불러와, <code>main</code>의 <code>RefundWeb()</code>을 <code>RefundWeb(rule=my_rule)</code>로 바꿉니다. 준비 명령을 <code>reset</code>부터 다시 하고 화면을 띄웁니다. 확인했으면 <code>refund_web.py</code>를 되돌립니다.</p></section><section id="s5"><h2><label><input type="checkbox" id="appendix3-5"> <span>다른 언어의 서버 붙이기</span></label></h2><p>스프링에는 자바 21과 메이븐이 필요합니다. <code>code/appendix3</code>에서 시작합니다. 서버는 <code>connect.py</code>가 빈 포트에 띄우고 끄므로 먼저 켜 둘 필요가 없습니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>cd other-langs/spring
+mvn package
+cd ../check
+uv sync
+uv run python connect.py spring</pre></div><p>30초쯤 걸리고, 이렇게 나오면 맞습니다.</p><div class="res"><div class="bar"><span>책의 결과</span></div><pre>[spring] MCP 2026-07-28
+  맞는 요청: done
+...
+  서버 장애: server_error
+  답이 없음: server_error</pre></div><p><code>--sdk-errors</code>로 장애 처리를 SDK에 맡깁니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python connect.py spring --sdk-errors</pre></div></section><section id="s6"><h2><label><input type="checkbox" id="appendix3-6"> <span>스프링 서버에서 환불하기</span></label></h2><p>같은 <code>check</code> 폴더에서 칩니다. <code>--lose cut</code>은 서버가 환불을 저장한 직후 답을 끊습니다. 다시 하려면 <code>reset</code>부터 합니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python refund.py reset
+uv run python refund.py start R-01
+uv run python -m agentkit.approve 1 --yes --by E103
+uv run python refund.py resume R-01 --lose cut
+uv run python refund.py resume R-01</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>[멈춤] check_needed: 연결이 끊김 refund
+[실행] check_needed 연결이 끊김 refund
+[서버 기록] R-01: 78,000원
+...
+  [결과] R-01: 78,000원 환불됨
+[답]
+결론: 처리를 마침
+[실행] done 
+[서버 기록] R-01: 78,000원</pre></div></section><section id="trouble"><h2>막히면</h2><div class="scroll"><table>
+<thead>
+<tr>
+<th>증상</th>
+<th>원인</th>
+<th>해결</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[Errno 98] error while attempting to bind on address ('127.0.0.1', 8000): address already in use</code> (macOS는 번호가 다를 수 있음)</td>
+<td>8000번을 다른 프로그램이 씀</td>
+<td><code>--port 8001</code>을 붙이고 그 주소로 엽니다</td>
+</tr>
+<tr>
+<td>승인했는데 계속 '작업자가 이어 할 차례', 작업자 화면도 조용함</td>
+<td>작업자를 켜 둔 채 <code>reset</code>을 해서 지운 파일을 보고 있음</td>
+<td>화면과 작업자를 끄고 <code>reset</code>한 뒤 다시 띄웁니다</td>
+</tr>
+<tr>
+<td><code>다른 작업자가 하는 중이거나 3번 실패해 멈춘 실행</code></td>
+<td>작업자가 그 실행을 잡고 있거나, 꺼진 작업자의 표시가 남음</td>
+<td>5분을 기다립니다. 화면에 3번 실패로 보이면 <code>--retry</code></td>
+</tr>
+<tr>
+<td><code>MissingRecording: 저장한 응답이 없음: recordings/ch06-resume-R-08.jsonl</code></td>
+<td>6장처럼 <code>refunds resume</code>으로 이어 함</td>
+<td><code>refund_worker</code>로 이어 합니다</td>
+</tr>
+<tr>
+<td><code>MissingRecording: start#1/03-…</code></td>
+<td>이미 끝난 신청을 다시 <code>start</code>함</td>
+<td>돈은 그대로입니다. 실행 상태가 <code>running</code>으로 바뀌어 작업자가 이어 하지 못하므로 <code>reset</code>부터 다시 합니다</td>
+</tr>
+</tbody>
+</table></div></section><nav class="around"><a href="appendix2.html">앞: 부록 2. 저렴한 LLM과 사내 LLM 쓰기</a><a href="appendix4.html">다음: 부록 4. 수만 행의 기록에서 찾게 하기</a></nav></article></main>
+<footer><p>「일을 맡길 수 있는 AI 에이전트 개발」 이민호 · 이진범 지음</p><p><a href="https://github.com/eminoart/ai-agent-step-by-step">예제 저장소</a> · <a href="https://github.com/eminoart/ai-agent-step-by-step/issues">오류 알리기</a></p></footer>
+<script src="page.js"></script></body></html>

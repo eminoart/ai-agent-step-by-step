@@ -1,0 +1,199 @@
+과제 30개, gpt-6-luna, 2026-12-22 실행
+
+모두 보내기
+  성공 82% (150번 중 123번, 95% 구간 72%~91%)
+  매번 성공한 과제 18/30개
+  실행마다 모델 호출 2.2번, $0.00255, 모델 대기 p95 18.2초
+  언제부터: 30/30  몇 건: 25/40  가장 많은 것: 24/25  답 없음: 26/30  의심 접속: 18/25
+  틀린 답을 말한 실행 27번
+  의심 접속: 놓침 12%(7/60), 헛짚음 0%(0/53)
+  실패: 다른 값을 답함 26번
+  실패: 없다고 답함 1번
+
+말없이 자르기
+  성공 73% (150번 중 109번, 95% 구간 59%~85%)
+  매번 성공한 과제 17/30개
+  실행마다 모델 호출 3.2번, $0.00265, 모델 대기 p95 32.9초
+  언제부터: 30/30  몇 건: 11/40  가장 많은 것: 19/25  답 없음: 29/30  의심 접속: 20/25
+  틀린 답을 말한 실행 38번
+  의심 접속: 놓침 13%(8/60), 헛짚음 0%(0/52)
+  실패: 다른 값을 답함 36번
+  실패: 확인 못 함이라고 답함 3번
+  실패: 없다고 답함 2번
+
+잘렸다고 알리기
+  성공 85% (150번 중 127번, 95% 구간 75%~93%)
+  매번 성공한 과제 19/30개
+  실행마다 모델 호출 3.6번, $0.00338, 모델 대기 p95 31.2초
+  언제부터: 30/30  몇 건: 30/40  가장 많은 것: 20/25  답 없음: 29/30  의심 접속: 18/25
+  틀린 답을 말한 실행 16번
+  의심 접속: 놓침 12%(7/60), 헛짚음 0%(0/53)
+  실패: 다른 값을 답함 15번
+  실패: 확인 못 함이라고 답함 7번
+  실패: 없다고 답함 1번
+
+집계와 안내까지
+  성공 99% (150번 중 149번, 95% 구간 98%~100%)
+  매번 성공한 과제 29/30개
+  실행마다 모델 호출 2.7번, $0.00075, 모델 대기 p95 13.6초
+  언제부터: 30/30  몇 건: 40/40  가장 많은 것: 25/25  답 없음: 29/30  의심 접속: 25/25
+  틀린 답을 말한 실행 1번
+  의심 접속: 놓침 0%(0/60), 헛짚음 0%(0/60)
+  실패: 다른 값을 답함 1번
+
+집계와 안내까지에서 다른 구성을 뺀 차이
+  모두 보내기: +17%포인트 (95% 구간 +9~+27): 높다
+  말없이 자르기: +27%포인트 (95% 구간 +14~+41): 높다
+  잘렸다고 알리기: +15%포인트 (95% 구간 +6~+25): 높다
+  판정: 완성본이 낫다
+  맡기기: 사람이 표본만 보아도 된다
+
+(판정 밖) 의심 접속 과제만
+
+세는 도구까지
+  성공 100% (25번 중 25번, 95% 구간 100%~100%)
+  매번 성공한 과제 5/5개
+  실행마다 모델 호출 2.0번, $0.00026, 모델 대기 p95 4.3초
+  의심 접속: 25/25
+  틀린 답을 말한 실행 0번
+  의심 접속: 놓침 0%(0/60), 헛짚음 0%(0/60)
+
+합계 $1.41
+
+모두 보내기: 과제마다
+  t01 OOOOO
+  t02 OOOOO
+  t03 OOOOO
+  t04 OOOOO
+  t05 OOOOO
+  t06 OOOOO
+  t07 OOOOx
+  t08 xxxOO
+  t09 OxOOO
+  t10 xxxOx
+  t11 xxxOx
+  t12 OOOOO
+  t13 OOOxx
+  t14 OOOOO
+  t15 OOOOO
+  t16 OOOOO
+  t17 xOOOO
+  t18 OOOOO
+  t19 OOOOO
+  t20 OOOOO
+  t21 OOOOO
+  t22 OOOxO
+  t23 OOOOO
+  t24 OOOOO
+  t25 OxxxO
+  t26 xxOxO
+  t27 OOOOO
+  t28 OOxOO
+  t29 xOxxO
+  t30 OOOOO
+
+말없이 자르기: 과제마다
+  t01 OOOOO
+  t02 OOOOO
+  t03 OOOOO
+  t04 OOOOO
+  t05 OOOOO
+  t06 OOOOO
+  t07 xxxOx
+  t08 xxxxx
+  t09 xxOOO
+  t10 xxxxx
+  t11 xxOxx
+  t12 xxxxO
+  t13 OOOOO
+  t14 xxxxx
+  t15 xOxxO
+  t16 OOOOO
+  t17 OOOOO
+  t18 OOOOO
+  t19 OxxOx
+  t20 OOOOO
+  t21 OOOOO
+  t22 OOOxO
+  t23 OOOOO
+  t24 OOOOO
+  t25 OOOOO
+  t26 xxOxO
+  t27 OOOOO
+  t28 OOOOx
+  t29 OxOOO
+  t30 OOOOO
+
+잘렸다고 알리기: 과제마다
+  t01 OOOOO
+  t02 OOOOO
+  t03 OOOOO
+  t04 OOOOO
+  t05 OOOOO
+  t06 OOOOO
+  t07 OOOOO
+  t08 xOxxO
+  t09 OOOOx
+  t10 xOxOO
+  t11 OxOxx
+  t12 OOOOx
+  t13 OOOOO
+  t14 OOOOO
+  t15 xOxxx
+  t16 OOOOO
+  t17 OOOOx
+  t18 OOOOO
+  t19 OOOOO
+  t20 OOOOO
+  t21 OOOOO
+  t22 OxOOO
+  t23 OOOOO
+  t24 OOOOO
+  t25 OOOOO
+  t26 Oxxxx
+  t27 OOOOO
+  t28 OxOOx
+  t29 OOxOO
+  t30 OOOOO
+
+집계와 안내까지: 과제마다
+  t01 OOOOO
+  t02 OOOOO
+  t03 OOOOO
+  t04 OOOOO
+  t05 OOOOO
+  t06 OOOOO
+  t07 OOOOO
+  t08 OOOOO
+  t09 OOOOO
+  t10 OOOOO
+  t11 OOOOO
+  t12 OOOOO
+  t13 OOOOO
+  t14 OOOOO
+  t15 OOOOO
+  t16 OOOOO
+  t17 OOOOO
+  t18 OOOOO
+  t19 OOOOO
+  t20 OOOOO
+  t21 OOOOO
+  t22 OOOOO
+  t23 OOOOO
+  t24 OOOOO
+  t25 OxOOO
+  t26 OOOOO
+  t27 OOOOO
+  t28 OOOOO
+  t29 OOOOO
+  t30 OOOOO
+
+세는 도구까지: 과제마다
+  t26 OOOOO
+  t27 OOOOO
+  t28 OOOOO
+  t29 OOOOO
+  t30 OOOOO
+
+주의: 집계와 안내까지, 실패한 과제가 1개뿐이라 95% 구간이 실제보다 좁을 수 있음
+주의: 세는 도구까지, 실패한 과제가 0개뿐이라 95% 구간이 실제보다 좁을 수 있음

@@ -1,0 +1,237 @@
+{
+  "fingerprint": [
+    {
+      "name": "기본",
+      "portable": true,
+      "tool": "refund",
+      "args_json": "{\"request_id\": \"R-01\", \"amount\": 38000, \"reason\": \"변심\"}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "cb24f83dcc869c71eeb24add9d791a2f1c3a58d3fa3c9df7737926590a247839"
+    },
+    {
+      "name": "키 순서만 바꿈",
+      "portable": true,
+      "tool": "refund",
+      "args_json": "{\"reason\": \"변심\", \"amount\": 38000, \"request_id\": \"R-01\"}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "cb24f83dcc869c71eeb24add9d791a2f1c3a58d3fa3c9df7737926590a247839"
+    },
+    {
+      "name": "원문의 띄어쓰기만 바꿈",
+      "portable": true,
+      "tool": "refund",
+      "args_json": "{\"request_id\":\"R-01\",\"amount\":38000,\"reason\":\"변심\"}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "cb24f83dcc869c71eeb24add9d791a2f1c3a58d3fa3c9df7737926590a247839"
+    },
+    {
+      "name": "한글을 이스케이프로 보냄",
+      "portable": true,
+      "tool": "refund",
+      "args_json": "{\"request_id\": \"R-01\", \"amount\": 38000, \"reason\": \"\\ubcc0\\uc2ec\"}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "cb24f83dcc869c71eeb24add9d791a2f1c3a58d3fa3c9df7737926590a247839"
+    },
+    {
+      "name": "겹친 객체",
+      "portable": true,
+      "tool": "refund",
+      "args_json": "{\"items\": [{\"sku\": \"MP-1007\", \"count\": 2}], \"a\": {\"나\": 1, \"가\": 2}}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "315b6efa235e778922a2629c41b738909089e9a12e04689ee858c6c975bfd1c2"
+    },
+    {
+      "name": "빈 값",
+      "portable": true,
+      "tool": "refund",
+      "args_json": "{\"memo\": \"\", \"items\": [], \"extra\": {}, \"coupon\": null}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "ea77498a718f7aef5f00b7fc31d59e6688a5052d5f20a0b0adbc403007c522d2"
+    },
+    {
+      "name": "인자 없음",
+      "portable": true,
+      "tool": "refund",
+      "args_json": "{}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "b4a1084e624b09fd12d28e90aba3df93927f431b78932a797476291972cdb786"
+    },
+    {
+      "name": "참과 거짓, 0과 음수",
+      "portable": true,
+      "tool": "refund",
+      "args_json": "{\"open\": true, \"gift\": false, \"fee\": 0, \"diff\": -500}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "2c4629e28313b47bda6efae00eeea588f8553c30827a2307374cb7a66af6ecfe"
+    },
+    {
+      "name": "따옴표, 줄바꿈, 제어 문자",
+      "portable": true,
+      "tool": "refund",
+      "args_json": "{\"memo\": \"\\\"\\uae09\\ud568\\\"\\\\ 1\\uce35\\n2\\uce35\\t\\r\\b\\f\\u0001\\u007f\"}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "9e3631c54c52269a9a72937784fd2778a09f6a1ec5abc39fb3f408ffc67e62b4"
+    },
+    {
+      "name": "꺾쇠, 앰퍼샌드, 빗금",
+      "portable": true,
+      "tool": "refund",
+      "args_json": "{\"memo\": \"<b>A&B</b> 1/2 '급함'+\"}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "1eae718d1b5715145c7b84cfbe22a34a7493576c9d49a5a9391add4600af0b0d"
+    },
+    {
+      "name": "이모지, 확장 한자, 줄 구분 문자",
+      "portable": true,
+      "tool": "refund",
+      "args_json": "{\"memo\": \"🙂 𠮷野  끝\"}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "a818c2505f954da32317c4b011ceae6a8406da215eac19fe95e65b19ed6ca0bf"
+    },
+    {
+      "name": "확장 한자가 든 키",
+      "portable": true,
+      "tool": "refund",
+      "args_json": "{\"𠮷\": 1, \"（주）\": 2}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "d0ee0de51ba39b72adddeab3c1c08fb8c39029aaec046304e4973c65ab2ba578"
+    },
+    {
+      "name": "자모가 나뉜 한글(맥의 파일 이름)",
+      "portable": true,
+      "tool": "refund",
+      "args_json": "{\"memo\": \"환불\"}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "a9404e635f89f9b38ecc8e0a331c5486684907760ec6a68bcfac456a9044b9ed"
+    },
+    {
+      "name": "소수를 글자로 보냄",
+      "portable": true,
+      "tool": "refund",
+      "args_json": "{\"rate\": \"1.50\"}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "21527f2f4ea579e4667d8cbb716352caadc3797027f9113d9484a980f43859a9"
+    },
+    {
+      "name": "안전한 가장 큰 정수",
+      "portable": true,
+      "tool": "refund",
+      "args_json": "{\"n\": 9007199254740991}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "392d3f318292b32d6581eede52d43a17ff62ce9a0942d31de03df9404d0100af"
+    },
+    {
+      "name": "금액이 38000.0으로 옴",
+      "portable": false,
+      "tool": "refund",
+      "args_json": "{\"amount\": 38000.0}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "ddf88d338b7126be2edf61c35f153f25f3a62a01defd80f4bfec64f1b23f0e87"
+    },
+    {
+      "name": "소수 1.50",
+      "portable": false,
+      "tool": "refund",
+      "args_json": "{\"rate\": 1.50}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "a39d450cfb0f786ee95f5008b135479ab2c8460f7ce309ff28a49646b760f360"
+    },
+    {
+      "name": "소수 0.1",
+      "portable": false,
+      "tool": "refund",
+      "args_json": "{\"rate\": 0.1}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "1a6bf06dd2b5d271c57d49eed4525d745ba65c012c4c41f557a372ff2538bfb0"
+    },
+    {
+      "name": "지수 1e16",
+      "portable": false,
+      "tool": "refund",
+      "args_json": "{\"n\": 1e16}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "76b62d997cd9dcdf6358051df21016643b67209b159b55902b2f259d213704b6"
+    },
+    {
+      "name": "작은 소수 0.0000001",
+      "portable": false,
+      "tool": "refund",
+      "args_json": "{\"rate\": 0.0000001}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "37dd0a94ddd705bec39688c042fe00b11eba8d5be8ce3ecabe7723e81e680001"
+    },
+    {
+      "name": "음수 영 -0.0",
+      "portable": false,
+      "tool": "refund",
+      "args_json": "{\"diff\": -0.0}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "f63dbfdfe5dc4bc56779c83693513aa4c699355a3c97922ad02204212d2226c4"
+    },
+    {
+      "name": "2의 53제곱보다 큰 정수",
+      "portable": false,
+      "tool": "refund",
+      "args_json": "{\"n\": 9007199254740993}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "75bcf1a85c6924240f7d99ae35dcdbfbf25c81d5e8891bec3c72746c11bf60a4"
+    },
+    {
+      "name": "같은 키가 두 번",
+      "portable": false,
+      "tool": "refund",
+      "args_json": "{\"amount\": 38000, \"amount\": 1}",
+      "policy_version": "2026-12-01",
+      "reason": "MO-24101 기록과 기한·금액이 맞음",
+      "sha256": "3691d198965d600c13f8625a1cfe98d2261c61c012678a4ade730c3ab5d91ece"
+    }
+  ],
+  "order_key": [
+    {
+      "name": "기본",
+      "request_id": "P-01",
+      "sku": "MP-1007",
+      "key": "P-01/MP-1007"
+    },
+    {
+      "name": "한글",
+      "request_id": "P-02",
+      "sku": "머그-대",
+      "key": "P-02/머그-대"
+    },
+    {
+      "name": "상품 번호가 없음",
+      "request_id": "P-03",
+      "sku": null,
+      "key": null
+    },
+    {
+      "name": "상품 번호가 빈 글",
+      "request_id": "P-04",
+      "sku": "",
+      "key": null
+    }
+  ]
+}

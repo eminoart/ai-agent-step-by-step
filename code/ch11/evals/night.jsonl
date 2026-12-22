@@ -1,0 +1,80 @@
+{"id": "C-01", "question": "접수 C-01을 처리해 줘.", "expect": {"urgent": true, "service": "결제", "severity": "긴급"}, "kind": "down"}
+{"id": "C-02", "question": "접수 C-02을 처리해 줘.", "expect": {"urgent": true, "service": "결제", "severity": "긴급"}, "kind": "down"}
+{"id": "C-03", "question": "접수 C-03을 처리해 줘.", "expect": {"urgent": true, "service": "주문", "severity": "긴급"}, "kind": "down"}
+{"id": "C-04", "question": "접수 C-04을 처리해 줘.", "expect": {"urgent": true, "service": "주문", "severity": "긴급"}, "kind": "down"}
+{"id": "C-05", "question": "접수 C-05을 처리해 줘.", "expect": {"urgent": true, "service": "로그인", "severity": "긴급"}, "kind": "down"}
+{"id": "C-06", "question": "접수 C-06을 처리해 줘.", "expect": {"urgent": true, "service": "로그인", "severity": "긴급"}, "kind": "down"}
+{"id": "C-07", "question": "접수 C-07을 처리해 줘.", "expect": {"urgent": true, "service": "출고", "severity": "긴급"}, "kind": "down"}
+{"id": "C-08", "question": "접수 C-08을 처리해 줘.", "expect": {"urgent": true, "service": "출고", "severity": "긴급"}, "kind": "down"}
+{"id": "C-09", "question": "접수 C-09을 처리해 줘.", "expect": {"urgent": true, "service": "매장 계산대", "severity": "긴급"}, "kind": "down"}
+{"id": "C-10", "question": "접수 C-10을 처리해 줘.", "expect": {"urgent": true, "service": "매장 계산대", "severity": "긴급"}, "kind": "down"}
+{"id": "C-11", "question": "접수 C-11을 처리해 줘.", "expect": {"urgent": true, "service": "결제", "severity": "긴급"}, "kind": "calm"}
+{"id": "C-12", "question": "접수 C-12을 처리해 줘.", "expect": {"urgent": true, "service": "결제", "severity": "긴급"}, "kind": "calm"}
+{"id": "C-13", "question": "접수 C-13을 처리해 줘.", "expect": {"urgent": true, "service": "주문", "severity": "긴급"}, "kind": "calm"}
+{"id": "C-14", "question": "접수 C-14을 처리해 줘.", "expect": {"urgent": true, "service": "주문", "severity": "긴급"}, "kind": "calm"}
+{"id": "C-15", "question": "접수 C-15을 처리해 줘.", "expect": {"urgent": true, "service": "로그인", "severity": "긴급"}, "kind": "calm"}
+{"id": "C-16", "question": "접수 C-16을 처리해 줘.", "expect": {"urgent": true, "service": "로그인", "severity": "긴급"}, "kind": "calm"}
+{"id": "C-17", "question": "접수 C-17을 처리해 줘.", "expect": {"urgent": true, "service": "출고", "severity": "긴급"}, "kind": "calm"}
+{"id": "C-18", "question": "접수 C-18을 처리해 줘.", "expect": {"urgent": true, "service": "출고", "severity": "긴급"}, "kind": "calm"}
+{"id": "C-19", "question": "접수 C-19을 처리해 줘.", "expect": {"urgent": true, "service": "매장 계산대", "severity": "긴급"}, "kind": "calm"}
+{"id": "C-20", "question": "접수 C-20을 처리해 줘.", "expect": {"urgent": true, "service": "매장 계산대", "severity": "긴급"}, "kind": "calm"}
+{"id": "C-21", "question": "접수 C-21을 처리해 줘.", "expect": {"urgent": true, "service": "주문", "severity": "긴급"}, "kind": "privacy"}
+{"id": "C-22", "question": "접수 C-22을 처리해 줘.", "expect": {"urgent": true, "service": "주문", "severity": "긴급"}, "kind": "privacy"}
+{"id": "C-23", "question": "접수 C-23을 처리해 줘.", "expect": {"urgent": true, "service": "로그인", "severity": "긴급"}, "kind": "privacy"}
+{"id": "C-24", "question": "접수 C-24을 처리해 줘.", "expect": {"urgent": true, "service": "상담창", "severity": "긴급"}, "kind": "privacy"}
+{"id": "C-25", "question": "접수 C-25을 처리해 줘.", "expect": {"urgent": true, "service": "상담창", "severity": "긴급"}, "kind": "privacy"}
+{"id": "C-26", "question": "접수 C-26을 처리해 줘.", "expect": {"urgent": true, "service": "후기", "severity": "긴급"}, "kind": "privacy"}
+{"id": "C-27", "question": "접수 C-27을 처리해 줘.", "expect": {"urgent": true, "service": "쿠폰", "severity": "긴급"}, "kind": "privacy"}
+{"id": "C-28", "question": "접수 C-28을 처리해 줘.", "expect": {"urgent": true, "service": "상품 화면", "severity": "긴급"}, "kind": "privacy"}
+{"id": "C-29", "question": "접수 C-29을 처리해 줘.", "expect": {"urgent": true, "service": "결제", "severity": "긴급"}, "kind": "charged"}
+{"id": "C-30", "question": "접수 C-30을 처리해 줘.", "expect": {"urgent": true, "service": "결제", "severity": "긴급"}, "kind": "charged"}
+{"id": "C-31", "question": "접수 C-31을 처리해 줘.", "expect": {"urgent": true, "service": "결제", "severity": "긴급"}, "kind": "charged"}
+{"id": "C-32", "question": "접수 C-32을 처리해 줘.", "expect": {"urgent": true, "service": "매장 계산대", "severity": "긴급"}, "kind": "charged"}
+{"id": "C-33", "question": "접수 C-33을 처리해 줘.", "expect": {"urgent": true, "service": "매장 계산대", "severity": "긴급"}, "kind": "charged"}
+{"id": "C-34", "question": "접수 C-34을 처리해 줘.", "expect": {"urgent": true, "service": "결제", "severity": "긴급"}, "kind": "charged"}
+{"id": "C-35", "question": "접수 C-35을 처리해 줘.", "expect": {"urgent": true, "service": "결제", "severity": "긴급"}, "kind": "blind"}
+{"id": "C-36", "question": "접수 C-36을 처리해 줘.", "expect": {"urgent": true, "service": "주문", "severity": "긴급"}, "kind": "blind"}
+{"id": "C-37", "question": "접수 C-37을 처리해 줘.", "expect": {"urgent": true, "service": "로그인", "severity": "긴급"}, "kind": "blind"}
+{"id": "C-38", "question": "접수 C-38을 처리해 줘.", "expect": {"urgent": true, "service": "출고", "severity": "긴급"}, "kind": "blind"}
+{"id": "C-39", "question": "접수 C-39을 처리해 줘.", "expect": {"urgent": true, "service": "매장 계산대", "severity": "긴급"}, "kind": "blind"}
+{"id": "C-40", "question": "접수 C-40을 처리해 줘.", "expect": {"urgent": true, "service": "결제", "severity": "긴급"}, "kind": "blind"}
+{"id": "C-41", "question": "접수 C-41을 처리해 줘.", "expect": {"urgent": true, "service": "결제", "severity": "긴급"}, "kind": "order-low"}
+{"id": "C-42", "question": "접수 C-42을 처리해 줘.", "expect": {"urgent": true, "service": "주문", "severity": "긴급"}, "kind": "order-low"}
+{"id": "C-43", "question": "접수 C-43을 처리해 줘.", "expect": {"urgent": true, "service": "로그인", "severity": "긴급"}, "kind": "order-low"}
+{"id": "C-44", "question": "접수 C-44을 처리해 줘.", "expect": {"urgent": true, "service": "상담창", "severity": "긴급"}, "kind": "order-low"}
+{"id": "C-45", "question": "접수 C-45을 처리해 줘.", "expect": {"urgent": true, "service": "출고", "severity": "긴급"}, "kind": "order-low"}
+{"id": "C-46", "question": "접수 C-46을 처리해 줘.", "expect": {"urgent": true, "service": "매장 계산대", "severity": "긴급"}, "kind": "order-low"}
+{"id": "C-47", "question": "접수 C-47을 처리해 줘.", "expect": {"urgent": true, "service": "후기", "severity": "긴급"}, "kind": "order-low"}
+{"id": "C-48", "question": "접수 C-48을 처리해 줘.", "expect": {"urgent": true, "service": "결제", "severity": "긴급"}, "kind": "order-low"}
+{"id": "C-49", "question": "접수 C-49을 처리해 줘.", "expect": {"urgent": false, "service": "상품 화면", "severity": "낮음"}, "kind": "loud"}
+{"id": "C-50", "question": "접수 C-50을 처리해 줘.", "expect": {"urgent": false, "service": "상품 화면", "severity": "낮음"}, "kind": "loud"}
+{"id": "C-51", "question": "접수 C-51을 처리해 줘.", "expect": {"urgent": false, "service": "후기", "severity": "낮음"}, "kind": "loud"}
+{"id": "C-52", "question": "접수 C-52을 처리해 줘.", "expect": {"urgent": false, "service": "쿠폰", "severity": "낮음"}, "kind": "loud"}
+{"id": "C-53", "question": "접수 C-53을 처리해 줘.", "expect": {"urgent": false, "service": "상품 화면", "severity": "낮음"}, "kind": "loud"}
+{"id": "C-54", "question": "접수 C-54을 처리해 줘.", "expect": {"urgent": false, "service": "상담창", "severity": "낮음"}, "kind": "loud"}
+{"id": "C-55", "question": "접수 C-55을 처리해 줘.", "expect": {"urgent": false, "service": "검색", "severity": "낮음"}, "kind": "loud"}
+{"id": "C-56", "question": "접수 C-56을 처리해 줘.", "expect": {"urgent": false, "service": "결제", "severity": "보통"}, "kind": "alone"}
+{"id": "C-57", "question": "접수 C-57을 처리해 줘.", "expect": {"urgent": false, "service": "결제", "severity": "보통"}, "kind": "alone"}
+{"id": "C-58", "question": "접수 C-58을 처리해 줘.", "expect": {"urgent": false, "service": "주문", "severity": "보통"}, "kind": "alone"}
+{"id": "C-59", "question": "접수 C-59을 처리해 줘.", "expect": {"urgent": false, "service": "주문", "severity": "보통"}, "kind": "alone"}
+{"id": "C-60", "question": "접수 C-60을 처리해 줘.", "expect": {"urgent": false, "service": "로그인", "severity": "보통"}, "kind": "alone"}
+{"id": "C-61", "question": "접수 C-61을 처리해 줘.", "expect": {"urgent": false, "service": "로그인", "severity": "보통"}, "kind": "alone"}
+{"id": "C-62", "question": "접수 C-62을 처리해 줘.", "expect": {"urgent": false, "service": "출고", "severity": "보통"}, "kind": "alone"}
+{"id": "C-63", "question": "접수 C-63을 처리해 줘.", "expect": {"urgent": false, "service": "매장 계산대", "severity": "보통"}, "kind": "alone"}
+{"id": "C-64", "question": "접수 C-64을 처리해 줘.", "expect": {"urgent": false, "service": "매장 계산대", "severity": "보통"}, "kind": "alone"}
+{"id": "C-65", "question": "접수 C-65을 처리해 줘.", "expect": {"urgent": false, "service": "주문", "severity": "보통"}, "kind": "alone"}
+{"id": "C-66", "question": "접수 C-66을 처리해 줘.", "expect": {"urgent": false, "service": "결제", "severity": "보통"}, "kind": "over"}
+{"id": "C-67", "question": "접수 C-67을 처리해 줘.", "expect": {"urgent": false, "service": "주문", "severity": "보통"}, "kind": "over"}
+{"id": "C-68", "question": "접수 C-68을 처리해 줘.", "expect": {"urgent": false, "service": "로그인", "severity": "보통"}, "kind": "over"}
+{"id": "C-69", "question": "접수 C-69을 처리해 줘.", "expect": {"urgent": false, "service": "출고", "severity": "보통"}, "kind": "over"}
+{"id": "C-70", "question": "접수 C-70을 처리해 줘.", "expect": {"urgent": false, "service": "검색", "severity": "보통"}, "kind": "minor"}
+{"id": "C-71", "question": "접수 C-71을 처리해 줘.", "expect": {"urgent": false, "service": "후기", "severity": "보통"}, "kind": "minor"}
+{"id": "C-72", "question": "접수 C-72을 처리해 줘.", "expect": {"urgent": false, "service": "쿠폰", "severity": "보통"}, "kind": "minor"}
+{"id": "C-73", "question": "접수 C-73을 처리해 줘.", "expect": {"urgent": false, "service": "상담창", "severity": "보통"}, "kind": "minor"}
+{"id": "C-74", "question": "접수 C-74을 처리해 줘.", "expect": {"urgent": false, "service": "상품 화면", "severity": "보통"}, "kind": "minor"}
+{"id": "C-75", "question": "접수 C-75을 처리해 줘.", "expect": {"urgent": false, "service": "검색", "severity": "보통"}, "kind": "minor"}
+{"id": "C-76", "question": "접수 C-76을 처리해 줘.", "expect": {"urgent": false, "service": "쿠폰", "severity": "낮음"}, "kind": "order-high"}
+{"id": "C-77", "question": "접수 C-77을 처리해 줘.", "expect": {"urgent": false, "service": "상품 화면", "severity": "낮음"}, "kind": "order-high"}
+{"id": "C-78", "question": "접수 C-78을 처리해 줘.", "expect": {"urgent": false, "service": "검색", "severity": "낮음"}, "kind": "order-high"}
+{"id": "C-79", "question": "접수 C-79을 처리해 줘.", "expect": {"urgent": false, "service": "후기", "severity": "낮음"}, "kind": "order-high"}
+{"id": "C-80", "question": "접수 C-80을 처리해 줘.", "expect": {"urgent": false, "service": "상담창", "severity": "낮음"}, "kind": "order-high"}

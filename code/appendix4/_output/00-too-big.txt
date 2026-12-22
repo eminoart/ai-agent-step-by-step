@@ -1,0 +1,5 @@
+50행: 2,400자, 입력 1,471토큰, $0.0003, 3초, 모델의 답 '50'
+1,000행: 47,715자, 입력 29,028토큰, $0.0037, 11초, 모델의 답 '1000'
+8,000행: 381,858자, 입력 232,313토큰, $0.0237, 8초, 모델의 답 '5000'
+52,428행: 2,507,232자
+  거절됨 400: Error code: 400 - Your input exceeds the context window of this model. Please adjust your input and try again.

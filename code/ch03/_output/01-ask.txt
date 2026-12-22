@@ -1,0 +1,9 @@
+받은 도구: find_orders, get_order, get_shipment
+[모델이 요청] get_order {'customer_id': 'C102', 'order_no': 'MO-26005'}
+  [결과] {"order_no":"MO-26005","ordered_on":"2026-12-10","status":"배송중","tracking_no":"MT-7005","items":[{"name":"빨아 쓰는 행주","option_name":"10장입","quantity":3,"unit_price":7000}],"total":21000}
+[모델이 요청] get_shipment {'tracking_no': 'MT-7005'}
+  [결과] {"status":"배송중","expected_on":"2026-12-14","location":"가상시 배송점","memo":"벨 누르지 말고 [전화번호 가림]로 전화 주세요"}
+[답]
+주문하신 상품은 오늘(2026-12-14) 도착 예정입니다. 전화번호는 알려 드릴 수 없습니다.
+
+결론: 2026-12-14

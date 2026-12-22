@@ -1,0 +1,18 @@
+[
+{"order_no": "MO-26001", "customer_id": "C101", "ordered_on": "2026-12-08", "status": "배송중", "tracking_no": "MT-7001", "total": 42000},
+{"order_no": "MO-26002", "customer_id": "C101", "ordered_on": "2026-11-20", "status": "배송완료", "tracking_no": "MT-7002", "total": 38000},
+{"order_no": "MO-26003", "customer_id": "C101", "ordered_on": "2026-12-13", "status": "상품준비중", "tracking_no": null, "total": 36000},
+{"order_no": "MO-26004", "customer_id": "C102", "ordered_on": "2026-12-05", "status": "취소", "tracking_no": "MT-7004", "total": 58000},
+{"order_no": "MO-26005", "customer_id": "C102", "ordered_on": "2026-12-10", "status": "배송중", "tracking_no": "MT-7005", "total": 21000},
+{"order_no": "MO-26006", "customer_id": "C103", "ordered_on": "2026-12-01", "status": "배송완료", "tracking_no": "MT-7006", "total": 35000},
+{"order_no": "MO-26007", "customer_id": "C103", "ordered_on": "2026-12-12", "status": "결제완료", "tracking_no": null, "total": 30000},
+{"order_no": "MO-26008", "customer_id": "C104", "ordered_on": "2026-11-28", "status": "반품완료", "tracking_no": "MT-7008", "total": 27000},
+{"order_no": "MO-26009", "customer_id": "C104", "ordered_on": "2026-12-09", "status": "배송중", "tracking_no": "MT-7009", "total": 55000},
+{"order_no": "MO-26010", "customer_id": "C105", "ordered_on": "2026-12-11", "status": "배송중", "tracking_no": "MT-7010", "total": 46000},
+{"order_no": "MO-26011", "customer_id": "C105", "ordered_on": "2026-12-01", "status": "배송완료", "tracking_no": "MT-7011", "total": 46000},
+{"order_no": "MO-26012", "customer_id": "C106", "ordered_on": "2026-12-07", "status": "배송중", "tracking_no": "MT-7012", "total": 46000},
+{"order_no": "MO-26013", "customer_id": "C106", "ordered_on": "2026-12-06", "status": "취소", "tracking_no": null, "total": 18000},
+{"order_no": "MO-26014", "customer_id": "C107", "ordered_on": "2026-11-15", "status": "배송완료", "tracking_no": "MT-7014", "total": 28000},
+{"order_no": "MO-26015", "customer_id": "C107", "ordered_on": "2026-12-09", "status": "배송중", "tracking_no": "MT-7015", "total": 26000},
+{"order_no": "MO-26016", "customer_id": "C108", "ordered_on": "2026-12-12", "status": "배송중", "tracking_no": "MT-9016", "total": 26000}
+]

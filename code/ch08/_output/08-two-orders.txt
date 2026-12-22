@@ -1,0 +1,63 @@
+$ uv run python -m mulpure.tasks.purchase reset
+처음 상태로 되돌림
+
+$ uv run python -m mulpure.tasks.purchase start P-02
+[모델이 요청] list_shortages {'request_id': 'P-02'}
+  [결과] {"note": "청소·수납 소품 보충", "items": [{"sku": "MP-1028", "name": "먼지떨이", "option_name": "본품", "unit_price": 4200, "target": 60, "order_unit": 10, "available": 13}, {"sku": "MP-1035", "name": "옷걸이", "optio
+[모델이 요청] place_order {'quantity': 50, 'sku': 'MP-1028'}
+[모델이 요청] place_order {'quantity': 90, 'sku': 'MP-1035'}
+[멈춤] needs_approval: 승인 요청 1번
+
+$ uv run python -m agentkit.approve 1 --yes --by E101
+승인 요청 1번 (purchase-P-02)
+도구: place_order
+  quantity: 50
+  sku: "MP-1028"
+정책 검사(2026-12-01판)
+  먼지떨이 본품, 210,000원. 협력사가 확정하면 취소할 수 없음
+남은 시간: 3시간 59분
+
+승인 기록함
+
+$ uv run python -m mulpure.tasks.purchase resume P-02
+  [결과] {"order_no": 1, "status": "접수"}
+  [오류] 정책에 맞지 않아 실행하지 않음: 수량이 다름. 필요한 수량은 100개
+[모델이 요청] place_order {'quantity': 100, 'sku': 'MP-1035'}
+[멈춤] needs_approval: 승인 요청 2번
+
+$ uv run python -m agentkit.approve 2 --yes --by E101
+승인 요청 2번 (purchase-P-02)
+도구: place_order
+  quantity: 100
+  sku: "MP-1035"
+정책 검사(2026-12-01판)
+  옷걸이 10개입, 650,000원. 협력사가 확정하면 취소할 수 없음
+남은 시간: 3시간 59분
+
+승인 기록함
+
+$ uv run python -m mulpure.tasks.purchase resume P-02
+  [결과] {"order_no": 2, "status": "접수"}
+[답]
+발주 묶음 P-02의 상품별 발주 내역입니다:
+
+1. 먼지떨이 (MP-1028)
+   - 목표 재고: 60, 가용 재고: 13, 차이: 47
+   - 발주 단위: 10 (올림하여 **50개** 발주)
+   - 결과: 접수됨 (주문번호 1)
+
+2. 옷걸이 (MP-1035)
+   - 목표 재고: 120, 가용 재고: 30, 차이: 90
+   - 발주 단위: 20 (올림하여 **100개** 발주)
+   - 결과: 접수됨 (주문번호 2)
+
+결론: 발주함: 모든 상품이 접수됨
+
+$ uv run python -m mulpure.tasks.purchase orders
+우리 기록
+  P-02/MP-1028: done {"order_no": 1, "status": "접수"}
+  P-02/MP-1035: done {"order_no": 2, "status": "접수"}
+협력사 기록
+  1번: MP-1028 50개 접수
+  2번: MP-1035 100개 접수
+
