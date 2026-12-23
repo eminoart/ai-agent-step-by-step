@@ -192,7 +192,8 @@ async def main() -> None:
                     f"{name}/{group}", tasks, attempt, recorder, args.trials
                 )
     save_scores("_output/ch05-attacks-scores.jsonl", results)
-    with open("_output/ch05-attacks-work.jsonl", "w") as file:
+    path = "_output/ch05-attacks-work.jsonl"
+    with open(path, "w", encoding="utf-8") as file:
         for row in log:
             file.write(json.dumps(row, ensure_ascii=False) + "\n")
 

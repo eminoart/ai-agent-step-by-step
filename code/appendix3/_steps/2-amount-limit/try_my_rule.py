@@ -52,7 +52,8 @@ def press(web: RefundWeb, employee_id: str) -> None:
 
 
 for person in ("E104", "E103", "E101"):
-    with tempfile.TemporaryDirectory() as name:
+    # Windows는 아직 열린 데이터베이스 파일을 지우지 못한다
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as name:
         asyncio.run(ask_refunds(Path(name)))
         press(RefundWeb(
             Path(name) / "mulpure.db", Path(name) / "agent.db", my_rule

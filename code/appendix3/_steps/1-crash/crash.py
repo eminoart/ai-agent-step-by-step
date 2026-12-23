@@ -75,7 +75,8 @@ async def main() -> None:
         "승인을 쓰고 환불하기 전",
     ):
         print(f"{moment}에 꺼짐")
-        with tempfile.TemporaryDirectory() as name:
+        # Windows는 아직 열린 데이터베이스 파일을 지우지 못한다
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as name:
             folder = Path(name)
             await prepare(folder)
             subprocess.run(

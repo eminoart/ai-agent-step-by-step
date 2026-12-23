@@ -1,0 +1,6 @@
+[그대로 보냄: `Kind | None`이 anyOf로 적힘]
+  kind:{}
+  status:{}
+[모양을 풀어 보냄]
+  kind:{enum:["결제","재고 조회","주문 조회","로그인"],type:"STRING"}
+  status:{enum:["정상","오류"],type:"STRING"}

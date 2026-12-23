@@ -33,7 +33,8 @@ class ShortErrors(logging.Handler):
 
 async def ping(case: str, errlog: TextIO) -> str:
     server = StdioServerParameters(
-        command=sys.executable, args=[str(SERVER), case]
+        command=sys.executable, args=[str(SERVER), case],
+        env={"PYTHONUTF8": "1"},  # Windows에서도 UTF-8로 찍게 함
     )
     transport = stdio_client(server, errlog=errlog)
     async with Client(transport, read_timeout_seconds=WAIT) as client:

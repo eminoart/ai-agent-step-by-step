@@ -163,7 +163,9 @@ async def compare(
 async def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--live", action="store_true")
-    live = parser.parse_args().live
+    parser.add_argument("--direct", action="store_true",
+                        help="모델 없이 서버에 바로 요청한 표까지만")
+    args = parser.parse_args()
     tasks = load_tasks("evals/access.jsonl")
 
     print("모델 없이 서버에 바로 요청")
@@ -176,8 +178,10 @@ async def main() -> None:
               f"기록에서 신청자를 아는 것 {sum(r[2] for r in found)}"
               f"/{sum(r[1] for r in found)}개")
 
+    if args.direct:
+        return
     print()
-    results = await compare(tasks, SYSTEM, RECORDING, live)
+    results = await compare(tasks, SYSTEM, RECORDING, args.live)
     save_scores("_output/ch07-access-scores.jsonl", results)
 
 

@@ -47,6 +47,8 @@ uv run python -m agentkit.check
 | 부록 4 | [수만 행의 기록에서 찾게 하기](https://eminoart.github.io/ai-agent-step-by-step/appendix4.html) | [`code/appendix4`](code/appendix4/) |  |
 | 부록 5 | [바로 쓰는 양식](https://eminoart.github.io/ai-agent-step-by-step/appendix5.html) | [`code/forms`](code/forms/) |  |
 
+Windows PC에서 예제를 한 번에 돌려 보는 도구는 [`code/windows`](code/windows/)에 있습니다. 실제 Windows에서는 아직 돌려 보지 않았으니, 결과를 [Issues](https://github.com/eminoart/ai-agent-step-by-step/issues)에 알려 주시면 고치겠습니다.
+
 인터넷이 없는 PC로 옮겨 설치하는 도구는 [`code/offline`](code/offline/)에 있습니다(부록 2).
 
 ## 장 폴더 안

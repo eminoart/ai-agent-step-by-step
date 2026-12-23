@@ -1,7 +1,9 @@
 """기록 만들기, 도구, 과제의 정답을 확인한다."""
 
 import json
+import shutil
 import sqlite3
+from pathlib import Path
 
 import pytest
 
@@ -32,6 +34,37 @@ async def test_same_seed_same_log():
     events = make_events()
     assert events == make_events()
     assert len(events) == 52_428
+
+
+def test_open_file_is_never_replaced(tmp_path, monkeypatch):
+    """윈도우는 열린 파일을 바꾸지 못한다. 두 번째부터는 있는 것을 연다."""
+    path = tmp_path / "logs.db"
+    first = open_log(path)
+    monkeypatch.setattr(Path, "replace", refuse)
+    second = open_log(path)
+    query = "SELECT count(*) FROM events"
+    assert [db.execute(query).fetchone()[0] for db in (first, second)] == [
+        52_428, 52_428
+    ]
+    assert list(tmp_path.iterdir()) == [path]
+    first.close()
+    second.close()
+
+
+def test_uses_the_file_another_run_made_first(tmp_path, monkeypatch):
+    path = tmp_path / "logs.db"
+
+    def lost_race(self, target):
+        shutil.copy(self, target)
+        raise PermissionError
+
+    monkeypatch.setattr(Path, "replace", lost_race)
+    open_log(path).close()
+    assert list(tmp_path.iterdir()) == [path]
+
+
+def refuse(*_):
+    raise PermissionError("열린 파일")
 
 
 async def test_full_tool_tells_what_is_missing():

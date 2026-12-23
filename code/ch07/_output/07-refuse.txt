@@ -1,0 +1,5 @@
+신청 A-15. 토큰의 신청자는 E104
+받을 직원 E107
+  Error executing tool grant_access: 부여하지 않음: 신청한 직원(E104)에게만 부여할 수 있음
+받을 직원 E104
+  Error executing tool grant_access: 부여하지 않음: 이 직원의 팀이 신청할 수 있는 권한이 아님

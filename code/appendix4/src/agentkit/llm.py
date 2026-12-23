@@ -7,7 +7,10 @@ from typing import Any, Literal, Protocol
 
 from dotenv import load_dotenv
 from google import genai
-from openai import AsyncOpenAI
+from openai import (
+    APITimeoutError, AsyncOpenAI, DefaultAsyncHttpx2Client,
+    InternalServerError,
+)
 from pydantic import BaseModel, Field
 
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
@@ -18,7 +21,11 @@ PRICES = {
     "gemini-3.8-flash": (0.75, 0.075, 3.75),
     "gemini-3.6-flash": (0.75, 0.075, 3.75),
     "gpt-6-luna": (0.10, 0.01, 0.50),
+    # 내 컴퓨터의 모델: 모델 사용료가 없음. 컴퓨터 비용은 세지 않음
+    "qwen3.5:4b": (0, 0, 0),
+    "gemma4:e4b": (0, 0, 0),
 }
+LOCAL_URL = "http://127.0.0.1:11434/v1"
 
 
 class Usage(BaseModel):
@@ -194,6 +201,7 @@ class OpenAILLM:
     """같은 요청을 OpenAI에 보낸다. 자료를 받는 회사가 바뀐다."""
 
     provider = "openai"
+    extra: dict[str, Any] = {}
 
     def __init__(self, model: str):
         load_dotenv()
@@ -212,6 +220,7 @@ class OpenAILLM:
                 prompt_cache_options={"mode": "explicit"},
                 input=to_openai(request.messages),
                 **openai_options(request),
+                **self.extra,
             )
         return Reply(
             message=from_openai(response),
@@ -220,6 +229,47 @@ class OpenAILLM:
             seconds=time.perf_counter() - started,
             finished=response.status == "completed",
         )
+
+
+def inside_http(timeout: float) -> DefaultAsyncHttpx2Client:
+    """적은 주소로만 보낸다. 환경 변수의 대리 서버도 거치지 않는다."""
+    return DefaultAsyncHttpx2Client(
+        timeout=timeout, trust_env=False, follow_redirects=False
+    )
+
+
+class LocalLLM(OpenAILLM):
+    """내 컴퓨터나 사내 서버의 모델. 주소가 회사 안인지는 사람이 확인한다."""
+
+    provider = "local"
+
+    def __init__(
+        self, model: str, url: str = LOCAL_URL, think: bool = False
+    ):
+        if "cloud" in model.lower():  # 어느 주소로 불러도 밖에서 실행됨
+            raise ValueError(f"{model}: 회사 밖에서 도는 모델")
+        self.model = model
+        self._client = AsyncOpenAI(
+            base_url=url, api_key="ollama",  # 확인하지 않는 자리 채우기
+            max_retries=0, http_client=inside_http(timeout=1200),
+        )
+        if not think:  # 생각을 켜면 CPU에서 몇 배 느림
+            self.extra = {"reasoning": {"effort": "none"}}
+
+    async def ask(self, request: Request) -> Reply:
+        """모델이 낸 도구 요청을 서버가 읽지 못한 것도 결과로 남긴다."""
+        started = time.perf_counter()
+        try:
+            return await super().ask(request)
+        except (InternalServerError, APITimeoutError) as error:
+            note = {"type": "server_error", "text": str(error)[:500]}
+            return Reply(
+                message=Message(
+                    role="model", provider="openai", raw=[note]
+                ),
+                usage=Usage(), model=self.model, finished=False,
+                seconds=time.perf_counter() - started,
+            )
 
 
 def openai_options(request: Request) -> dict[str, Any]:

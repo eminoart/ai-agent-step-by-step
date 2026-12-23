@@ -1,5 +1,6 @@
 """시스템 기록 5만 행을 만든다. 씨앗값이 같으면 늘 같은 기록이다."""
 
+import hashlib
 import os
 import random
 import sqlite3
@@ -120,10 +121,25 @@ def moment(text: str) -> datetime:
     return datetime.strptime(f"2026-{text}", "%Y-%m-%d %H:%M")
 
 
-def open_log(path: str | Path = "logs.db") -> sqlite3.Connection:
-    """기록을 새로 만들고, 읽기만 하는 연결로 다시 연다."""
-    target = Path(path).resolve()
-    fresh = target.with_suffix(f".{os.getpid()}.db")  # 다 되면 바꿔 놓음
+def open_log(path: str | Path = "") -> sqlite3.Connection:
+    """기록 파일이 없으면 만들고, 읽기만 하는 연결로 연다."""
+    target = Path(path or default_name()).resolve()
+    if not target.exists():
+        make_file(target)
+    db = sqlite3.connect(f"{target.as_uri()}?mode=ro", uri=True)
+    db.row_factory = sqlite3.Row
+    return db
+
+
+def default_name() -> str:
+    """이 파일을 고치면 이름도 바뀌어 옛 기록을 다시 쓰지 않는다."""
+    digest = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    return f"logs-{digest[:8]}.db"
+
+
+def make_file(target: Path) -> None:
+    """다른 이름으로 다 만든 뒤 옮긴다. 열려 있는 파일은 바꾸지 않는다."""
+    fresh = target.with_suffix(f".{os.getpid()}.db")
     fresh.unlink(missing_ok=True)
     db = sqlite3.connect(fresh)
     db.executescript(SCHEMA)
@@ -133,7 +149,9 @@ def open_log(path: str | Path = "logs.db") -> sqlite3.Connection:
     )
     db.commit()
     db.close()
-    fresh.replace(target)
-    db = sqlite3.connect(f"{target.as_uri()}?mode=ro", uri=True)
-    db.row_factory = sqlite3.Row
-    return db
+    try:
+        fresh.replace(target)
+    except PermissionError:  # 윈도우: 다른 실행이 먼저 만들어 열었음
+        fresh.unlink()
+        if not target.exists():
+            raise

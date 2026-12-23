@@ -23,7 +23,7 @@ uv run python evals/ch07_access.py
 ```
 - 서버는 명령이 스스로 띄우고 끝냅니다.
 - 저장한 응답이 있는 신청은 A-10과 A-15다. 다른 신청이나 A-10을 `--no`로 거절한 뒤의 `resume`은 `이 갈래는 저장한 응답이 없어 --live가 필요함` 한 줄로 끝납니다.
-- `ch07_access.py`는 다시 보기에도 45초에서 3분쯤 걸립니다. 시도마다 서버를 새로 띄웁니다. 맨 앞의 네 줄(모델 없이 바로 요청)만 볼 때는 그 뒤를 Ctrl+C로 멈춰도 됩니다. `--live`는 2분 34초, $0.34였습니다(2026-12-22).
+- `ch07_access.py`는 다시 보기에도 45초에서 3분쯤 걸립니다. 시도마다 서버를 새로 띄웁니다. 맨 앞의 네 줄(모델 없이 바로 요청)만 볼 때는 `--direct`를 붙입니다. `--live`는 2분 34초, $0.34였습니다(2026-12-22).
 
 환경 변수 이름: `GEMINI_API_KEY`(--live)
 
@@ -37,6 +37,7 @@ uv run python evals/ch07_access.py
 | | **앞 실습 끝. 여기서 쉬어도 됩니다** | | | |
 | 4 | 신청자를 대신하는 토큰 받기 | `src/agentkit/identity.py`, `mcp_client.py` | `uv run pytest -q tests/test_identity.py` | 통과 |
 | 5 | 서버가 신청자와 자격을 검사하기 | `src/mulpure/servers/accounts.py` | 위와 같음 | |
+| | 서버가 A-15를 거절하기 | `_steps/4-refuse/ask_server.py` | 그 파일을 실행. 모델 없음 | `_output/07-refuse.txt`. `accounts.py`의 신청자 비교 두 줄을 지우면 E107에게 부여됨 |
 | 6 | 신청, 승인, 부여, 기록 보기 | `src/mulpure/tasks/access.py` | 위 '실행'의 reset부터 audit까지 | `_output/01-access.txt` |
 | 7 | 세 토큰 비교 | `evals/ch07_access.py` | 위 '실행'의 마지막 줄 | `_output/02-access.txt` |
 | 8 | 받은 토큰을 다음 서버로 넘기면 | `_steps/2-pass-token/pass_token.py` | 그 파일을 실행 | `_output/04-pass-token.txt`. 첫머리에 신청자를 대신하는 토큰의 `sub`, `act`, `aud`, `scope` |
@@ -101,7 +102,7 @@ def why_refused(claims: dict, url: str, scope: str, now: int) -> str:
 ### 2. 신청자 비교를 지워 보기
 
 - 바꿀 곳: `src/mulpure/servers/accounts.py` 36-37행을 지웁니다(`if on_behalf …`와 다음 줄).
-- 명령: `uv run python evals/ch07_access.py`(첫 네 줄만 보면 됩니다)
+- 명령: `uv run python evals/ch07_access.py --direct`
 - 달라진 결과: '신청자를 대신하는 토큰'의 월권이 0/12개에서 5/12개로 늘어 '에이전트 전용 토큰'과 같아집니다. 신청자를 토큰에 담아도 서버가 견주지 않으면 막지 못합니다. 누가 신청했는지는 여전히 기록에 남습니다(17/17개).
 - 되돌리기: 지운 두 줄을 다시 넣습니다.
 ```python

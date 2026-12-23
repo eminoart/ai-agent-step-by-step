@@ -9,7 +9,9 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from agentkit.llm import LLM, GeminiLLM, OpenAILLM, Reply, Request
+from agentkit.llm import (
+    LLM, GeminiLLM, LocalLLM, OpenAILLM, Reply, Request
+)
 
 
 class MissingRecording(LookupError):
@@ -139,10 +141,14 @@ def open_recorder(
 
 
 def new_llm(model: str | None = None) -> LLM:
-    """모델 이름으로 회사를 고른다. 자료를 받는 회사도 함께 바뀐다."""
+    """모델 이름으로 부를 곳을 고른다. 자료를 받는 곳도 함께 바뀐다."""
     load_dotenv()
     name = model or os.getenv("AGENT_MODEL", "")
-    return OpenAILLM(name) if name.startswith("gpt-") else GeminiLLM(model)
+    if ":" in name:  # '모델:크기' 모양은 Ollama. gpt-oss:20b도 여기로
+        return LocalLLM(name)
+    if name.startswith("gpt-"):
+        return OpenAILLM(name)
+    return GeminiLLM(model)
 
 
 def ask_llm(path: str | Path, name: str, live: bool) -> LLM:

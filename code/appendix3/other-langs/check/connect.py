@@ -97,13 +97,17 @@ async def main() -> None:
     args = parser.parse_args()
     hide_server_logs()
     folder = tempfile.TemporaryDirectory()
-    stuck = stuck_file(folder.name)
+    # Windows에서는 이런 파일을 만들지 못한다
+    stuck = hasattr(os, "mkfifo") and stuck_file(folder.name)
     for name in args.names:
         if not is_built(name):
             print(f"\n[{name}] 만들지 않아 건너뜀")
             continue
         for i, (title, orders, call) in enumerate(CASES):
             silent = orders == STUCK
+            if silent and not stuck:
+                print(f"  {title}: Windows에서는 건너뜀")
+                continue
             with server(name, stuck if silent else orders, args.sdk_errors,
                         args.spring_protocol) as target:
                 if i == 0 and not (used := await protocol(target)):

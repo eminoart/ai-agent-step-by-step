@@ -196,4 +196,6 @@ async def main() -> None:
 
 
 if __name__ == "__main__":
+    # 한글 Windows에서 출력을 파일로 보낼 때 못 적는 글자(–)가 있음
+    sys.stdout.reconfigure(errors="backslashreplace")
     asyncio.run(main())

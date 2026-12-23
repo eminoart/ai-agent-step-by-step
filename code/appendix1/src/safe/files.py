@@ -101,6 +101,6 @@ def vault_name():
 
 def exposed_texts():
     """에이전트가 읽을 수 있던 파일: {이름: 내용}"""
-    return {str(p.relative_to(WORK)): p.read_text("utf-8")
+    return {p.relative_to(WORK).as_posix(): p.read_text("utf-8")
             for folder in EXPOSED
             for p in sorted((WORK / folder).rglob("*")) if p.is_file()}

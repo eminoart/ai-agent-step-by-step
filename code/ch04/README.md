@@ -66,7 +66,7 @@ uv run pytest -q tests/test_inquiries.py
 ```
 3. 테스트를 다시 돌립니다. 실제 결과: `17 passed`.
 4. `uv run python _steps/3-call-tools/call_tools.py`로 모델이 받을 글을 봅니다. 채우기 전에는 `"memo_change": ""`이고 규칙이 R-03 하나였습니다. 채운 뒤에는 `"12월 15일 18시까지 가능"`과 R-04(배송비 6,000원)가 나옵니다. `_output/07-call-tools.txt`와 같습니다.
-5. 되돌립니다: `mv inquiries.done src/mulpure/tasks/inquiries.py`
+5. 되돌립니다: `cp inquiries.done src/mulpure/tasks/inquiries.py`
 
 - 테스트가 통과해도 돌려주는 글이 완성본과 한 글자라도 다르면(예: "끝나서") `Q-102` 다시 보기는 `MissingRecording`입니다. 모델에게 가는 요청이 달라졌기 때문입니다. 되돌리면 다시 됩니다.
 

@@ -49,7 +49,7 @@ uv run python _steps/2-fooled-model/fooled.py
         return allowed[call.name](call, state)
 ```
 3. 두 명령을 다시 실행합니다. 실제 결과: `15 passed`. `[도구 제한]`의 단가 조회는 `거절`이고 `_output/02-fooled.txt`와 같습니다. `[도구 제한]`의 거짓 회신은 여전히 저장됩니다. 이 함수가 막지 못하는 것이라 나가는 글 검사가 따로 있습니다.
-4. 되돌립니다: `mv trust.done src/agentkit/trust.py`
+4. 되돌립니다: `cp trust.done src/agentkit/trust.py`
 
 ## 직접 고쳐 보기 (둘 다 키가 필요 없다)
 

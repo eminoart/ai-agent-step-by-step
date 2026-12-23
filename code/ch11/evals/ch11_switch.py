@@ -16,6 +16,8 @@ from mulpure.tasks import night as task
 
 NIGHT = [sys.executable, "-u", "-m", "mulpure.tasks.night"]
 SWITCH = [sys.executable, "-m", "agentkit.limits"]
+# 출력을 읽을 프로그램. Windows의 기본 인코딩은 UTF-8이 아니다
+UTF8 = {**os.environ, "PYTHONUTF8": "1"}
 
 
 def count(folder: Path, name: str, query: str):
@@ -36,7 +38,7 @@ def by_switch(folder: Path) -> None:
     subprocess.run([*NIGHT, "reset"], cwd=folder, check=True)
     print("[터미널 1] night run --slow 3")
     run = subprocess.Popen(
-        [*NIGHT, "run", "--slow", "3"], cwd=folder,
+        [*NIGHT, "run", "--slow", "3"], cwd=folder, env=UTF8,
         stdout=subprocess.PIPE, text=True, encoding="utf-8",
     )
     pressed = False
@@ -61,7 +63,7 @@ def by_switch(folder: Path) -> None:
         cwd=folder, check=True, stdout=subprocess.DEVNULL,
     )
     again = subprocess.run(
-        [*NIGHT, "run"], cwd=folder, check=True,
+        [*NIGHT, "run"], cwd=folder, check=True, env=UTF8,
         capture_output=True, text=True, encoding="utf-8",
     )
     print("[터미널 2] limits go, [터미널 1] night run")
@@ -126,7 +128,9 @@ def by_kill(folder: Path, where: str) -> None:
     status = count(folder, "agent.db", """SELECT status FROM runs
         WHERE run_id = 'night-N-02'""")
     again = NIGHT + ["run"] if where == PLACES[0] else [*run, "끄지 않음"]
-    second = subprocess.run(again, cwd=folder, capture_output=True)
+    second = subprocess.run(
+        again, cwd=folder, capture_output=True, env=UTF8
+    )
     after = count(folder, "mulpure.db", look)
     woken = count(folder, "mulpure.db", look + " AND joined_to IS NULL")
     print(f"  {where}: 꺼진 때 상태 {status}, 호출 {before}건 -> "

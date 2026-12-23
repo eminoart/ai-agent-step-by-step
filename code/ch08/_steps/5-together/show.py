@@ -88,7 +88,10 @@ SCENES = [
 async def main() -> None:
     for title, scene, turns, build in SCENES:
         print(title)
-        with tempfile.TemporaryDirectory() as folder:
+        # Windows는 아직 열린 데이터베이스 파일을 지우지 못한다
+        with tempfile.TemporaryDirectory(
+            ignore_cleanup_errors=True
+        ) as folder:
             await scene(Office(Path(folder), *turns, build=build))
 
 

@@ -748,7 +748,7 @@ def test_process_really_dies_after_supplier_received(tmp_path):
 
     def go(*args: str) -> subprocess.CompletedProcess:
         return subprocess.run(
-            [sys.executable, *args], cwd=tmp_path, text=True,
+            [sys.executable, *args], cwd=tmp_path, encoding="utf-8",
             capture_output=True, env={**os.environ, "PYTHONUTF8": "1"},
         )
 
