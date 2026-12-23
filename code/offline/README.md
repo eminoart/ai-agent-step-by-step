@@ -40,7 +40,7 @@ uv run --no-project offline/collect.py windows --to ../offline-kit
 ```console
 python3.12 install.py --check --to 아무이름
 ```
-대조는 옮기는 사이의 변화를 찾습니다. 처음 받은 파일이 안전하다는 뜻은 아니입니다.
+대조는 옮기는 사이의 변화를 찾습니다. 처음 받은 파일이 안전하다는 뜻은 아닙니다.
 
 ## 3. 설치하기(인터넷이 없는 PC)
 

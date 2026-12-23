@@ -1,7 +1,7 @@
 """같은 과제를 내 컴퓨터나 사내 서버의 모델로 잰다.
 
 예: uv run python evals/appendix4_local.py --live --model gemma4:e4b
-    사내 서버는 --url http://사내주소:11434/v1 을 더한다.
+    사내 서버는 --url https://사내주소/v1 을 더한다.
 기준은 README의 '공개 모델로 다시 잰 약속'에 있다.
 """
 
@@ -10,19 +10,28 @@ import asyncio
 import os
 import random
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 from statistics import median
+
+from dotenv import load_dotenv
+from openai import APIConnectionError, APIStatusError
 
 from agentkit.evals import (
     Score, Task, cautions, difference, grid, load_tasks, save_scores,
 )
 from agentkit.llm import (
-    LOCAL_URL, PRICES, LocalLLM, Reply, Request, cost_usd
+    LOCAL_URL, PRICES, LocalLLM, Reply, Request, ToolSpec, cost_usd
 )
 from agentkit.recorder import Recorder
 from appendix4_logs import FINAL, SHAPES, attempt_with, show, verdict
+from appendix4_server import (
+    Health, Setup, Stopped, check_url, forget_failures, sends_key_openly,
+    show_url,
+)
 from mulpure.log_answers import is_right, last_line
+from mulpure.tasks.logs import log_tools
 
 QUIET = "말없이 자르기"
 MAX_OUTPUT = 4096  # 끝없이 쓰는 답을 끊는다. 끊긴 답은 실패
@@ -32,15 +41,28 @@ class PlainLLM(LocalLLM):
     """빼도 되는 인자의 모양을 풀어 보낸다. 고를 수 있는 값은 그대로다.
 
     pydantic은 `Kind | None`을 anyOf로 적는데, gemma4를 띄운 Ollama는
-    anyOf를 빈칸으로 바꿔 모델이 고를 값을 보지 못한다.
+    고를 값이 붙은 anyOf를 빈칸으로 바꿔 모델이 그 값을 보지 못한다.
+    `str | None`처럼 종류만 적힌 anyOf는 살아남는다.
     """
 
+    health: Health
+
     async def ask(self, request: Request) -> Reply:
-        tools = [
-            tool.model_copy(update={"parameters": plain(tool.parameters)})
-            for tool in request.tools
-        ]
-        return await super().ask(request.model_copy(update={"tools": tools}))
+        request = request.model_copy(update={"tools": sent(request.tools)})
+        try:
+            reply = await super().ask(request)
+        except (APIConnectionError, APIStatusError) as error:
+            raise self.health.refuse(error) from None
+        self.health.check(reply)
+        return reply
+
+
+def sent(tools: list[ToolSpec]) -> list[ToolSpec]:
+    """서버에 실제로 보내는 도구 정의."""
+    return [
+        tool.model_copy(update={"parameters": plain(tool.parameters)})
+        for tool in tools
+    ]
 
 
 def plain(schema: dict) -> dict:
@@ -57,11 +79,43 @@ def plain(schema: dict) -> dict:
 
 
 def local_llm(model: str, url: str, think: bool) -> LocalLLM:
+    check_url(url)
     llm = PlainLLM(model, url, think)
     llm.extra = {**llm.extra, "max_output_tokens": MAX_OUTPUT}
-    if key := os.getenv("LOCAL_API_KEY"):  # 키를 받는 사내 서버일 때만
+    load_dotenv()
+    key = os.getenv("LOCAL_API_KEY", "")
+    if key:  # 키를 받는 사내 서버일 때만
         llm._client.api_key = key
+    if sends_key_openly(url, key):
+        print("주의: http 주소라 키와 기록이 암호화되지 않음. "
+              "다른 컴퓨터의 서버에는 https를 쓰기", file=sys.stderr)
+    llm.health = Health(url, model, key)
     return llm
+
+
+async def measure(
+    path: Path, args: argparse.Namespace, names: list[str],
+    tasks: list[Task],
+) -> tuple[dict[str, list[Score]], list[str], Recorder]:
+    """새로 부른다. 멈춘 까닭이 서버면 그 실패를 남기지 않는다."""
+    llm = local_llm(args.model, args.url, args.think)
+    tools = [t.spec for s in SHAPES.values() for t in log_tools(None, s)]
+    setup = Setup(path, args.url, sent(tools), **{"답 길이": MAX_OUTPUT})
+    setup.check()
+    print(f"부르는 서버: {show_url(args.url)}\n과제 {len(tasks)}개 x "
+          f"{args.trials}번 x 구성 {len(names)}개, 모두 "
+          f"{len(tasks) * args.trials * len(names)}번 실행. 책에서는 180번에 "
+          "2시간 34분 걸림(gemma4:e4b, GPU 없음)", flush=True)
+    with Recorder(path, llm, args.model) as recorder:
+        try:
+            found = await run_all(names, tasks, recorder, args.trials)
+        except Stopped:
+            forget_failures(recorder)
+            if not recorder.part.exists():
+                setup.done()
+            raise
+    setup.done()
+    return *found, recorder
 
 
 async def run_all(
@@ -153,20 +207,26 @@ async def main() -> None:
     parser.add_argument("--think", action="store_true", help="생각을 켬")
     parser.add_argument("--all", action="store_true", help="네 구성 모두")
     parser.add_argument("--final", action="store_true", help="완성본만")
+    parser.add_argument("--name", default="", help="결과 파일에 붙일 이름")
     args = parser.parse_args()
     PRICES.setdefault(args.model, (0, 0, 0))  # 컴퓨터 값은 세지 않음
     part = "dev" if args.dev else "main"
     safe = re.sub(r"[^\w.-]", "-", args.model)
     safe += "-think" if args.think else ""
+    safe += re.sub(r"[^\w.-]", "-", f"-{args.name}") if args.name else ""
     stem = f"appendix4-local-{safe}-{part}"
     names = list(SHAPES) if args.all else [QUIET, FINAL]
     names = [FINAL] if args.final else names
     tasks = load_tasks(f"evals/logs-{part}.jsonl")
-    llm = local_llm(args.model, args.url, args.think) if args.live else None
 
     path = Path(f"recordings/{stem}.jsonl")
-    with Recorder(path, llm, args.model if llm else "") as recorder:
-        results, shrunk = await run_all(names, tasks, recorder, args.trials)
+    if args.live:
+        results, shrunk, recorder = await measure(path, args, names, tasks)
+    else:
+        with Recorder(path, None, "") as recorder:
+            results, shrunk = await run_all(
+                names, tasks, recorder, args.trials
+            )
     print(f"과제 {len(tasks)}개 x {args.trials}번, {recorder.model}, "
           f"{recorder.recorded_on} 실행")
     for name, scores in results.items():
@@ -186,4 +246,7 @@ async def main() -> None:
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        asyncio.run(main())
+    except Stopped as stop:
+        sys.exit(f"\n{stop}")

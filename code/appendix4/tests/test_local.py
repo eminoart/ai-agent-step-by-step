@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import httpx2
 import pytest
-from openai import InternalServerError
+from openai import BadRequestError, InternalServerError
 
 from agentkit.llm import LocalLLM, Message, Request, cost_usd
 from agentkit.loop import run_agent
@@ -55,3 +55,23 @@ async def test_unreadable_tool_call_ends_as_result():
 def test_local_name_chooses_local(monkeypatch):
     monkeypatch.setenv("AGENT_MODEL", "gemma4:e4b")
     assert new_llm().provider == "local"
+
+
+async def test_openai_account_numbers_stay_here(monkeypatch):
+    """환경 변수의 OpenAI 조직·프로젝트 번호가 사내 서버로 가지 않는다."""
+    monkeypatch.setenv("OPENAI_ORG_ID", "org-example")
+    monkeypatch.setenv("OPENAI_PROJECT_ID", "proj-example")
+    sent = []
+
+    def answer(request):
+        sent.append(request)
+        return httpx2.Response(400, json={"error": {"message": "여기까지"}})
+
+    llm = LocalLLM("qwen3.5:4b")
+    llm._client._client = httpx2.AsyncClient(
+        transport=httpx2.MockTransport(answer))
+    with pytest.raises(BadRequestError):
+        await llm.ask(Request(messages=[Message(role="user", text="안녕")]))
+    names = {name.lower() for name in sent[0].headers}
+    assert "authorization" in names  # 진짜 요청을 봄
+    assert not names & {"openai-organization", "openai-project"}

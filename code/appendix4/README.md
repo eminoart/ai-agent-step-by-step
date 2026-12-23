@@ -32,7 +32,7 @@ uv run python evals/appendix4_logs.py --live --model gemini-3.5-flash-lite --cap
 ## 파일
 
 - 그대로 가져옴: `agentkit`의 `loop.py`, `tools.py`, `state.py`, `fake.py`, `evals.py`(부록 2), `llm.py`, `recorder.py`(11장)
-- 더함: `src/mulpure/event_log.py`(기록 만들기), `tasks/logs.py`(도구와 지시문), `log_answers.py`(채점), `evals/appendix4_logs.py`(견주기), `appendix4_show.py`(실행 하나 읽기), `appendix4_big.py`(그대로 보내 보기), `evals/logs-dev.jsonl`(개발용 과제 8개), `logs-main.jsonl`(본 과제 30개)
+- 더함: `src/mulpure/event_log.py`(기록 만들기), `tasks/logs.py`(도구와 지시문), `log_answers.py`(채점), `evals/appendix4_logs.py`(견주기), `appendix4_local.py`와 `appendix4_server.py`(공개 모델로 재기, 서버 살피기), `appendix4_show.py`(실행 하나 읽기), `appendix4_big.py`(그대로 보내 보기), `evals/logs-dev.jsonl`(개발용 과제 8개), `logs-main.jsonl`(본 과제 30개)
 - 새 의존성 없음
 
 ## 단계표
@@ -47,6 +47,39 @@ uv run python evals/appendix4_logs.py --live --model gemini-3.5-flash-lite --cap
 | 6 | 틀린 실행과 맞은 실행 읽기 | `evals/appendix4_show.py` | 위의 `t08` 명령, 그다음 `uv run python evals/appendix4_show.py "집계와 안내까지" t08 1` | `_output/04-one-run.txt` |
 | 7 | 조회에 상한 걸기 | `tasks/logs.py` 158~189행(`real_time`, `limited`, `count_rows`), `event_log.py`의 `open_log` | `uv run pytest -q tests/test_logs.py` | 통과 |
 | 8 | 직접 써 보기 | `src/mulpure/my_jumps.py`(새로) | `uv run python _steps/2-my-jumps/try_my_jumps.py` | `_output/06-my-jumps.txt` |
+
+### 우리 회사 모델로 재기
+
+Ollama라면 문맥 길이를 이 측정과 같게 늘려 띄웁니다. 기본값은 GPU 메모리가 24GB보다 작으면 4,096이고, 이 과제는 한 번에 6,288토큰까지 썼습니다.
+```console
+OLLAMA_CONTEXT_LENGTH=32768 OLLAMA_NO_CLOUD=1 ollama serve
+```
+Windows PowerShell에서는 `$env:OLLAMA_CONTEXT_LENGTH=32768; $env:OLLAMA_NO_CLOUD=1; ollama serve`(해 보지 않음). 이미 떠 있는 Ollama는 먼저 끕니다.
+
+그다음 다른 창에서 잽니다.
+```console
+uv run python evals/appendix4_local.py --live --model 모델이름 --url https://사내주소/v1
+```
+- `--url`을 빼면 내 컴퓨터의 Ollama(`http://127.0.0.1:11434/v1`)를 부릅니다.
+- 먼저 `--dev --trials 1`을 붙여 개발용 과제 8개로 시간을 잽니다. 본 과제는 모두 180번 실행이고, 여기서는 모델을 부른 시간만 2시간 34분이었습니다.
+- **이어 하기**: 끊기거나 멈추면 같은 명령을 다시 칩니다. 받은 응답은 `recordings/`의 `.part`에 있어 다시 부르지 않습니다. 서버 주소, 도구 정의, 답 길이 제한이 달라졌으면 두 조건이 섞이지 않게 멈춥니다. 서버의 문맥 길이나 모델 파일을 같은 이름으로 바꾼 것은 알아채지 못하므로 그때는 `.part`를 지우고 처음부터 잽니다.
+- **다시 보기**: `--live`와 `--url`만 뺍니다. `--dev`, `--trials`, `--name`은 잴 때와 같게 둡니다.
+- **이미 끝난 결과는 덮어쓰지 않습니다.** 책과 같은 `gemma4:e4b`로 재려면 `--name our`를 붙입니다. 응답이 다른 파일에 남습니다.
+- 키를 받는 서버면 `code/.env`나 환경 변수에 `LOCAL_API_KEY`를 적습니다. 생각을 켜려면 `--think`, 네 구성을 모두 재려면 `--all`.
+- 서버는 OpenAI의 Responses 방식(`/v1/responses`)을 받아야 합니다. `/v1/chat/completions`만 받는 서버로는 잴 수 없습니다. Ollama와 가짜 서버로만 확인했습니다.
+- 주소가 회사 안인지는 코드가 확인하지 않습니다. 사람이 봅니다. 다른 컴퓨터와는 https를 씁니다. http로 키를 보내면 경고만 하고 그대로 보냅니다.
+
+멈췄을 때 화면에 나오는 까닭(가짜 서버로 모두 재현함. 이름이 openai로 시작하는 오류도 `--url`의 서버에서 온 것입니다):
+
+| 화면의 첫 줄 | 할 일 |
+|---|---|
+| `모델 서버에 연결하지 못함` | 서버가 켜져 있는지, 주소가 맞는지 봅니다 |
+| `모델 서버가 첫 호출부터 오류를 내서 멈춤`, `잇달아 3번` | 서버의 기록을 보고 고친 뒤 같은 명령. 이 실패는 저장하지 않습니다. 서버가 멀쩡한데 같은 과제에서 되풀이되면 모델이 낸 도구 요청을 서버가 읽지 못하는 것일 수 있습니다 |
+| `그런 모델이나 주소가 없음(404)` | 모델 이름, 주소 끝의 `/v1`, Responses 방식을 봅니다 |
+| `키를 받지 않음(401)` | `LOCAL_API_KEY`를 고칩니다 |
+| `문맥 길이를 넘음(400)` | 문맥 길이를 늘려 서버를 다시 띄웁니다. 그대로 이어 가면 같은 곳에서 또 멈춥니다 |
+| `재던 조건이 바뀌어 이어 가지 않음` | 조건을 되돌리거나, `--name`을 붙이거나, `.part`를 지웁니다 |
+| `이미 끝난 결과가 있어 멈춤` | 다시 보거나 `--name`을 붙입니다 |
 
 ## 직접 써 보기: 갑자기 늘어난 때 찾기 (키 없이)
 
@@ -82,9 +115,9 @@ def my_jumps(counts: dict[str, int], least: int = 5) -> list[str]:
 
 ## 한계
 
-- 모델 하나, 지어낸 기록 하나입니다. 사고는 늘 한 매장에 몰려 있고 평소 오류는 드물습니다. 실제 기록은 더 지저분합니다.
+- 모델 둘(gpt-6-luna와 gemma4:e4b), 지어낸 기록 하나입니다. 사고는 늘 한 매장에 몰려 있고 평소 오류는 드물습니다. 실제 기록은 더 지저분합니다.
 - 과제와 도구를 같은 사람(AI)이 만들었습니다. 세는 과제가 13개라 세는 도구에 유리합니다. 과제 종류의 비율이 다르면 합친 성공률도 달라집니다. 종류마다의 표를 함께 봅니다.
-- '의심 접속'은 규칙이 분명한 질문입니다(5번 이상 잇달아 실패한 뒤 성공). 규칙을 말해 주지 않고 수상한 것을 찾게 한 것이 아니입니다. 헛짚음이 0인 것도 규칙이 분명해서일 수 있습니다.
+- '의심 접속'은 규칙이 분명한 질문입니다(5번 이상 잇달아 실패한 뒤 성공). 규칙을 말해 주지 않고 수상한 것을 찾게 한 것이 아닙니다. 헛짚음이 0인 것도 규칙이 분명해서일 수 있습니다.
 - `find_login_streaks`는 준 기간 안의 기록만 봅니다. 기간이 시작되기 전의 실패는 세지 않습니다.
 - **기록이 없는 기간도 0건으로 돌려줍니다.** 12월 5일을 물으면 `{"total": 0, "groups": []}`입니다. '없음'과 '볼 수 없음'이 같은 결과라 모델은 지시문의 한 줄에 기댑니다. 세 구성에서 한 번씩 틀렸습니다. 고치려면 가장 이른 기록의 시각을 함께 읽어, 물은 기간이 그보다 앞서면 `"note": "기록은 2026-12-07 00:00부터 있음. 그 앞은 확인할 수 없음"`을 더합니다. 돌려주는 글이 바뀌면 다시 재야 해서 여기서는 고치지 않았습니다. 없는 오류 코드를 물어도 0건으로 옵니다.
 - 날짜 무늬에 `2026`이 박혀 있어 다른 해의 조회는 모두 거절됩니다. 실제로 쓸 때는 `^\d{4}-…`로 바꿉니다. 도구 설명이 바뀌므로 저장한 응답은 쓸 수 없게 됩니다.

@@ -255,6 +255,8 @@ class LocalLLM(OpenAILLM):
         )
         if not think:  # 생각을 켜면 CPU에서 몇 배 느림
             self.extra = {"reasoning": {"effort": "none"}}
+        # 환경 변수에 있어도 OpenAI의 조직 번호를 사내 서버로 보내지 않음
+        self._client.organization = self._client.project = None
 
     async def ask(self, request: Request) -> Reply:
         """모델이 낸 도구 요청을 서버가 읽지 못한 것도 결과로 남긴다."""
