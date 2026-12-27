@@ -175,3 +175,9 @@ def approval_by(desk: ApprovalDesk, inner: Dispatch) -> Approval:
         return await inner(call, state)
 
     return approve
+
+
+def one_line(text: str, limit: int = 40) -> str:
+    """승인 화면에 끼워 넣을 이름. 줄을 나누지 못하고 길지도 않게 한다."""
+    flat = json.dumps(text[:limit], ensure_ascii=False)[1:-1]
+    return flat if len(text) <= limit else f"{flat} [잘림]"

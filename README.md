@@ -4,7 +4,7 @@
 
 **따라 하기: https://eminoart.github.io/ai-agent-step-by-step/**
 
-책 「일을 맡길 수 있는 AI 에이전트 개발」(이민호·이진범 지음)의 예제입니다. 책은 아직 나오지 않았고 9·10·12장은 준비 중이라, 코드와 명령이 바뀔 수 있습니다.
+책 「일을 맡길 수 있는 AI 에이전트 개발」(이민호·이진범 지음)의 예제입니다. 책은 아직 나오지 않았고 9장과 몇몇 비교 결과는 준비 중이라, 코드와 명령이 바뀔 수 있습니다.
 
 ## 시작하기
 
@@ -38,9 +38,9 @@ uv run python -m agentkit.check
 | 7장 | [계정과 권한 신청을 처리하게 하기: 인증과 최소 권한](https://eminoart.github.io/ai-agent-step-by-step/ch07.html) | [`code/ch07`](code/ch07/) | 인증 토큰 · 최소 권한 · 토큰 교환 · MCP 인증 |
 | 8장 | [부족한 재고를 발주하게 하기: 중복 실행 막기와 되돌리기](https://eminoart.github.io/ai-agent-step-by-step/ch08.html) | [`code/ch08`](code/ch08/) | 멱등성 키 · 실행 기록 · 재시도 · 보상 처리 |
 | 9장 | 경비 정산을 대조하게 하기: 에이전트 하나와 여럿 비교 | 준비 중 | |
-| 10장 | 신규 거래처를 심사하게 하기: 권한 나누기와 위임 | 준비 중 | |
+| 10장 | [신규 거래처를 심사하게 하기: 권한 나누기와 위임](https://eminoart.github.io/ai-agent-step-by-step/ch10.html) | [`code/ch10`](code/ch10/) | 권한 분리 · 위임 범위 · 정해진 양식 |
 | 11장 | [야간 장애 접수를 분류하게 하기: 추적·비용 상한·멈춤 스위치](https://eminoart.github.io/ai-agent-step-by-step/ch11.html) | [`code/ch11`](code/ch11/) | 추적 · 감사 기록 · 비용 상한 · 멈춤 스위치 · 회귀 평가 |
-| 12장 | 회의실과 일정을 조정하게 하기: 스스로 실행할 범위 정하기 | 준비 중 | |
+| 12장 | [회의실과 일정을 조정하게 하기: 스스로 실행할 범위 정하기](https://eminoart.github.io/ai-agent-step-by-step/ch12.html) | [`code/ch12`](code/ch12/) | 위임 기준표 · 그림자 실행 · 점진 적용 |
 | 부록 1 | [회사 시스템에 연결하기 전 보안 설정](https://eminoart.github.io/ai-agent-step-by-step/appendix1.html) | [`code/appendix1`](code/appendix1/) |  |
 | 부록 2 | [저렴한 LLM과 사내 LLM 쓰기](https://eminoart.github.io/ai-agent-step-by-step/appendix2.html) | [`code/appendix2`](code/appendix2/) |  |
 | 부록 3 | [승인 화면과 회사 서버에 붙이기](https://eminoart.github.io/ai-agent-step-by-step/appendix3.html) | [`code/appendix3`](code/appendix3/) |  |

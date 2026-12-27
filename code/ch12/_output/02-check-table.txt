@@ -1,0 +1,14 @@
+stock      조회 2
+rules      조회 3
+orders     조회 3
+inquiries  조회 3, 초안 1
+mails      조회 4, 초안 3
+refunds    조회 2, 승인 1
+access     조회 2, 승인 1
+purchase   조회 1, 승인 1
+expenses   조회 3, 초안 2
+vendors    조회 1, 초안 1, 승인 1
+night      조회 2, 자동 2
+rooms      조회 3, 자동 1
+
+표와 코드가 모두 맞음

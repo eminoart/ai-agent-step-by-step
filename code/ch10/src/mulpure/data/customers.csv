@@ -1,0 +1,9 @@
+customer_id,name,phone,email,address
+C101,강새봄,000-0000-2001,saebom@example.com,"가상시 누리구 하늘로 12, 301호"
+C102,문가을,000-0000-2002,gaeul@example.com,"가상시 누리구 바다길 7"
+C103,배여울,000-0000-2003,yeoul@example.com,"가상시 마루구 솔숲로 88, 1204호"
+C104,신다온,000-0000-2004,daon@example.com,"가상시 마루구 은행로 5, 2호"
+C105,양보라,000-0000-2005,bora@example.com,"가상시 가람구 물빛길 31"
+C106,조한별,000-0000-2006,hanbyeol@example.com,"가상시 가람구 언덕로 19, 702호"
+C107,차은솔,000-0000-2007,eunsol@example.com,"가상시 누리구 들꽃로 44"
+C108,하나래,000-0000-2008,narae@example.com,"가상시 마루구 별빛길 3, 101호"

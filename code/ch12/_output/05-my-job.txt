@@ -1,0 +1,13 @@
+$ uv run python -m agentkit.delegation my-job.toml
+고칠 곳이 있음
+my-job.toml
+  이름 없음: id 칸이 비어 있음
+  이름 없음: name 칸이 비어 있음
+  이름 없음: scope 칸이 비어 있음
+  이름 없음: if_wrong 칸이 비어 있음
+  이름 없음: undo 칸이 비어 있음
+  이름 없음: sent_out 칸이 비어 있음
+  이름 없음: guards 칸이 비어 있음
+  이름 없음: evidence 칸이 비어 있음
+  이름 없음: tools 칸이 비어 있음
+  이름 없음: scope는 조회, 초안, 승인받고 실행, 스스로 실행 가운데 하나로 시작

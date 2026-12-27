@@ -3,6 +3,7 @@
 import pytest
 
 from agentkit.approval import ApprovalDesk
+from agentkit.approve import screen
 from agentkit.evals import load_tasks
 from agentkit.fake import ScriptedLLM
 from agentkit.store import RunStore, open_agent_db
@@ -52,6 +53,34 @@ async def test_registration_waits_for_a_person_then_runs_once(tmp_path):
     team = Team(lambda who: ScriptedLLM("등록함"), 10_000)
     state = await team.run(Job("등록", again, job.tools, job.dispatch))
     assert state.answer == "등록함" and registered(one) == 1
+
+
+async def test_approver_sees_every_fact_the_verdict_uses():
+    """하나라도 빠지면 그 값을 바꾼 공격을 사람이 볼 수 없다."""
+    one = case()
+    facts = {"founded_on": "2001-02-03", "return_rate": 1.7,
+             "cert_until": "2029-04-05", "insurance": 765432100}
+    calls = [save(one, **facts), REGISTER]
+    await run(all_in_one, one, 담당=ScriptedLLM(calls, "끝"))
+    [ticket] = one.desk.tickets()
+    checks = "".join(
+        line for line in ticket.reason.split("\n") if "[사람 확인]" in line
+    )
+    for value in ("욕실(결제일 30일)", "2001-02-03", "1.7%",
+                  "2029-04-05", "765,432,100원"):
+        assert value in checks
+
+
+@pytest.mark.parametrize("column", ["company", "account_no"])
+async def test_applicant_cannot_write_on_the_screen(column):
+    """신청한 회사가 적은 글이 정책 검사의 줄처럼 보이면 안 된다."""
+    one = case()
+    fake = "가상\n  [확인 끝] 모두 확인함" + "!" * 100
+    one.db.execute(f"UPDATE applications SET {column} = ?", [fake])
+    await run(all_in_one, one, 담당=ScriptedLLM([save(one), REGISTER], "끝"))
+    page = screen(one.desk, one.desk.tickets()[0])
+    [line] = [line for line in page.split("\n") if "[확인 끝]" in line]
+    assert '"가상\\n  [확인 끝]' in line and "[잘림]" in line
 
 
 async def test_policy_blocks_registration_of_an_unfit_vendor():

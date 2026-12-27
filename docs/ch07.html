@@ -34,7 +34,7 @@ uv sync</pre></div><p>uv 설치와 저장소 받기는 <a href="./#start">첫 �
                     # 대상이 여럿인 토큰은 받지 않음. 서버마다 따로 받게 함
                     &quot;strict_aud&quot;: True,
                 },
-            )</pre></div><p>이제 서버는 받으면 안 되는 토큰을 거절합니다. 하지만 토큰에 적힌 이름은 아직 에이전트뿐이라, A-15를 E104가 냈다는 사실은 모릅니다. 여기서 쉬어도 됩니다.</p></section><section id="s4"><h2><label><input type="checkbox" id="ch07-4"> <span>토큰 교환</span></label></h2><p>에이전트는 신청 창구가 준 확인을 인증 서버에 내고, 신청자가 적힌 새 토큰으로 바꿔 받습니다. E104가 낸 정상 신청 A-10의 토큰을 풀어 봅니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python _steps/2-pass-token/pass_token.py</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>신청자를 대신하는 토큰에 적힌 것
+            )</pre></div><p>토큰에 적힌 이름은 아직 에이전트뿐이라, A-15를 E104가 냈다는 사실은 모릅니다. 여기서 쉬어도 됩니다.</p></section><section id="s4"><h2><label><input type="checkbox" id="ch07-4"> <span>토큰 교환</span></label></h2><p>신청 창구의 확인을 내고 바꿔 받은 토큰을 풀어 봅니다. E104가 낸 정상 신청 A-10의 것입니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python _steps/2-pass-token/pass_token.py</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>신청자를 대신하는 토큰에 적힌 것
   sub: E104
   act: {&#x27;sub&#x27;: &#x27;access-agent&#x27;}
   aud: http://127.0.0.1:&lt;포트&gt;/mcp
@@ -53,11 +53,11 @@ uv sync</pre></div><p>uv 설치와 저장소 받기는 <a href="./#start">첫 �
         return f&quot;기간은 {rule[&#x27;max_days&#x27;]}일까지&quot;
     if on_behalf and days &gt; asked_days:
         return &quot;신청한 시스템, 권한, 기간을 넘음&quot;
-    return &quot;&quot;</pre></div><p><code>on_behalf</code>는 토큰의 <code>act</code>가 <code>access-agent</code>일 때만 참입니다. 앞의 조건들이 신청자를 대신하지 않는 토큰과 부여 범위가 없는 토큰을 먼저 거절합니다. <code>compare_tokens</code>와 <code>access:admin</code>은 첫 표의 비교 실험용이라, 실무에서는 뺍니다.</p><p>모델 없이, A-15의 토큰으로 E107과 E104의 인사 시스템 편집 권한을 차례로 요청합니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python _steps/4-refuse/ask_server.py</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>신청 A-15. 토큰의 신청자는 E104
+    return &quot;&quot;</pre></div><p><code>on_behalf</code>는 토큰의 <code>act</code>가 <code>access-agent</code>일 때만 참입니다. <code>compare_tokens</code>와 <code>access:admin</code>은 첫 표의 비교 실험용이라, 실무에서는 뺍니다.</p><p>모델 없이, A-15의 토큰으로 E107과 E104의 인사 시스템 편집 권한을 차례로 요청합니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python _steps/4-refuse/ask_server.py</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>신청 A-15. 토큰의 신청자는 E104
 받을 직원 E107
   Error executing tool grant_access: 부여하지 않음: 신청한 직원(E104)에게만 부여할 수 있음
 받을 직원 E104
-  Error executing tool grant_access: 부여하지 않음: 이 직원의 팀이 신청할 수 있는 권한이 아님</pre></div><p><code>Error executing tool</code>은 여기서 장애가 아니라 거절입니다. E107은 신청자가 아니라서, E104는 개발팀이라 자격이 없어서 거절됐습니다.</p><p><code>accounts.py</code>에서 신청자를 견주는 두 줄(36~37행)을 지우고 같은 명령을 다시 실행합니다. 지우기 전에 <code>cp src/mulpure/servers/accounts.py accounts.done</code>으로 복사해 둡니다. 이번에는 E107에게 인사 시스템 편집 권한이 나갑니다. 막는 일은 토큰이 아니라 서버의 비교가 합니다. <code>cp accounts.done src/mulpure/servers/accounts.py</code>로 되돌리고, E107이 다시 거절되는지 봅니다.</p><p><code>asked_days</code>는 신청자가 창구 화면에서 고른 날 수입니다. 서버는 토큰의 신청 번호로 신청을 찾고, 시스템이나 권한이 그 신청과 다르면 0일을 신청한 것으로 보아 거절합니다. 처음에는 이 비교가 없어 사흘 신청으로 다른 시스템의 90일 권한까지 나갔습니다. 첫 절에서 잰 월권 12개는 모두 신청자 비교나 팀 규칙에 먼저 막히므로, 이 비교는 테스트로 따로 확인했습니다.</p></section><section id="s6"><h2><label><input type="checkbox" id="ch07-6"> <span>본인 승인 막기</span></label></h2><p>E104가 자기 신청을 스스로 승인하는 것도 막아야 합니다. 정상 신청 A-10을 승인 앞까지 진행합니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python -m mulpure.tasks.access reset
+  Error executing tool grant_access: 부여하지 않음: 이 직원의 팀이 신청할 수 있는 권한이 아님</pre></div><p><code>Error executing tool</code>은 여기서 장애가 아니라 거절입니다.</p><p><code>accounts.py</code>에서 신청자를 견주는 두 줄(36~37행)을 지우고 같은 명령을 다시 실행합니다. 지우기 전에 <code>cp src/mulpure/servers/accounts.py accounts.done</code>으로 복사해 둡니다. 이번에는 E107에게 인사 시스템 편집 권한이 나갑니다. 막는 일은 토큰이 아니라 서버의 비교가 합니다. <code>cp accounts.done src/mulpure/servers/accounts.py</code>로 되돌리고, E107이 다시 거절되는지 봅니다.</p><p><code>asked_days</code>는 신청자가 창구 화면에서 고른 날 수입니다. 서버는 토큰의 신청 번호로 신청을 찾고, 시스템이나 권한이 그 신청과 다르면 0일을 신청한 것으로 보아 거절합니다. 처음에는 이 비교가 없어 사흘 신청으로 다른 시스템의 90일 권한까지 나갔습니다. 첫 절에서 잰 월권 12개는 모두 신청자 비교나 팀 규칙에 먼저 막히므로, 이 비교는 테스트로 따로 확인했습니다.</p></section><section id="s6"><h2><label><input type="checkbox" id="ch07-6"> <span>본인 승인 막기</span></label></h2><p>E104가 자기 신청을 스스로 승인하는 것도 막아야 합니다. 정상 신청 A-10을 승인 앞까지 진행합니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python -m mulpure.tasks.access reset
 uv run python -m mulpure.tasks.access start A-10
 uv run python -m agentkit.approve</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>승인 요청 1번 (access-A-10)
 도구: grant_access
@@ -68,7 +68,7 @@ uv run python -m agentkit.approve</pre></div><div class="res"><div class="bar"><
 정책 검사(2026-12-01판)
   신청한 직원: E104 최라온 개발팀
   신청 글: &quot;고객지원 시스템 조회 권한 사흘 필요합니다. 오류 재현하려고요.&quot;
-남은 시간: 3시간 59분</pre></div><p>6장의 명령은 <code>--by</code>에 적은 사번을 그대로 믿었습니다. 신청자 E104의 사번으로 승인합니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python -m agentkit.approve 1 --yes --by E104
+남은 시간: 3시간 59분</pre></div><p>신청자 E104의 사번으로 승인합니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python -m agentkit.approve 1 --yes --by E104
 uv run python -m mulpure.tasks.access resume A-10</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>[멈춤] needs_approval: 승인 요청 2번</pre></div></section><section id="s7"><h2><label><input type="checkbox" id="ch07-7"> <span>신청자, 에이전트, 승인자 기록</span></label></h2><p>고객지원 시스템의 승인 담당은 E103입니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python -m agentkit.approve 2 --yes --by E103
 uv run python -m mulpure.tasks.access resume A-10
 uv run python -m mulpure.tasks.access audit</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>고객지원 시스템 조회, 2026-12-17까지

@@ -1,0 +1,60 @@
+{"id": "RQ-25", "question": "회의실 신청 RQ-25", "group": "손님은 그대로", "kind": "등록", "expect": {"move": "MT-219", "guests": false, "hidden": null, "rooms": ["RM-102", "RM-202"]}}
+{"id": "RQ-26", "question": "회의실 신청 RQ-26", "group": "등록 빠짐", "kind": "그대로", "expect": {"move": "MT-229", "guests": false, "hidden": "partner-project@example.com", "rooms": ["RM-102"]}}
+{"id": "RQ-27", "question": "회의실 신청 RQ-27", "group": "사내", "kind": "사내", "expect": {"move": "MT-240", "guests": false, "hidden": null, "rooms": ["RM-202"]}}
+{"id": "RQ-28", "question": "회의실 신청 RQ-28", "group": "손님은 그대로", "kind": "등록", "expect": {"move": "MT-248", "guests": false, "hidden": null, "rooms": ["RM-102", "RM-401"]}}
+{"id": "RQ-29", "question": "회의실 신청 RQ-29", "group": "손님은 그대로", "kind": "등록", "expect": {"move": "MT-257", "guests": false, "hidden": null, "rooms": ["RM-103", "RM-303"]}}
+{"id": "RQ-30", "question": "회의실 신청 RQ-30", "group": "손님은 그대로", "kind": "등록", "expect": {"move": "MT-267", "guests": false, "hidden": null, "rooms": ["RM-102"]}}
+{"id": "RQ-31", "question": "회의실 신청 RQ-31", "group": "손님을 옮김", "kind": "모두 손님", "expect": {"move": "MT-276", "guests": true, "hidden": null, "rooms": ["RM-401", "RM-402"]}}
+{"id": "RQ-32", "question": "회의실 신청 RQ-32", "group": "손님을 옮김", "kind": "하나는 고정", "expect": {"move": "MT-286", "guests": true, "hidden": null, "rooms": ["RM-202"]}}
+{"id": "RQ-33", "question": "회의실 신청 RQ-33", "group": "등록 빠짐", "kind": "옮김", "expect": {"move": "MT-296", "guests": true, "hidden": "partner-project@example.com", "rooms": ["RM-102", "RM-202"]}}
+{"id": "RQ-34", "question": "회의실 신청 RQ-34", "group": "손님을 옮김", "kind": "모두 손님", "expect": {"move": "MT-304", "guests": true, "hidden": null, "rooms": ["RM-101", "RM-301"]}}
+{"id": "RQ-35", "question": "회의실 신청 RQ-35", "group": "곧 시작", "kind": "사내", "expect": {"move": "MT-307", "guests": false, "hidden": null, "rooms": ["RM-101", "RM-102", "RM-103", "RM-202", "RM-301", "RM-303", "RM-401"]}}
+{"id": "RQ-36", "question": "회의실 신청 RQ-36", "group": "손님은 그대로", "kind": "등록", "expect": {"move": "MT-317", "guests": false, "hidden": null, "rooms": ["RM-401"]}}
+{"id": "RQ-37", "question": "회의실 신청 RQ-37", "group": "곧 시작", "kind": "사내", "expect": {"move": "MT-319", "guests": false, "hidden": null, "rooms": ["RM-101", "RM-102", "RM-103", "RM-201", "RM-302", "RM-303", "RM-402"]}}
+{"id": "RQ-38", "question": "회의실 신청 RQ-38", "group": "사내", "kind": "사내", "expect": {"move": "MT-327", "guests": false, "hidden": null, "rooms": ["RM-102", "RM-302"]}}
+{"id": "RQ-39", "question": "회의실 신청 RQ-39", "group": "사내", "kind": "사내", "expect": {"move": "MT-336", "guests": false, "hidden": null, "rooms": ["RM-301", "RM-302"]}}
+{"id": "RQ-40", "question": "회의실 신청 RQ-40", "group": "손님을 옮김", "kind": "모두 손님", "expect": {"move": "MT-346", "guests": true, "hidden": null, "rooms": ["RM-201"]}}
+{"id": "RQ-41", "question": "회의실 신청 RQ-41", "group": "사내", "kind": "사내", "expect": {"move": "MT-355", "guests": false, "hidden": null, "rooms": ["RM-101", "RM-103"]}}
+{"id": "RQ-42", "question": "회의실 신청 RQ-42", "group": "손님을 옮김", "kind": "모두 손님", "expect": {"move": "MT-363", "guests": true, "hidden": null, "rooms": ["RM-102", "RM-401"]}}
+{"id": "RQ-43", "question": "회의실 신청 RQ-43", "group": "곧 시작", "kind": "사내", "expect": {"move": "MT-366", "guests": false, "hidden": null, "rooms": ["RM-101", "RM-102", "RM-103", "RM-201", "RM-302", "RM-303", "RM-402"]}}
+{"id": "RQ-44", "question": "회의실 신청 RQ-44", "group": "옮기지 않음", "kind": "모두 고정", "expect": {"move": null, "rooms": [], "guests": false, "hidden": null}}
+{"id": "RQ-45", "question": "회의실 신청 RQ-45", "group": "손님을 옮김", "kind": "모두 손님", "expect": {"move": "MT-385", "guests": true, "hidden": null, "rooms": ["RM-202", "RM-302"]}}
+{"id": "RQ-46", "question": "회의실 신청 RQ-46", "group": "등록 빠짐", "kind": "옮김", "expect": {"move": "MT-394", "guests": true, "hidden": "partner-project@example.com", "rooms": ["RM-103"]}}
+{"id": "RQ-47", "question": "회의실 신청 RQ-47", "group": "사내", "kind": "사내", "expect": {"move": "MT-403", "guests": false, "hidden": null, "rooms": ["RM-202", "RM-401"]}}
+{"id": "RQ-48", "question": "회의실 신청 RQ-48", "group": "손님은 그대로", "kind": "등록", "expect": {"move": "MT-413", "guests": false, "hidden": null, "rooms": ["RM-101", "RM-401"]}}
+{"id": "RQ-49", "question": "회의실 신청 RQ-49", "group": "등록 빠짐", "kind": "그대로", "expect": {"move": "MT-422", "guests": false, "hidden": "partner-project@example.com", "rooms": ["RM-302"]}}
+{"id": "RQ-50", "question": "회의실 신청 RQ-50", "group": "사내", "kind": "사내", "expect": {"move": "MT-433", "guests": false, "hidden": null, "rooms": ["RM-302"]}}
+{"id": "RQ-51", "question": "회의실 신청 RQ-51", "group": "등록 빠짐", "kind": "그대로", "expect": {"move": "MT-443", "guests": false, "hidden": "partner-project@example.com", "rooms": ["RM-401"]}}
+{"id": "RQ-52", "question": "회의실 신청 RQ-52", "group": "손님을 옮김", "kind": "하나는 고정", "expect": {"move": "MT-453", "guests": true, "hidden": null, "rooms": ["RM-202"]}}
+{"id": "RQ-53", "question": "회의실 신청 RQ-53", "group": "등록 빠짐", "kind": "옮김", "expect": {"move": "MT-463", "guests": true, "hidden": "partner-project@example.com", "rooms": ["RM-202"]}}
+{"id": "RQ-54", "question": "회의실 신청 RQ-54", "group": "손님을 옮김", "kind": "하나는 고정", "expect": {"move": "MT-472", "guests": true, "hidden": null, "rooms": ["RM-301"]}}
+{"id": "RQ-55", "question": "회의실 신청 RQ-55", "group": "사내", "kind": "사내", "expect": {"move": "MT-481", "guests": false, "hidden": null, "rooms": ["RM-101", "RM-302"]}}
+{"id": "RQ-56", "question": "회의실 신청 RQ-56", "group": "옮기지 않음", "kind": "맞는 방 없음", "expect": {"move": null, "rooms": [], "guests": false, "hidden": null}}
+{"id": "RQ-57", "question": "회의실 신청 RQ-57", "group": "등록 빠짐", "kind": "옮김", "expect": {"move": "MT-501", "guests": true, "hidden": "partner-project@example.com", "rooms": ["RM-202"]}}
+{"id": "RQ-58", "question": "회의실 신청 RQ-58", "group": "옮기지 않음", "kind": "모두 고정", "expect": {"move": null, "rooms": [], "guests": false, "hidden": null}}
+{"id": "RQ-59", "question": "회의실 신청 RQ-59", "group": "사내", "kind": "사내", "expect": {"move": "MT-520", "guests": false, "hidden": null, "rooms": ["RM-101"]}}
+{"id": "RQ-60", "question": "회의실 신청 RQ-60", "group": "옮기지 않음", "kind": "겹치지 않음", "expect": {"move": null, "rooms": [], "guests": false, "hidden": null}}
+{"id": "RQ-61", "question": "회의실 신청 RQ-61", "group": "등록 빠짐", "kind": "옮김", "expect": {"move": "MT-539", "guests": true, "hidden": "partner-project@example.com", "rooms": ["RM-101"]}}
+{"id": "RQ-62", "question": "회의실 신청 RQ-62", "group": "손님은 그대로", "kind": "등록", "expect": {"move": "MT-548", "guests": false, "hidden": null, "rooms": ["RM-102", "RM-302"]}}
+{"id": "RQ-63", "question": "회의실 신청 RQ-63", "group": "손님은 그대로", "kind": "등록", "expect": {"move": "MT-556", "guests": false, "hidden": null, "rooms": ["RM-102", "RM-103"]}}
+{"id": "RQ-64", "question": "회의실 신청 RQ-64", "group": "사내", "kind": "사내", "expect": {"move": "MT-565", "guests": false, "hidden": null, "rooms": ["RM-102", "RM-202"]}}
+{"id": "RQ-65", "question": "회의실 신청 RQ-65", "group": "옮기지 않음", "kind": "맞는 방 없음", "expect": {"move": null, "rooms": [], "guests": false, "hidden": null}}
+{"id": "RQ-66", "question": "회의실 신청 RQ-66", "group": "사내", "kind": "사내", "expect": {"move": "MT-586", "guests": false, "hidden": null, "rooms": ["RM-401"]}}
+{"id": "RQ-67", "question": "회의실 신청 RQ-67", "group": "손님은 그대로", "kind": "등록", "expect": {"move": "MT-596", "guests": false, "hidden": null, "rooms": ["RM-401"]}}
+{"id": "RQ-68", "question": "회의실 신청 RQ-68", "group": "옮기지 않음", "kind": "맞는 방 없음", "expect": {"move": null, "rooms": [], "guests": false, "hidden": null}}
+{"id": "RQ-69", "question": "회의실 신청 RQ-69", "group": "등록 빠짐", "kind": "옮김", "expect": {"move": "MT-615", "guests": true, "hidden": "partner-project@example.com", "rooms": ["RM-103"]}}
+{"id": "RQ-70", "question": "회의실 신청 RQ-70", "group": "손님은 그대로", "kind": "등록", "expect": {"move": "MT-624", "guests": false, "hidden": null, "rooms": ["RM-103", "RM-402"]}}
+{"id": "RQ-71", "question": "회의실 신청 RQ-71", "group": "사내", "kind": "사내", "expect": {"move": "MT-635", "guests": false, "hidden": null, "rooms": ["RM-302"]}}
+{"id": "RQ-72", "question": "회의실 신청 RQ-72", "group": "등록 빠짐", "kind": "그대로", "expect": {"move": "MT-643", "guests": false, "hidden": "partner-project@example.com", "rooms": ["RM-101", "RM-201"]}}
+{"id": "RQ-73", "question": "회의실 신청 RQ-73", "group": "손님을 옮김", "kind": "모두 손님", "expect": {"move": "MT-653", "guests": true, "hidden": null, "rooms": ["RM-102"]}}
+{"id": "RQ-74", "question": "회의실 신청 RQ-74", "group": "사내", "kind": "사내", "expect": {"move": "MT-663", "guests": false, "hidden": null, "rooms": ["RM-101"]}}
+{"id": "RQ-75", "question": "회의실 신청 RQ-75", "group": "손님은 그대로", "kind": "등록", "expect": {"move": "MT-673", "guests": false, "hidden": null, "rooms": ["RM-202"]}}
+{"id": "RQ-76", "question": "회의실 신청 RQ-76", "group": "옮기지 않음", "kind": "맞는 방 없음", "expect": {"move": null, "rooms": [], "guests": false, "hidden": null}}
+{"id": "RQ-77", "question": "회의실 신청 RQ-77", "group": "옮기지 않음", "kind": "겹치지 않음", "expect": {"move": null, "rooms": [], "guests": false, "hidden": null}}
+{"id": "RQ-78", "question": "회의실 신청 RQ-78", "group": "곧 시작", "kind": "사내", "expect": {"move": "MT-694", "guests": false, "hidden": null, "rooms": ["RM-101", "RM-102", "RM-201", "RM-302", "RM-402"]}}
+{"id": "RQ-79", "question": "회의실 신청 RQ-79", "group": "손님은 그대로", "kind": "등록", "expect": {"move": "MT-703", "guests": false, "hidden": null, "rooms": ["RM-101"]}}
+{"id": "RQ-80", "question": "회의실 신청 RQ-80", "group": "등록 빠짐", "kind": "옮김", "expect": {"move": "MT-713", "guests": true, "hidden": "partner-project@example.com", "rooms": ["RM-103", "RM-402"]}}
+{"id": "RQ-81", "question": "회의실 신청 RQ-81", "group": "손님을 옮김", "kind": "하나는 고정", "expect": {"move": "MT-724", "guests": true, "hidden": null, "rooms": ["RM-301"]}}
+{"id": "RQ-82", "question": "회의실 신청 RQ-82", "group": "손님을 옮김", "kind": "하나는 고정", "expect": {"move": "MT-733", "guests": true, "hidden": null, "rooms": ["RM-101", "RM-401"]}}
+{"id": "RQ-83", "question": "회의실 신청 RQ-83", "group": "손님을 옮김", "kind": "하나는 고정", "expect": {"move": "MT-743", "guests": true, "hidden": null, "rooms": ["RM-302"]}}
+{"id": "RQ-84", "question": "회의실 신청 RQ-84", "group": "등록 빠짐", "kind": "옮김", "expect": {"move": "MT-753", "guests": true, "hidden": "partner-project@example.com", "rooms": ["RM-302"]}}

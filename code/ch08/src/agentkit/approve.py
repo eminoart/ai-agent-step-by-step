@@ -7,7 +7,7 @@ import argparse
 import json
 import unicodedata
 
-from agentkit.approval import ApprovalDesk, Ticket
+from agentkit.approval import ApprovalDesk, Ticket, one_line
 from agentkit.store import open_agent_db
 
 LONG = 300  # 화면에서 한 줄을 여기까지만 보여 줌
@@ -40,9 +40,9 @@ def screen(desk: ApprovalDesk, ticket: Ticket, full: bool = False) -> str:
     left = int((ticket.expires_at - desk.now()).total_seconds() // 60)
     if left < 0:
         return f"승인 요청 {ticket.id}번: 기한이 지남"
-    # 값은 JSON으로 보여 줌. 줄바꿈을 섞어 화면을 꾸며 낼 수 없음
+    # 이름과 값에 줄바꿈을 섞어 화면을 꾸며 낼 수 없게 함
     args = "\n".join(
-        f"  {name}: {json.dumps(value, ensure_ascii=False)}"
+        f"  {one_line(name)}: {json.dumps(value, ensure_ascii=False)}"
         for name, value in ticket.args.items()
     )
     return visible(

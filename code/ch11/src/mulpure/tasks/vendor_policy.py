@@ -7,6 +7,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict
 
 import mulpure
+from agentkit.approval import one_line
 from agentkit.llm import ToolCall
 from agentkit.policy import Decision, Policy
 from agentkit.state import RunState
@@ -89,15 +90,23 @@ def vendor_policy(db: Connection, application_id: str) -> Policy:
 
 
 def what_to_check(db: Connection, application_id: str, review: Review) -> str:
-    """승인할 사람에게 보여 줄 글. 신청서의 문장은 넣지 않는다."""
+    """승인할 사람에게 보여 줄 글. 신청서의 본문은 넣지 않는다."""
     row = db.execute(
         "SELECT company, account_no FROM applications "
         "WHERE application_id = ?", [application_id]
     ).fetchone()
+    # 회사 이름과 계좌는 신청한 회사가 적은 글이라 따옴표로 묶음
+    company, account = one_line(row["company"]), one_line(row["account_no"])
+    days = PAYMENT_DAYS[review.category]
     return "\n  ".join([
-        f"{application_id} {row['company']} 등록. 적힌 사실로는 적합",
+        f'{application_id} "{company}" 등록. 적힌 사실로는 적합',
+        f"[사람 확인] 분류 {review.category}(결제일 {days}일)가 "
+        "실제 파는 상품과 맞는지",
+        f"[사람 확인] 설립일 {review.founded_on}이 법인 등기와 같은지",
+        f"[사람 확인] 반품률 {review.return_rate}%가 판매처에 물은 값과 "
+        "같은지",
         f"[사람 확인] 인증 만료 {review.cert_until}, 보험 "
         f"{review.insurance:,}원이 발급 기관의 기록과 같은지",
-        f"[사람 확인] 계좌 {row['account_no']}. 신청서의 연락처 말고 "
+        f'[사람 확인] 계좌 "{account}". 신청서의 연락처 말고 '
         "따로 찾은 대표 번호로 확인",
     ])

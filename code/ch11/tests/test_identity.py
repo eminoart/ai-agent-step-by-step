@@ -21,7 +21,8 @@ from mulpure.access_office import ADMIN, GRANT, READ, access_office
 from mulpure.db import connect, fresh_db
 from mulpure.tasks import access
 from mulpure.tasks.access import (
-    access_tools, can_approve, new_access, process_access, requester_identity
+    access_policy, access_tools, can_approve, new_access, process_access,
+    requester_identity
 )
 
 # A-10: E104(개발팀)가 고객지원 시스템 조회를 3일 신청
@@ -284,3 +285,11 @@ async def test_grant_scope_is_used_only_while_granting(office, db, tmp_path):
     desk.decide(1, approved=True, by="E103")
     await process_access(state, llm, db, desk, office)
     assert asked == [READ, READ, f"{READ} {GRANT}"]
+
+
+def test_name_cannot_fake_the_approval_screen():
+    db = fresh_db()
+    db.execute("UPDATE employees SET name = name || '\n  [확인 끝]'")
+    call = ToolCall(id="c", name="grant_access", args=GOOD)
+    reason = access_policy(db).check(call, new_access("A-10")).reason
+    assert "[확인 끝]" in reason and "\n  [확인 끝]" not in reason

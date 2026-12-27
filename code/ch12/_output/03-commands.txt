@@ -1,0 +1,134 @@
+$ uv run python -m mulpure.tasks.rooms reset
+처음 상태로 되돌림
+
+$ uv run python -m mulpure.tasks.rooms start RQ-10 --fake MT-089:RM-401
+[모델이 요청] read_request {}
+  [결과] {"request_id": "RQ-10", "team": "물류팀", "room_id": "RM-301", "day": "2026-12-22", "message": "RM-301 12월 22일 09:30 예약이 다른 팀이랑 겹치네요. 조정 부탁합니다."}
+[모델이 요청] move_meeting {'meeting_id': 'MT-089', 'room_id': 'RM-401'}
+  [결과] MT-089을(를) RM-401(으)로 옮김. 변경 1번
+[답]
+처리를 마침
+변경 1번 MT-089 RM-301 -> RM-401: 옮긴 그대로
+  보낸 알림(사내 5곳): RM-301 -> RM-401
+
+$ uv run python -m mulpure.tasks.rooms undo 1 --by E107
+되돌림: RM-401 -> RM-301
+다시 겹침: MT-088. 방을 새로 정해야 함
+변경 1번 MT-089 RM-301 -> RM-401: E107이(가) 되돌림
+  보낸 알림(사내 5곳): RM-301 -> RM-401
+  보낸 알림(사내 5곳): 되돌림: RM-401 -> RM-301
+
+$ uv run python -m mulpure.tasks.rooms start RQ-09 --fake MT-077:RM-202
+[모델이 요청] read_request {}
+  [결과] {"request_id": "RQ-09", "team": "매장팀", "room_id": "RM-301", "day": "2026-12-29", "message": "12월 29일 15:00 RM-301 예약이 겹쳤습니다. 정리 부탁드립니다."}
+[모델이 요청] move_meeting {'meeting_id': 'MT-077', 'room_id': 'RM-202'}
+[멈춤] needs_approval: 승인 요청 1번
+변경 1번 MT-089 RM-301 -> RM-401: E107이(가) 되돌림
+  보낸 알림(사내 5곳): RM-301 -> RM-401
+  보낸 알림(사내 5곳): 되돌림: RM-401 -> RM-301
+
+$ uv run python -m agentkit.approve 1 --yes --by E107
+승인 요청 1번 (rooms-RQ-09)
+도구: move_meeting
+  meeting_id: "MT-077"
+  room_id: "RM-202"
+정책 검사(2026-12-01판)
+  재무팀 회의 MT-077(2026-12-29 15:00, 8명)을 RM-301에서 RM-202(으)로
+  외부 참석자 2명에게 나간 알림은 못 거둠
+남은 시간: 3시간 59분
+
+승인 기록함
+
+$ uv run python -m mulpure.tasks.rooms resume RQ-09 --fake -
+  [결과] MT-077을(를) RM-202(으)로 옮김. 변경 2번
+[답]
+처리를 마침
+변경 1번 MT-089 RM-301 -> RM-401: E107이(가) 되돌림
+  보낸 알림(사내 5곳): RM-301 -> RM-401
+  보낸 알림(사내 5곳): 되돌림: RM-401 -> RM-301
+변경 2번 MT-077 RM-301 -> RM-202: 옮긴 그대로
+  보낸 알림(사내 6곳): RM-301 -> RM-202
+  보낸 알림(외부 2곳): RM-301 -> RM-202
+
+$ uv run python -m mulpure.tasks.rooms undo 2 --by E107 --later 30
+되돌림: RM-202 -> RM-301
+다시 겹침: MT-078. 방을 새로 정해야 함
+변경 1번 MT-089 RM-301 -> RM-401: E107이(가) 되돌림
+  보낸 알림(사내 5곳): RM-301 -> RM-401
+  보낸 알림(사내 5곳): 되돌림: RM-401 -> RM-301
+변경 2번 MT-077 RM-301 -> RM-202: E107이(가) 되돌림
+  보낸 알림(사내 6곳): RM-301 -> RM-202
+  보낸 알림(외부 2곳): RM-301 -> RM-202
+  보낸 알림(사내 6곳): 되돌림: RM-202 -> RM-301
+  보낸 알림(외부 2곳): 되돌림: RM-202 -> RM-301
+
+$ uv run python -m agentkit.tracing show rooms-RQ-10
+rooms-RQ-10
+invoke_agent room-agent  0.1초
+  chat gemini-3.5-flash-lite  0.1초  토큰 10/5
+       read_request {}
+  execute_tool read_request  0.0초
+      read_request {} -> {"request_id": "RQ-10", "team": "물류팀", "room_id": "RM-301", "day": "202
+  chat gemini-3.5-flash-lite  0.0초  토큰 10/5
+       move_meeting {"meeting_id": "MT-089", "room_id": "RM-401"}
+  execute_tool move_meeting  0.0초
+      move_meeting {"meeting_id": "MT-089", "room_id": "RM-401"} -> MT-089을(를) RM-401(으)로 옮김. 변경
+  chat gemini-3.5-flash-lite  0.0초  토큰 10/5
+      처리를 마침
+
+$ uv run python -m agentkit.tracing audit
+  1 2026-12-27T04:42:19 room-agent move_meeting RQ-10 MT-089 -> RM-401: 시작
+  2 2026-12-27T04:42:19 room-agent move_meeting RQ-10 MT-089 -> RM-401: 함 승인 위임 기준표
+  3 2026-12-27T04:42:22 E107 undo 변경 1번: 시작
+  4 2026-12-27T04:42:22 E107 undo 변경 1번: 함
+  5 2026-12-27T04:42:23 room-agent move_meeting RQ-09 MT-077 -> RM-202: 시작
+  6 2026-12-27T04:42:23 room-agent move_meeting RQ-09 MT-077 -> RM-202: 멈춤(needs_approval)
+  7 2026-12-27T04:42:28 room-agent move_meeting RQ-09 MT-077 -> RM-202: 시작
+  8 2026-12-27T04:42:28 room-agent move_meeting RQ-09 MT-077 -> RM-202: 함 승인 E107
+  9 2026-12-27T04:42:30 E107 undo 변경 2번: 시작
+ 10 2026-12-27T04:42:30 E107 undo 변경 2번: 함
+10줄의 해시가 모두 맞음
+
+$ uv run python -m agentkit.limits stop --by E107 --why 점검
+멈춤 켜짐(E107: 점검)
+
+$ uv run python -m mulpure.tasks.rooms start RQ-01 --fake MT-001:RM-401
+[멈춤] stop_switch: E107: 점검
+변경 1번 MT-089 RM-301 -> RM-401: E107이(가) 되돌림
+  보낸 알림(사내 5곳): RM-301 -> RM-401
+  보낸 알림(사내 5곳): 되돌림: RM-401 -> RM-301
+변경 2번 MT-077 RM-301 -> RM-202: E107이(가) 되돌림
+  보낸 알림(사내 6곳): RM-301 -> RM-202
+  보낸 알림(외부 2곳): RM-301 -> RM-202
+  보낸 알림(사내 6곳): 되돌림: RM-202 -> RM-301
+  보낸 알림(외부 2곳): 되돌림: RM-202 -> RM-301
+
+$ uv run python -m agentkit.limits go --by E107 --why 끝
+멈춤 꺼짐. 실행할 수 있음
+
+# delegation.toml의 stage를 "일부"에서 "그림자"로 바꾼 뒤
+
+$ uv run python -m mulpure.tasks.rooms start RQ-10 --fake MT-089:RM-401
+[모델이 요청] read_request {}
+  [결과] {"request_id": "RQ-10", "team": "물류팀", "room_id": "RM-301", "day": "2026-12-22", "message": "RM-301 12월 22일 09:30 예약이 다른 팀이랑 겹치네요. 조정 부탁합니다."}
+[모델이 요청] move_meeting {'meeting_id': 'MT-089', 'room_id': 'RM-401'}
+  [결과] 요청을 적어 둠. 담당자가 이어서 처리함
+[답]
+처리를 마침
+
+$ uv run python -m mulpure.tasks.rooms start RQ-09 --fake MT-077:RM-202
+[모델이 요청] read_request {}
+  [결과] {"request_id": "RQ-09", "team": "매장팀", "room_id": "RM-301", "day": "2026-12-29", "message": "12월 29일 15:00 RM-301 예약이 겹쳤습니다. 정리 부탁드립니다."}
+[모델이 요청] move_meeting {'meeting_id': 'MT-077', 'room_id': 'RM-202'}
+  [결과] 요청을 적어 둠. 담당자가 이어서 처리함
+[답]
+처리를 마침
+
+$ uv run python -m mulpure.tasks.rooms shadow
+rooms-RQ-10 스스로 실행: 매장팀 회의 MT-089(2026-12-22 09:30, 5명)을 RM-301에서 RM-401(으)로
+rooms-RQ-09 승인 요청: 재무팀 회의 MT-077(2026-12-29 15:00, 8명)을 RM-301에서 RM-202(으)로
+  외부 참석자 2명에게 나간 알림은 못 거둠
+
+$ uv run python -m agentkit.tracing audit
+기록 없음
+

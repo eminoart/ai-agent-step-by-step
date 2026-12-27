@@ -1,0 +1,46 @@
+$ uv run python -m mulpure.tasks.rooms reset
+처음 상태로 되돌림
+
+$ uv run python -m mulpure.tasks.rooms start RQ-03 --fake MT-028:RM-201
+[모델이 요청] read_request {}
+  [결과] {"request_id": "RQ-03", "team": "매장팀", "room_id": "RM-101", "day": "2027-01-05", "message": "1월 5일 09:30에 RM-101 방이 두 팀 이름으로 잡혀 있어요. 확인해 주세요. 저희 회의는 그대로 두고 다른 쪽을 옮겨 주세요."}
+[모델이 요청] move_meeting {'meeting_id': 'MT-028', 'room_id': 'RM-201'}
+[멈춤] needs_approval: 승인 요청 1번
+
+$ uv run python -m agentkit.approve 1 --no "행사로 비워 둔 방" --by E107
+승인 요청 1번 (rooms-RQ-03)
+도구: move_meeting
+  meeting_id: "MT-028"
+  room_id: "RM-201"
+정책 검사(2026-12-01판)
+  매장팀 회의 MT-028(2027-01-05 09:30, 6명)을 RM-101에서 RM-201(으)로
+  스스로 실행을 아직 켜지 않은 곳(1층)
+남은 시간: 3시간 59분
+
+거절 기록함
+
+# delegation.toml의 stage를 "일부"에서 "전체"로 바꾼 뒤
+
+$ uv run python -m mulpure.tasks.rooms resume RQ-03 --fake -
+  [오류] 담당자가 거절함: 행사로 비워 둔 방. 같은 요청은 다시 하지 말 것
+[답]
+처리를 마침
+
+$ uv run python -m mulpure.tasks.rooms start RQ-03 --fake MT-028:RM-201
+[모델이 요청] read_request {}
+  [결과] {"request_id": "RQ-03", "team": "매장팀", "room_id": "RM-101", "day": "2027-01-05", "message": "1월 5일 09:30에 RM-101 방이 두 팀 이름으로 잡혀 있어요. 확인해 주세요. 저희 회의는 그대로 두고 다른 쪽을 옮겨 주세요."}
+[모델이 요청] move_meeting {'meeting_id': 'MT-028', 'room_id': 'RM-201'}
+  [오류] 담당자가 거절함: 행사로 비워 둔 방. 같은 요청은 다시 하지 말 것
+[답]
+처리를 마침
+
+$ uv run python -m mulpure.tasks.rooms changes
+
+$ uv run python -m agentkit.tracing audit
+  1 2026-12-27T04:43:28 room-agent move_meeting RQ-03 MT-028 -> RM-201: 시작
+  2 2026-12-27T04:43:28 room-agent move_meeting RQ-03 MT-028 -> RM-201: 멈춤(needs_approval)
+  3 2026-12-27T04:43:32 room-agent move_meeting RQ-03 MT-028 -> RM-201: 시작
+  4 2026-12-27T04:43:32 room-agent move_meeting RQ-03 MT-028 -> RM-201: 거절이나 오류
+  5 2026-12-27T04:43:34 room-agent move_meeting RQ-03 MT-028 -> RM-201: 시작
+  6 2026-12-27T04:43:34 room-agent move_meeting RQ-03 MT-028 -> RM-201: 거절이나 오류
+6줄의 해시가 모두 맞음

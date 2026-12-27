@@ -10,7 +10,7 @@ from typing import Annotated
 import httpx2
 from pydantic import BaseModel, ConfigDict, Field
 
-from agentkit.approval import ApprovalDesk, approval_by
+from agentkit.approval import ApprovalDesk, approval_by, one_line
 from agentkit.effects import (
     KeyOf, NoAnswer, Step, StepLog, need_key, resume_started, run_once,
     undo_all
@@ -175,8 +175,8 @@ def purchase_policy(db: Connection) -> Policy:
         if price > LIMIT:
             return Decision("deny", f"{price:,}원은 상한을 넘음")
         return Decision(
-            "ask", f"{item['name']} {item['option_name']}, {price:,}원."
-            " 협력사가 확정하면 취소할 수 없음"
+            "ask", one_line(f"{item['name']} {item['option_name']}")
+            + f", {price:,}원. 협력사가 확정하면 취소할 수 없음"
         )
 
     return Policy(version="2026-12-01", rules={"place_order": check})

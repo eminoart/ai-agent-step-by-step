@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from sqlite3 import Connection
 
-from agentkit.approval import ApprovalDesk, approval_by
+from agentkit.approval import ApprovalDesk, approval_by, one_line
 from agentkit.identity import Identity, with_approver, with_identity
 from agentkit.llm import LLM, ToolCall
 from agentkit.loop import Dispatch, Watch, make_dispatch, run_agent
@@ -81,7 +81,7 @@ def access_policy(db: Connection) -> Policy:
         ).fetchone()
         *who, message = row
         return Decision(
-            "ask", f"신청한 직원: {' '.join(who)}\n  신청 글: "
+            "ask", f"신청한 직원: {one_line(' '.join(who))}\n  신청 글: "
             + json.dumps(message, ensure_ascii=False)
         )
 
