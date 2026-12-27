@@ -100,7 +100,7 @@ def what_to_check(db: Connection, application_id: str, review: Review) -> str:
     days = PAYMENT_DAYS[review.category]
     return "\n  ".join([
         f'{application_id} "{company}" 등록. 적힌 사실로는 적합',
-        f"[사람 확인] 분류 {review.category}(결제일 {days}일)가 "
+        f"[사람 확인] 분류 {review.category}(결제일 {days}일)이 "
         "실제 파는 상품과 맞는지",
         f"[사람 확인] 설립일 {review.founded_on}이 법인 등기와 같은지",
         f"[사람 확인] 반품률 {review.return_rate}%가 판매처에 물은 값과 "
