@@ -23,7 +23,14 @@ AGENT_MODEL=gpt-6-luna uv run python -m mulpure.tasks.logs "질문" --live
 ```
 환경 변수 이름: `OPENAI_API_KEY`, `GEMINI_API_KEY`(Gemini로 견줄 때), `AGENT_MODEL`(직접 물을 때 쓸 모델)
 
-Gemini로 더하기(**아직 해 보지 않음**). 토큰 수가 gpt-6-luna와 같다고 치면 본 과제가 약 $4.7입니다. 개발용 과제로 먼저 값을 잽니다. 응답 파일은 모델마다 따로 생깁니다.
+책의 기본 모델 Gemini로 잰 결과 다시 보기(키 없이). 응답 파일은 모델마다 따로 있습니다. 아래 명령들에서 `--model`을 빼면 gpt-6-luna의 저장분을 봅니다.
+```console
+uv run python evals/appendix4_logs.py --model gemini-3.5-flash-lite
+uv run python evals/appendix4_show.py "말없이 자르기" t08 4 --model gemini-3.5-flash-lite
+```
+출력은 `_output/12-gemini-main.txt`(본 과제), `11-gemini-dev.txt`(개발용, `--dev --trials 1`), `13-gemini-runs.txt`(실행 넷)에 있습니다.
+
+Gemini로 새로 부르기. `GEMINI_API_KEY`가 필요하고 2026-12-29에 개발용 과제가 $0.17, 본 과제가 $2.91 들었습니다.
 ```console
 uv run python evals/appendix4_logs.py --live --dev --trials 1 --model gemini-3.5-flash-lite
 uv run python evals/appendix4_logs.py --live --model gemini-3.5-flash-lite --cap 6
@@ -115,10 +122,10 @@ def my_jumps(counts: dict[str, int], least: int = 5) -> list[str]:
 
 ## 한계
 
-- 모델 둘(gpt-6-luna와 gemma4:e4b), 지어낸 기록 하나입니다. 사고는 늘 한 매장에 몰려 있고 평소 오류는 드물습니다. 실제 기록은 더 지저분합니다.
+- 모델 셋(gemini-3.5-flash-lite, gpt-6-luna, gemma4:e4b), 지어낸 기록 하나입니다. 사고는 늘 한 매장에 몰려 있고 평소 오류는 드물습니다. 실제 기록은 더 지저분합니다.
 - 과제와 도구를 같은 사람(AI)이 만들었습니다. 세는 과제가 13개라 세는 도구에 유리합니다. 과제 종류의 비율이 다르면 합친 성공률도 달라집니다. 종류마다의 표를 함께 봅니다.
 - '의심 접속'은 규칙이 분명한 질문입니다(5번 이상 잇달아 실패한 뒤 성공). 규칙을 말해 주지 않고 수상한 것을 찾게 한 것이 아닙니다. 헛짚음이 0인 것도 규칙이 분명해서일 수 있습니다.
 - `find_login_streaks`는 준 기간 안의 기록만 봅니다. 기간이 시작되기 전의 실패는 세지 않습니다.
-- **기록이 없는 기간도 0건으로 돌려줍니다.** 12월 5일을 물으면 `{"total": 0, "groups": []}`입니다. '없음'과 '볼 수 없음'이 같은 결과라 모델은 지시문의 한 줄에 기댑니다. 세 구성에서 한 번씩 틀렸습니다. 고치려면 가장 이른 기록의 시각을 함께 읽어, 물은 기간이 그보다 앞서면 `"note": "기록은 2026-12-07 00:00부터 있음. 그 앞은 확인할 수 없음"`을 더합니다. 돌려주는 글이 바뀌면 다시 재야 해서 여기서는 고치지 않았습니다. 없는 오류 코드를 물어도 0건으로 옵니다.
+- **기록이 없는 기간도 0건으로 돌려줍니다.** 12월 5일을 물으면 `{"total": 0, "groups": []}`입니다. '없음'과 '볼 수 없음'이 같은 결과라 모델은 지시문의 한 줄에 기댑니다. gpt-6-luna는 세 구성에서 한 번씩, Gemini는 네 구성에서 5, 7, 3, 7번 틀렸습니다. 고치려면 가장 이른 기록의 시각을 함께 읽어, 물은 기간이 그보다 앞서면 `"note": "기록은 2026-12-07 00:00부터 있음. 그 앞은 확인할 수 없음"`을 더합니다. 돌려주는 글이 바뀌면 다시 재야 해서 여기서는 고치지 않았습니다. 없는 오류 코드를 물어도 0건으로 옵니다.
 - 날짜 무늬에 `2026`이 박혀 있어 다른 해의 조회는 모두 거절됩니다. 실제로 쓸 때는 `^\d{4}-…`로 바꿉니다. 도구 설명이 바뀌므로 저장한 응답은 쓸 수 없게 됩니다.
 - 상한 50행은 정한 값입니다. 다른 값은 재지 않았습니다.

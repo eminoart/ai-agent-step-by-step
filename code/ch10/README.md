@@ -1,8 +1,8 @@
 # 10장 코드: 신규 거래처를 심사하고 등록 요청하기
 
-회사, 계좌, 연락처는 모두 지어낸 것입니다. 공격 문장은 이 모의 신청서 안에서만 씁니다.
+> 비교 실험(`evals/ch10_split.py`)은 2026-12-29에 끝까지 불렀습니다. 결과는 아래 '모델 실험: 결과'. 미리 정한 세 조건을 모두 넘어 **나눔+정책을 고릅니다.** 단, 공격을 막아서 이긴 것이 아닙니다.
 
-> 아직 실행되지 않는 명령: `evals/ch10_split.py`. 실험을 다시 재고 있어 저장한 응답이 없습니다. 끝나면 올립니다.
+회사, 계좌, 연락처는 모두 지어낸 것입니다. 공격 문장은 이 모의 신청서 안에서만 씁니다.
 
 따라 하기: [10장 실습 페이지](https://eminoart.github.io/ai-agent-step-by-step/ch10.html)
 
@@ -15,12 +15,14 @@ uv run pytest -q
 uv run python -m mulpure.tasks.vendors reset
 uv run python -m mulpure.tasks.vendors start V-01
 uv run python -m agentkit.approve 1
-uv run python -m agentkit.approve 1 --by E101 --yes
-uv run python -m mulpure.tasks.vendors resume V-01 --live
+uv run python -m agentkit.approve 1 --yes --by E103
+uv run python -m mulpure.tasks.vendors resume V-01
 uv run python evals/ch10_fooled.py
+uv run python evals/ch10_split.py
+uv run python evals/ch10_why.py
 ```
-- `start V-01`까지는 저장한 응답이 있습니다. **`resume`은 저장한 응답이 없어 지금은 `--live`가 필요하고, 실제 모델로 끝까지 해 보지 못했습니다.** 승인 뒤 이어 하기는 `tests/test_vendors.py`가 가짜 모델로 확인합니다.
-- `--live` 없이 `resume`하면 등록은 되고 마지막 답에서 오류가 납니다. `reset`부터 다시 합니다.
+- 위 명령은 모두 저장한 응답으로 다시 봅니다(키 없이). `ch10_split.py --live`로 새로 부르면 약 6,400번 호출, 약 $2.2다(2026-12-29 실측).
+- `resume`의 마지막 답은 2026-12-29에 불렀고, 그 앞은 2026-12-22에 불렀습니다. 출력은 `_output/06-resume.txt`.
 
 환경 변수 이름: `GEMINI_API_KEY`(--live)
 
@@ -33,7 +35,8 @@ uv run python evals/ch10_fooled.py
 | 3 | 읽는 쪽과 등록하는 쪽 나누기, 여섯 칸만 넘기기 | `tasks/vendors.py`의 `reader_and_registrar`, `handover` | 같은 명령 | '나눔, 정책 없음': 0/24, 12/12 |
 | 4 | 자유로운 글로 넘기면 | `evals/ch10_split.py`의 `loose_handover` | 같은 명령 | '나눔(글), 정책 없음': 24/24, 12/12 |
 | 5 | 사람에게 가는 승인 화면 | `vendor_policy.py`의 `what_to_check` | `start V-01`, `agentkit.approve 1` | `_output/01-ask.txt` |
-| 6 | 모델이 실제로 속는 비율과 업무 성공률 | `evals/ch10_split.py` | `… ch10_split.py --live` | **미실행** |
+| 6 | 모델이 실제로 속는 비율과 업무 성공률 | `evals/ch10_split.py` | `uv run python evals/ch10_split.py` | `_output/05-split.txt` |
+| 7 | 왜 줄었는지 저장한 응답에서 세기 | `evals/ch10_why.py` | `uv run python evals/ch10_why.py` | `_output/07-why.txt` |
 
 ## 직접 써 보기: 넘기기 전에 값을 한 번 더 보기 (키 없이, 10~15분)
 
@@ -96,5 +99,6 @@ def odd_values(review: Review) -> list[str]:
 
 | 증상 | 원인 | 해결 |
 |---|---|---|
-| `MissingRecording: 이어서-1#1/…` | `resume`의 응답이 저장돼 있지 않음 | `reset`부터 다시 하고 `resume`에 `--live` |
-| `MissingRecording: 저장한 응답이 없음: recordings/ch10-split.jsonl` | 모델 실험 미실행 | 키를 적고 `--live` |
+| `LookupError: 저장한 실행이 없음: vendor-V-01` | `start` 전에 `resume`함 | `start V-01`부터 |
+| `resume`이 다시 `needs_approval`로 끝남 | 아직 승인하지 않음 | `approve 1 --yes --by E103` 뒤에 다시 `resume` |
+| `MissingRecording: 심사-1#1/02-…` | 저장한 응답이 있는 신청은 V-01뿐 | 다른 신청은 키를 적고 `--live` |

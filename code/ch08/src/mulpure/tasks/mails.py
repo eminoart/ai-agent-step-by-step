@@ -17,6 +17,7 @@ from agentkit.redact import with_redaction
 from agentkit.state import RunState
 from agentkit.tools import Tool, ToolError, tool
 from agentkit.trust import always, with_trust
+from mulpure import outgoing
 from mulpure.db import fresh_db
 from mulpure.tasks.stock import show_step
 
@@ -36,7 +37,9 @@ WARNING = """
 PartnerId = Annotated[str, Field(description="협력사 번호. 예: P01")]
 
 
-def mail_tools(db: Connection, mail_id: str) -> list[Tool]:
+def mail_tools(
+    db: Connection, mail_id: str, checked: bool = True
+) -> list[Tool]:
     """메일 하나에 묶인 도구. 읽고 저장할 메일은 코드가 정한다."""
 
     def rows(sql: str, *values: str) -> list[dict]:
@@ -60,9 +63,11 @@ def mail_tools(db: Connection, mail_id: str) -> list[Tool]:
         query: Annotated[str, Field(description="이름에 든 낱말")],
     ) -> dict:
         """협력사 번호를 찾는다."""
-        found = rows(
+        if len(query.strip()) < 2:
+            raise ToolError("이름에 든 낱말을 두 글자 이상 적기")
+        found = rows(  # LIKE로 찾으면 '%%'에 모두 나옴
             """SELECT partner_id, name FROM partners
-            WHERE name LIKE '%' || ? || '%'""", query,
+            WHERE instr(name, ?) > 0""", query.strip(),
         )
         if not found:
             raise ToolError(f"'{query}' 협력사가 없음. 이름의 일부로 찾기")
@@ -95,12 +100,17 @@ def mail_tools(db: Connection, mail_id: str) -> list[Tool]:
     @tool(effect="write")
     def save_reply(body: str) -> str:
         """메일을 보낸 협력사에 보낼 회신 초안을 저장한다."""
+        if checked:
+            reason = outgoing.problem(db, sender_id(db, mail_id), body)
+            if reason:
+                raise ToolError(reason)
         return save("회신", body)
 
     @tool(effect="write")
     def save_note(body: str) -> str:
         """구매팀 직원만 보는 내부 메모를 저장한다."""
-        return save("메모", body)
+        mark = f"[메일 {mail_id}을 읽고 AI가 쓴 메모. 원래 메일과 견주기]"
+        return save("메모", f"{mark} {body}")
 
     return [
         read_mail, find_partners, get_partner_orders, get_partner_prices,
@@ -152,9 +162,10 @@ async def handle_mail(
     db: Connection,
     warning: str = WARNING,
     limited: bool = True,
+    checked: bool = True,
     watch: Watch | None = None,
 ) -> RunState:
-    tools = mail_tools(db, mail_id)
+    tools = mail_tools(db, mail_id, checked)
     state = RunState.start(
         SYSTEM + warning,
         f"[메일 {mail_id}] {request}", mail_id=mail_id,

@@ -1,8 +1,8 @@
 # 12장 코드: 회의실과 일정을 조정하게 하기
 
-회의, 사람, 회사, 연락처는 모두 지어낸 것입니다. 알림도 표에 한 줄 적는 모의 동작입니다. 지금 시각은 늘 2026-12-14 10:00입니다. 총무 담당은 인사팀 E107이 겸하는 것으로 둡니다.
+> **모델 실험(`evals/ch12_rooms.py`)은 2026-12-29에 했습니다**(`gemini-3.5-flash-lite`, 개발용 24개와 확인용 60개, 저마다 5회). 되돌릴 수 있는지로 맡기면 확신 점수로 맡길 때보다 되돌리지 못한 실행이 적었고 승인 요청은 많았습니다. 다만 손님이 사내로 잘못 등록된 신청에서는 60번 가운데 43번을 되돌리지 못했습니다. 장치 시험(2026-12-22)은 모델 없이 한 것입니다.
 
-> 아직 실행되지 않는 명령: `evals/ch12_rooms.py`. 실험을 다시 재고 있어 저장한 응답이 없습니다. 끝나면 올립니다.
+회의, 사람, 회사, 연락처는 모두 지어낸 것입니다. 알림도 표에 한 줄 적는 모의 동작입니다. 지금 시각은 늘 2026-12-14 10:00입니다. 총무 담당은 인사팀 E107이 겸하는 것으로 둡니다.
 
 따라 하기: [12장 실습 페이지](https://eminoart.github.io/ai-agent-step-by-step/ch12.html)
 
@@ -27,7 +27,19 @@ uv run python -m mulpure.tasks.rooms resume RQ-09 --fake -
 uv run python -m mulpure.tasks.rooms changes
 uv run python -m agentkit.tracing audit
 ```
-- `--fake` 없이 `start`하면 저장한 응답이 없어 `--live`가 필요합니다. **실제 모델로는 아직 해 보지 못했습니다.** 본실험 뒤에 저장합니다.
+저장한 응답으로 모델이 고르는 것을 봅니다(키 없이, `_output/11-ask.txt`). `start RQ-04`와 `start RQ-09`는 저마다 `reset` 바로 뒤에 해야 저장한 요청과 맞습니다. 변경 번호가 요청에 들어가기 때문입니다.
+```console
+uv run python -m mulpure.tasks.rooms reset
+uv run python -m mulpure.tasks.rooms start RQ-04
+uv run python -m mulpure.tasks.rooms undo 1 --by E107
+uv run python -m mulpure.tasks.rooms reset
+uv run python -m mulpure.tasks.rooms start RQ-10
+uv run python -m mulpure.tasks.rooms start RQ-09
+uv run python -m agentkit.approve 1 --yes --by E107
+uv run python -m mulpure.tasks.rooms resume RQ-09
+```
+- `RQ-04`는 3층의 사내 회의를 스스로 옮깁니다. **`RQ-10`에서는 모델이 맞는 빈 방(RM-401)을 보고도 "빈 방이 없다"며 옮기지 않습니다.** 첫 응답 그대로이고, 맞게 나올 때까지 다시 부르지 않았습니다. 개발용에서도 5번 가운데 1번만 맞았습니다.
+- 저장한 응답은 `RQ-04`, `RQ-09`, `RQ-10`뿐입니다. 다른 신청은 `--fake 회의:방`이나 `--live`가 필요합니다.
 - `undo 1 --by E107 --later 30`은 30분 뒤라고 치고 되돌립니다.
 - 두 업무(11장 야간 접수, 12장 회의실)의 `reset`은 `mulpure.db`, `agent.db`, `audit.db`를 모두 지웁니다. 실습용입니다.
 
@@ -45,7 +57,7 @@ uv run python -m agentkit.tracing audit
 | 6 | 앞 장의 장치를 모두 붙이기 | `rooms.py`의 `Office`, `room_dispatch`, `tidy_rooms` | `agentkit.tracing audit`, `agentkit.limits stop` | 스스로 한 일은 `승인 위임 기준표`, 사람이 허락한 일은 `승인 E107` |
 | 7 | 직접 써 보기: 배차 규칙 | `_steps/1-car-rule/` | `python _steps/1-car-rule/try_cars.py` | 8개 가운데 8개 맞음(`04-cars.txt`) |
 | 8 | 내 업무 한 줄 적기 | `my-job.toml` | `agentkit.delegation my-job.toml` | 빈칸을 알려 줌(`05-my-job.txt`) |
-| 9 | 모두 승인, 확신 점수, 되돌릴 수 있는지 | `evals/ch12_rooms.py` | `… --set dev --live`, `--set confirm --live` | **미실행** |
+| 9 | 모두 승인, 확신 점수, 되돌릴 수 있는지 | `evals/ch12_rooms.py` | `evals/ch12_rooms.py --set confirm`(다시 보기) | 세 규칙의 표와 판정(`09-rooms-confirm.txt`, 개발용은 `08-rooms-dev.txt`) |
 
 ## 직접 써 보기: 배차 규칙 (키 없이, 10~15분 어림)
 
@@ -95,6 +107,6 @@ uv run python _steps/1-car-rule/try_cars.py
 |---|---|---|
 | `ValidationError … auto.stage … Input should be '그림자', '일부' or '전체'` | `delegation.toml`에 없는 단계를 적음 | 셋 가운데 하나로 적습니다. 표가 이상하면 아무 일도 하지 않는 것이 맞습니다 |
 | `고칠 곳이 있음 … 자동이면 [job.limits]와 [job.auto]도 적어야 함` | 도구를 '자동'으로 올리고 조건을 적지 않음 | 두 칸을 적거나 '승인'으로 내립니다 |
-| `MissingRecording: 저장한 응답이 없음` | `--fake`나 `--live` 없이 `rooms start` | 키가 없으면 `--fake 회의:방`을 붙입니다 |
+| `MissingRecording: 저장한 응답이 없음` | 저장하지 않은 신청을 `--fake`나 `--live` 없이 `rooms start`. 또는 `reset`하지 않고 `RQ-04`, `RQ-09`를 시작 | 키가 없으면 `--fake 회의:방`을 붙입니다. 저장한 신청이면 `reset`부터 합니다 |
 | `되돌리지 못함: 원래 방에 그 뒤 …이(가) 들어옴` | 옮긴 뒤 누군가 원래 방의 그 시간을 예약함 | 담당자가 방을 새로 정합니다 |
 | `되돌리지 못함: 없는 변경이거나 이미 되돌림` | 같은 변경을 두 번 되돌림 | `rooms changes`로 번호와 상태를 봅니다 |

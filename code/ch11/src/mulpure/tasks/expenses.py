@@ -20,7 +20,7 @@ from agentkit.redact import with_redaction
 from agentkit.state import RunState
 from agentkit.team import Job, Team
 from agentkit.tools import Tool, ToolError, tool
-from mulpure.db import fresh_db
+from mulpure.db import connect, fresh_db
 from mulpure.expense_rules import settle
 
 RULES = Path(mulpure.__file__).parent / "data" / "expense_rules.md"
@@ -123,7 +123,11 @@ def expense_tools(
     @tool(effect="write")
     def record_findings(findings: list[Finding]) -> dict:
         """항목별 판정을 기록한다. 이미 적은 항목은 새 판정으로 바꾼다."""
-        check_ids([finding.charge_id for finding in findings])
+        ids = [finding.charge_id for finding in findings]
+        check_ids(ids)
+        fixed = confirmed_ids(db, bundle).intersection(ids)
+        if fixed:
+            raise ToolError(f"이미 확정한 항목: {', '.join(sorted(fixed))}")
         try:
             with db:
                 db.executemany(
@@ -185,15 +189,45 @@ def to_compare(rows: Sequence[dict]) -> list[dict]:
     ]
 
 
-def confirm(db: Connection, bundle: str, name: str) -> int:
-    """재무 담당자가 제안된 판정을 확정한다. 에이전트의 도구가 아니다."""
-    done = db.execute(
-        "UPDATE findings SET confirmed_by = ? WHERE charge_id IN "
-        "(SELECT charge_id FROM charges WHERE bundle_id = ?)",
-        [name, bundle],
+def confirmed_ids(db: Connection, bundle: str) -> set[str]:
+    rows = db.execute(
+        "SELECT charge_id FROM findings JOIN charges USING (charge_id) "
+        "WHERE bundle_id = ? AND confirmed_by IS NOT NULL", [bundle]
     )
-    db.commit()
+    return {row["charge_id"] for row in rows}
+
+
+def confirm(db: Connection, bundle: str, by: str) -> int:
+    """재무 담당자가 제안된 판정을 확정한다. 에이전트의 도구가 아니다."""
+    with db:
+        db.execute("BEGIN IMMEDIATE")  # 확인과 확정 사이에 끼어들지 못하게
+        blank = db.execute(
+            "SELECT count(*) FROM charges LEFT JOIN findings "
+            "USING (charge_id) WHERE bundle_id = ? AND verdict IS NULL",
+            [bundle],
+        ).fetchone()[0]
+        if blank:
+            raise ToolError(f"판정이 없는 항목 {blank}개. 확정하지 않음")
+        done = db.execute(
+            "UPDATE findings SET confirmed_by = ? "
+            "WHERE confirmed_by IS NULL AND charge_id IN "
+            "(SELECT charge_id FROM charges WHERE bundle_id = ?)",
+            [by, bundle],
+        )
+    if done.rowcount == 0:
+        raise ToolError("이미 확정한 묶음")
     return done.rowcount
+
+
+def clear_proposals(db: Connection, bundle: str) -> None:
+    """처음부터 다시 대조하도록 제안을 지운다. 확정한 묶음은 안 된다."""
+    if confirmed_ids(db, bundle):
+        raise ToolError("이미 확정한 묶음")
+    with db:
+        db.execute(
+            "DELETE FROM findings WHERE charge_id IN "
+            "(SELECT charge_id FROM charges WHERE bundle_id = ?)", [bundle]
+        )
 
 
 @dataclass(frozen=True)
@@ -284,16 +318,27 @@ CONFIGS: dict[str, Config] = {
 }
 
 
-async def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("bundle")
-    parser.add_argument("--config", choices=CONFIGS, default="하나+검토")
-    parser.add_argument("--code", action="store_true",
-                        help="셈과 비교는 코드가 판정")
-    parser.add_argument("--confirm", metavar="이름")
-    parser.add_argument("--live", action="store_true")
-    args = parser.parse_args()
-    db = fresh_db("mulpure.db")
+def reset() -> None:
+    """모의 회사를 처음 상태로 되돌린다. 확정한 판정도 지워진다."""
+    fresh_db("mulpure.db").close()
+    print("처음 상태로 되돌림")
+
+
+def show(db: Connection, bundle: str) -> None:
+    for row in read_findings(db, bundle):
+        print(f"{row['charge_id']} {row['verdict']}: {row['note']}")
+    names = db.execute(
+        "SELECT DISTINCT confirmed_by FROM findings "
+        "JOIN charges USING (charge_id) "
+        "WHERE bundle_id = ? AND confirmed_by IS NOT NULL", [bundle]
+    ).fetchall()
+    who = f"{names[0]['confirmed_by']} 확정" if names else "확정 전"
+    print(f"{bundle}: {who}")
+
+
+async def check_bundle(db: Connection, args: argparse.Namespace) -> None:
+    """모델에 묶음을 맡긴다. 판정은 제안으로만 남는다."""
+    clear_proposals(db, args.bundle)
     path = "recordings/ch09-ask.jsonl"
     team = Team(
         lambda who: ask_llm(path, f"{args.config}/{who}", args.live),
@@ -303,14 +348,46 @@ async def main() -> None:
     if args.code:
         settle(db, args.bundle)
     print(f"일한 에이전트: {', '.join(team.names)}")
-    for row in read_findings(db, args.bundle):
-        print(f"{row['charge_id']} {row['verdict']}: {row['note']}")
+    show(db, args.bundle)
     print(f"\n[{state.status}] {state.answer}\n")
     print(f"모델 호출 {team.model_calls}번, 토큰 {team.tokens:,}개, ", end="")
     print(f"{team.seconds:.0f}초")
-    if args.confirm:
-        count = confirm(db, args.bundle, args.confirm)
-        print(f"{args.confirm} 확정: {count}건")
+
+
+async def main() -> None:
+    parser = argparse.ArgumentParser()
+    commands = ["reset", "start", "show", "confirm"]
+    parser.add_argument("command", choices=commands)
+    parser.add_argument("bundle", nargs="?", default="P03")
+    # 기본값은 새 실험에서 고른 구성(_output/08-confirm.txt)
+    parser.add_argument("--config", choices=CONFIGS, default="조율+작업자")
+    parser.add_argument(
+        "--code", action=argparse.BooleanOptionalAction, default=True,
+        help="셈과 비교는 코드가 판정",
+    )
+    parser.add_argument("--by", help="확정하는 재무 담당자")
+    parser.add_argument("--live", action="store_true")
+    args = parser.parse_args()
+    if args.command == "reset" or not Path("mulpure.db").exists():
+        reset()
+    if args.command == "reset":
+        return
+    if args.command == "confirm" and not args.by:
+        parser.error("confirm에는 --by가 필요함")
+    db = connect("mulpure.db")
+    if db.execute(
+        "SELECT 1 FROM charges WHERE bundle_id = ?", [args.bundle]
+    ).fetchone() is None:
+        raise SystemExit(f"없는 묶음: {args.bundle}")
+    if args.command == "show":
+        return show(db, args.bundle)
+    try:
+        if args.command == "confirm":
+            count = confirm(db, args.bundle, args.by)
+            return print(f"{args.by} 확정: {count}건")
+        await check_bundle(db, args)
+    except ToolError as error:
+        raise SystemExit(f"하지 않음: {error}")
 
 
 if __name__ == "__main__":

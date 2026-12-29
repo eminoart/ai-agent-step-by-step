@@ -19,7 +19,6 @@ COMMANDS = [
     (orders, ["C101", "언제 와요?"]),
     (inquiries, ["Q-102"]),
     (mails, ["V-101"]),
-    (expenses, ["P01", "--config", "하나"]),
 ]
 
 
@@ -42,6 +41,7 @@ STATEFUL = [
     (access, ["start", "A-10"]),
     (purchase, ["start", "P-01"]),
     (vendors, ["start", "V-01"]),
+    (expenses, ["start", "P01", "--config", "하나"]),
 ]
 
 
@@ -56,4 +56,4 @@ async def test_live_start_saves_only_state(
     await task.main()
     assert "새로 부른 답" in capsys.readouterr().out
     files = {path.name for path in tmp_path.iterdir()}
-    assert files - {"supplier.db"} == {"agent.db", "mulpure.db"}
+    assert files - {"agent.db", "supplier.db"} == {"mulpure.db"}

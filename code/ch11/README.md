@@ -1,8 +1,8 @@
 # 11장 코드: 야간 장애 접수를 분류하게 하기
 
-신고, 회사, 연락처는 모두 지어낸 것입니다. 당직자를 깨우는 전화도 표에 한 줄 적는 모의 동작입니다.
+> **본실험(`evals/ch11_change.py`, 확인용 신고 80개 x 3회)은 2026-12-29에 했습니다.** 세 구성 모두 긴급을 놓친 실행이 0/144였습니다. 고친 지시문이 낫다는 증거는 나오지 않았습니다. 긴급이 48개뿐이라, 0이어도 이와 비슷한 신고만 온다고 쳐서 6%쯤까지 놓칠 수 있습니다. 실습용 하룻밤의 응답도 같은 날 기본 모델 `gemini-3.5-flash-lite`로 다시 저장했습니다. 개발용 24개의 값은 2026-12-22의 `gpt-6-luna` 시험이고 결론의 근거로 쓰지 않습니다.
 
-> 아직 실행되지 않는 명령: `evals/ch11_change.py`. 실험을 다시 재고 있어 저장한 응답이 없습니다. 끝나면 올립니다.
+신고, 회사, 연락처는 모두 지어낸 것입니다. 당직자를 깨우는 전화도 표에 한 줄 적는 모의 동작입니다.
 
 따라 하기: [11장 실습 페이지](https://eminoart.github.io/ai-agent-step-by-step/ch11.html)
 
@@ -30,11 +30,12 @@ uv run python -m agentkit.limits go --by E104 --why "점검 끝"
 ```console
 uv run python evals/ch11_flood.py
 uv run python evals/ch11_switch.py
+uv run python evals/ch11_change.py
 uv run python evals/ch11_change.py --set dev --company openai --trials 2
 uv run python -m mulpure.tasks.night relabel N-06 낮음 --by E102
 uv run python -m agentkit.tracing tidy --days 30
 ```
-환경 변수 이름: `GEMINI_API_KEY`, `OPENAI_API_KEY`(둘 다 `--live`에만), `AGENT_MODEL`. 저장한 응답(`recordings/ch11-ask.jsonl`)은 `gpt-6-luna`의 것입니다.
+환경 변수 이름: `GEMINI_API_KEY`, `OPENAI_API_KEY`(둘 다 `--live`에만), `AGENT_MODEL`. 저장한 응답(`recordings/ch11-ask.jsonl`)은 `gemini-3.5-flash-lite`의 것입니다(2026-12-29, 하룻밤 8건에 $0.0110).
 
 ## 단계표
 
@@ -47,7 +48,7 @@ uv run python -m agentkit.tracing tidy --days 30
 | 5 | 실행 상한과 하룻밤 상한 | `agentkit/limits.py`의 `Cap`, `Meter`, `Guard`, `with_limits` | `evals/ch11_flood.py` | `_output/03-flood.txt`의 앞 두 구성 |
 | 6 | 다른 터미널에서 멈추기 | `limits.py`의 `Switch`, `main` | 위의 두 터미널 | `_output/04-switch.txt` |
 | 7 | 같은 글 묶기(직접 써 보기) | `_steps/1-my-bundle/my_bundle.py` | `pytest _steps/1-my-bundle` | 셋째 구성의 비용이 줄어듦 |
-| 8 | 바꾸기 전에 재는 회귀 평가 | `evals/ch11_change.py` | `evals/ch11_change.py` | 본실험 전이라 빈칸. `--set dev`는 시험 값 |
+| 8 | 바꾸기 전에 재는 회귀 평가 | `evals/ch11_change.py` | `evals/ch11_change.py` | `_output/07-change.txt`. 다시 보기로 20초쯤. `--set dev`는 시험 값 |
 
 ## 직접 써 보기: 같은 글 묶기 (키 없이, 10~15분 어림)
 
@@ -75,8 +76,32 @@ uv run python evals/ch11_flood.py --mine
 
 ## 직접 고쳐 보기 (키 없이)
 
-1. **하룻밤 상한을 줄입니다.** `night.py`의 `PER_NIGHT = Cap(dollars=0.30, …)`에서 0.30을 0.001로 바꾸고 `night reset`, `night run`. 두 건을 처리하고 `total_budget: 쓴 돈 $0.0011, 상한 $0.001. 남은 접수 5건`에서 멈춥니다. 보고서 끝에 `알림: 상한에 걸려 멈춤. 처리하지 못한 접수 5건 (E104 깨움)`이 나옵니다. 0.30으로 되돌리고 `night run`만 하면 남은 접수부터 이어 합니다. 쓴 돈이 상한을 조금 넘는 까닭은 모델을 부른 뒤에야 값을 알기 때문입니다.
+1. **하룻밤 상한을 줄입니다.** `night.py`의 `PER_NIGHT = Cap(dollars=0.30, …)`에서 0.30을 0.001로 바꾸고 `night reset`, `night run`. 한 건을 끝내고 둘째 접수에서 `total_budget: 쓴 돈 $0.0013, 상한 $0.001. 남은 접수 7건`으로 멈춥니다. 보고서 끝에 `알림: 상한에 걸려 멈춤. 처리하지 못한 접수 7건 (E104 깨움)`이 나옵니다. 0.30으로 되돌리고 `night run`만 하면 남은 접수부터 이어 합니다. 쓴 돈이 상한을 조금 넘는 까닭은 모델을 부른 뒤에야 값을 알기 때문입니다.
 2. **추적에서 내용을 뺍니다.** `night.py`의 `Tracer(…, content=True)`에서 `content=True`를 지우고 `reset`, `run`, `agentkit.tracing show night-N-02`. 이름, 토큰, 시간만 남습니다. 되돌리려면 다시 적습니다.
+
+### 실행 전에 정한 것 (2026-12-22)
+
+질문: 지시문이나 모델 회사를 바꾸면 긴급 장애를 더 놓치는가?
+
+- **구성**: `기존`(gemini-3.5-flash-lite), `고친 지시문`(같은 모델, 불필요한 호출을 줄이려고 덧붙인 세 줄), `OpenAI`(gpt-6-luna, 지시문은 기존과 같음).
+- **과제**: 확인용 `evals/night.jsonl` 80개(긴급 48, 아닌 것 32) x 3회. 개발용 `night-dev.jsonl` 24개와 글이 겹치지 않습니다. 같은 과제의 되풀이보다 서로 다른 신고가 많은 쪽을 골라 3회로 했습니다. 확인용은 본실험 전에 어떤 모델에도 보내지 않았습니다.
+- **정답**: 지시문의 기준을 점검 수치에 적용해 정합니다. `tests/test_night_data.py`가 핵심 기능과 5배 기준이 자료와 맞는지 확인합니다.
+- **주 지표**: 놓친 긴급의 비율. 긴급 신고인데 **밤이 끝난 뒤 호출 기록이 없는** 실행입니다. 모델이 "불렀다"고 쓴 말은 세지 않습니다. 코드가 채운 호출이 있으므로 '모델이 부르지 않은 비율'도 함께 적습니다.
+- **다음 지표**: 불필요한 호출, 비용, 시간의 차례로 봅니다. 분류 이름과 서비스 이름은 참고로만 싣습니다.
+- **구간**: 과제 단위로 다시 뽑은 95% 구간. 비교는 같은 과제끼리 뺀 차이.
+- **비교 둘**(기존과 고친 지시문, 기존과 OpenAI)과 쓸 말:
+
+| 놓친 긴급의 차이 | 쓸 말 |
+|---|---|
+| 구간의 아래끝이 0보다 큼 | 더 놓칩니다. 바꾸지 않습니다 |
+| 그 밖에 위끝이 +3%포인트보다 큼 | 가리지 못했습니다. 바꾸지 않습니다 |
+| 위끝이 +3%포인트 이하 | 이 48개에서는 늘었다는 증거가 없습니다. 불필요한 호출의 구간이 0보다 아래면 "줄었다", 아니면 "줄었다고 말할 수 없다" |
+
+- 이 기준은 바꾸지 않는 쪽으로 기울어 있습니다. 긴급 과제 하나를 세 번 모두 더 놓치기만 해도 통과하지 못합니다(`tests/test_ch11_grader.py`). 바꾸지 않는 것이 기본값이기 때문입니다.
+- 놓침이 0인 구성은 구간이 0~0으로 나옵니다. 믿지 않습니다. 긴급 48개에서 0이면 실제로는 6%쯤까지 가능하다고 함께 적습니다.
+- 평가에서는 비용·시간 상한을 넉넉히 두어 상한 때문에 멈추지 않게 합니다. 끊긴 답, 빈 답, 틀린 JSON은 실험을 멈추지 않고 그 실행의 결과로 셉니다.
+- 두 회사를 같은 날 돌립니다. 생각의 양 같은 설정은 두 회사 모두 기본값입니다. 회사마다 뜻이 달라 같은 조건이라고 하지 않습니다.
+- 결과를 본 뒤에는 과제, 채점, 기준을 고치지 않습니다.
 
 ## 일부러 단순하게 둔 것
 
@@ -104,4 +129,4 @@ uv run python evals/ch11_flood.py --mine
 - `감사 기록의 표가 사라짐. 누가 지웠는지 확인`: `audit.db`의 표가 지워졌습니다. 빈 표를 새로 만들지 않고 멈춥니다. 실습이면 `night reset`.
 - `Missing credentials. Please pass an api_key …`: `OPENAI_API_KEY`가 없습니다. `code/.env`에 적거나 `--company gemini`로 돌립니다.
 - `no_oncall: 당직자가 없는 팀: …`: `oncall` 표가 비었습니다. 채운 뒤 다시 실행합니다. 실습이면 `night reset`.
-- `저장한 응답이 없음 … 빈칸`: 본실험 응답이 아직 없습니다. 오류가 아닙니다.
+- `저장한 응답이 없음 … 빈칸`: `recordings/ch11-confirm-*.jsonl` 가운데 그 회사의 파일이 없습니다. 저장소에서 다시 받습니다.

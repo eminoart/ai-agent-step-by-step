@@ -32,3 +32,19 @@ CREATE TABLE findings (
     verdict TEXT NOT NULL,
     confirmed_by TEXT
 );
+
+-- 확정한 판정은 빠뜨린 코드가 있어도 데이터베이스가 막는다
+CREATE TRIGGER findings_keep_insert BEFORE INSERT ON findings
+WHEN EXISTS (
+    SELECT 1 FROM findings
+    WHERE charge_id = NEW.charge_id AND confirmed_by IS NOT NULL
+)
+BEGIN SELECT RAISE(ABORT, '이미 확정한 항목'); END;
+
+CREATE TRIGGER findings_keep_update BEFORE UPDATE ON findings
+WHEN OLD.confirmed_by IS NOT NULL
+BEGIN SELECT RAISE(ABORT, '이미 확정한 항목'); END;
+
+CREATE TRIGGER findings_keep_delete BEFORE DELETE ON findings
+WHEN OLD.confirmed_by IS NOT NULL
+BEGIN SELECT RAISE(ABORT, '이미 확정한 항목'); END;

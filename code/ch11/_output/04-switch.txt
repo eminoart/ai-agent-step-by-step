@@ -2,12 +2,10 @@
 [터미널 1] night run --slow 3
   [모델이 요청] read_report {}
     [결과] {"report_id": "N-01", "received_at": "2026-12-13T22:40:00", "channel"
-  [모델이 요청] get_service {'service': '상품 화면'}
-    [결과] {"service": "상품 화면", "core": false, "usual_error_percent": 0.5, "erro
   [모델이 요청] label_report {'service': '상품 화면', 'severity': '낮음', 'sure': True}
     [결과] {"saved": "낮음", "team": "개발팀"}
   [답]
-  N-01을 상품 화면의 겉모습 수정 요청으로 분류해 **낮음**으로 저장했습니다. 당직자는 호출하지 않았습니다.
+  신고 N-01을 읽고, 상품 화면 서비스의 겉모습 수정 요청으로 판단하여 낮음으로 분류 및 저장했습니다.
   [모델이 요청] read_report {}
     [결과] {"report_id": "N-02", "received_at": "2026-12-14T01:12:00", "channel"
   [모델이 요청] get_service {'service': '결제'}

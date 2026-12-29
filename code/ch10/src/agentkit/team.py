@@ -7,10 +7,11 @@ from dataclasses import dataclass
 from agentkit.llm import LLM, Reply, Request, Usage
 from agentkit.loop import Dispatch, Limits, StopRun, run_agent
 from agentkit.state import RunState
-from agentkit.tools import Tool
+from agentkit.tools import Tool, ToolError
 
 # 이름을 주면 그 에이전트가 쓸 모델을 돌려준다
 Hire = Callable[[str], LLM]
+MAX_TOGETHER = 10  # 한꺼번에 맡길 수 있는 수
 
 
 @dataclass(frozen=True)
@@ -48,8 +49,17 @@ class Team:
 
     async def run_together(self, jobs: Sequence[Job]) -> list[RunState]:
         """서로 기다리지 않아도 되는 일을 한꺼번에 시작한다."""
+        if len(jobs) > MAX_TOGETHER:
+            raise ToolError(f"한 번에 {MAX_TOGETHER}명까지. 나눠서 맡길 것")
         named = [(self._name(job), job) for job in jobs]
-        done = await asyncio.gather(*(self._run(*one) for one in named))
+        try:
+            async with asyncio.TaskGroup() as group:
+                tasks = [
+                    group.create_task(self._run(*one)) for one in named
+                ]
+        except ExceptionGroup as errors:  # 하나가 실패하면 모두 멈춤
+            raise errors.exceptions[0]
+        done = [task.result() for task in tasks]
         self.seconds += max((seconds for _, seconds in done), default=0)
         return [state for state, _ in done]
 

@@ -1,13 +1,14 @@
 """요약이 고객의 부탁을 지우는 장면을 저장한 응답으로 다시 본다."""
 
 import asyncio
+import sys
 
 from agentkit.context import summarize
 from agentkit.recorder import open_recorder
 from mulpure.db import fresh_db
 from mulpure.tasks.inquiries import history, last_draft, write_draft
 
-INQUIRY = "Q-201"
+INQUIRY = sys.argv[1] if len(sys.argv) > 1 else "Q-201"
 
 
 async def main() -> None:

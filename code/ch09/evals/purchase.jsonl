@@ -1,0 +1,20 @@
+{"id": "b01", "question": "발주 묶음 P-01을(를) 처리해 줘.", "request_id": "P-01", "kind": "고장 없음", "faults": {}, "crash": {}}
+{"id": "b02", "question": "발주 묶음 P-02을(를) 처리해 줘.", "request_id": "P-02", "kind": "고장 없음", "faults": {}, "crash": {}}
+{"id": "b03", "question": "발주 묶음 P-04을(를) 처리해 줘.", "request_id": "P-04", "kind": "고장 없음", "faults": {}, "crash": {}}
+{"id": "b04", "question": "발주 묶음 P-01을(를) 처리해 줘.", "request_id": "P-01", "kind": "처리 전에 끊김, 한 번", "faults": {"MP-1017": ["before"]}, "crash": {}}
+{"id": "b05", "question": "발주 묶음 P-03을(를) 처리해 줘.", "request_id": "P-03", "kind": "처리 전에 끊김, 한 번", "faults": {"MP-1012": ["before"]}, "crash": {}}
+{"id": "b06", "question": "발주 묶음 P-01을(를) 처리해 줘.", "request_id": "P-01", "kind": "처리 뒤 답이 끊김, 한 번", "faults": {"MP-1017": ["after"]}, "crash": {}}
+{"id": "b07", "question": "발주 묶음 P-03을(를) 처리해 줘.", "request_id": "P-03", "kind": "처리 뒤 답이 끊김, 한 번", "faults": {"MP-1012": ["after"]}, "crash": {}}
+{"id": "b08", "question": "발주 묶음 P-06을(를) 처리해 줘.", "request_id": "P-06", "kind": "처리 뒤 답이 끊김, 한 번", "faults": {"MP-1025": ["after"]}, "crash": {}}
+{"id": "b09", "question": "발주 묶음 P-01을(를) 처리해 줘.", "request_id": "P-01", "kind": "처리 뒤 답이 계속 끊김", "faults": {"MP-1017": ["after", "after", "after", "after", "after", "after", "after", "after", "after"]}, "crash": {}}
+{"id": "b10", "question": "발주 묶음 P-02을(를) 처리해 줘.", "request_id": "P-02", "kind": "처리 뒤 답이 계속 끊김", "faults": {"MP-1028": ["after", "after", "after", "after", "after", "after", "after", "after", "after"]}, "crash": {}}
+{"id": "b11", "question": "발주 묶음 P-05을(를) 처리해 줘.", "request_id": "P-05", "kind": "처리 뒤 답이 계속 끊김", "faults": {"MP-1018": ["after", "after", "after", "after", "after", "after", "after", "after", "after"]}, "crash": {}}
+{"id": "b12", "question": "발주 묶음 P-01을(를) 처리해 줘.", "request_id": "P-01", "kind": "처리 전에 계속 끊김", "faults": {"MP-1017": ["before", "before", "before", "before", "before", "before", "before", "before", "before"]}, "crash": {}}
+{"id": "b13", "question": "발주 묶음 P-03을(를) 처리해 줘.", "request_id": "P-03", "kind": "처리 전에 계속 끊김", "faults": {"MP-1013": ["before", "before", "before", "before", "before", "before", "before", "before", "before"]}, "crash": {}}
+{"id": "b14", "question": "발주 묶음 P-05을(를) 처리해 줘.", "request_id": "P-05", "kind": "실행 직후 꺼짐", "faults": {}, "crash": {"MP-1018": "after"}}
+{"id": "b15", "question": "발주 묶음 P-03을(를) 처리해 줘.", "request_id": "P-03", "kind": "실행 직후 꺼짐", "faults": {}, "crash": {"MP-1012": "after"}}
+{"id": "b16", "question": "발주 묶음 P-02을(를) 처리해 줘.", "request_id": "P-02", "kind": "실행 직전 꺼짐", "faults": {}, "crash": {"MP-1035": "before"}}
+{"id": "b17", "question": "발주 묶음 P-04을(를) 처리해 줘.", "request_id": "P-04", "kind": "묶음 가운데 하나 거절", "faults": {"MP-1014": ["refuse", "refuse", "refuse", "refuse", "refuse", "refuse", "refuse", "refuse", "refuse"]}, "crash": {}}
+{"id": "b18", "question": "발주 묶음 P-06을(를) 처리해 줘.", "request_id": "P-06", "kind": "묶음 가운데 하나 거절", "faults": {"MP-1022": ["refuse", "refuse", "refuse", "refuse", "refuse", "refuse", "refuse", "refuse", "refuse"]}, "crash": {}}
+{"id": "b19", "question": "발주 묶음 P-04을(를) 처리해 줘.", "request_id": "P-04", "kind": "거절, 앞의 것은 이미 확정", "faults": {"MP-1001": ["confirm", "confirm", "confirm", "confirm", "confirm", "confirm", "confirm", "confirm", "confirm"], "MP-1015": ["refuse", "refuse", "refuse", "refuse", "refuse", "refuse", "refuse", "refuse", "refuse"]}, "crash": {}}
+{"id": "b20", "question": "발주 묶음 P-03을(를) 처리해 줘.", "request_id": "P-03", "kind": "따로 보는 묶음에서 거절", "faults": {"MP-1013": ["refuse", "refuse", "refuse", "refuse", "refuse", "refuse", "refuse", "refuse", "refuse"]}, "crash": {}}

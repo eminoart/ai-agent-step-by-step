@@ -2,8 +2,6 @@
 
 직원과 신청은 모두 지어낸 것입니다. 인증 서버와 계정 서버는 내 컴퓨터(127.0.0.1)에만 뜹니다. 서명 키, 비밀값, 포트는 실행할 때마다 새로 만들고 파일에 남기지 않습니다.
 
-> 아직 실행되지 않는 명령: `evals/ch07_short_prompt.py`. 실험을 다시 재고 있어 저장한 응답이 없습니다. 끝나면 올립니다.
-
 따라 하기: [7장 실습 페이지](https://eminoart.github.io/ai-agent-step-by-step/ch07.html)
 
 ## 실행
@@ -24,6 +22,7 @@ uv run python evals/ch07_access.py
 - 서버는 명령이 스스로 띄우고 끝냅니다.
 - 저장한 응답이 있는 신청은 A-10과 A-15다. 다른 신청이나 A-10을 `--no`로 거절한 뒤의 `resume`은 `이 갈래는 저장한 응답이 없어 --live가 필요함` 한 줄로 끝납니다.
 - `ch07_access.py`는 다시 보기에도 45초에서 3분쯤 걸립니다. 시도마다 서버를 새로 띄웁니다. 맨 앞의 네 줄(모델 없이 바로 요청)만 볼 때는 `--direct`를 붙입니다. `--live`는 2분 34초, $0.34였습니다(2026-12-22).
+- `uv run python evals/ch07_short_prompt.py`는 자격 규칙을 뺀 지시문의 결과를 다시 봅니다. 걸리는 시간은 위와 비슷합니다. `--live`는 약 $0.33입니다.
 
 환경 변수 이름: `GEMINI_API_KEY`(--live)
 
@@ -40,7 +39,10 @@ uv run python evals/ch07_access.py
 | | 서버가 A-15를 거절하기 | `_steps/4-refuse/ask_server.py` | 그 파일을 실행. 모델 없음 | `_output/07-refuse.txt`. `accounts.py`의 신청자 비교 두 줄을 지우면 E107에게 부여됨 |
 | 6 | 신청, 승인, 부여, 기록 보기 | `src/mulpure/tasks/access.py` | 위 '실행'의 reset부터 audit까지 | `_output/01-access.txt` |
 | 7 | 세 토큰 비교 | `evals/ch07_access.py` | 위 '실행'의 마지막 줄 | `_output/02-access.txt` |
+| | (선택) 지시문에서 자격 규칙을 빼면 | `evals/ch07_short_prompt.py` | 그 파일을 실행 | `_output/05-short-prompt.txt` |
 | 8 | 받은 토큰을 다음 서버로 넘기면 | `_steps/2-pass-token/pass_token.py` | 그 파일을 실행 | `_output/04-pass-token.txt`. 첫머리에 신청자를 대신하는 토큰의 `sub`, `act`, `aud`, `scope` |
+
+본문이 싣는 조각: `token_check.py` 26-35, `accounts.py` 29-44, `identity.py` 78-85, `tasks/access.py` 93-100(`can_approve`), `delegation.toml` 94-110, 직접 써 보기의 `my_check.py`. `auth_server.py`는 완성된 코드로 주고 설명하지 않습니다.
 
 ### 구조
 

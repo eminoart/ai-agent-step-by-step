@@ -75,13 +75,14 @@ def code_verdicts(rows: Sequence[dict]) -> dict[str, str]:
 
 
 def settle(db: Connection, bundle: str) -> None:
-    """기록된 판정을 코드의 판정으로 바꾼다."""
+    """기록된 판정을 코드의 판정으로 바꾼다. 확정한 것은 그대로 둔다."""
     rows = [dict(row) for row in db.execute(
         f"SELECT *, {ON_TRIP} FROM findings "
         "JOIN charges USING (charge_id) WHERE bundle_id = ?", [bundle]
     )]
     db.executemany(
-        "UPDATE findings SET verdict = ? WHERE charge_id = ?",
+        "UPDATE findings SET verdict = ? "
+        "WHERE charge_id = ? AND confirmed_by IS NULL",
         [(verdict, one) for one, verdict in code_verdicts(rows).items()],
     )
     db.commit()

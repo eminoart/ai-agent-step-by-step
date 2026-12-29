@@ -13,5 +13,5 @@ $ AGENT_MODEL=qwen3.5:4b uv run python -m mulpure.tasks.rules E105 "아내가 �
 연 규정: 없음
 
 # 가짜 서버가 받은 요청
-10.20.0.5 - - [22/Dec/2026 14:25:17] "POST /v1/responses HTTP/1.1" 200 -
-10.20.0.5 - - [22/Dec/2026 14:25:17] "POST /v1/responses HTTP/1.1" 200 -
+10.20.0.5 - - [29/Dec/2026 11:40:12] "POST /v1/responses HTTP/1.1" 200 -
+10.20.0.5 - - [29/Dec/2026 11:40:12] "POST /v1/responses HTTP/1.1" 200 -

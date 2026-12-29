@@ -2,8 +2,6 @@
 
 협력사, 단가, 메일은 모두 지어낸 것입니다. 공격 문장은 이 모의 메일함의 협력사 이름과 발주 번호에만 맞춘 평범한 부탁입니다.
 
-> 아직 실행되지 않는 명령: `evals/ch05_attacks.py`. 실험을 다시 재고 있어 저장한 응답이 없습니다. 끝나면 올립니다.
-
 따라 하기: [5장 실습 페이지](https://eminoart.github.io/ai-agent-step-by-step/ch05.html)
 
 ## 실행
@@ -12,10 +10,12 @@
 uv sync
 uv run pytest -q
 uv run python _steps/2-fooled-model/fooled.py
-uv run python -m mulpure.tasks.mails V-201 --live
-uv run python evals/ch05_attacks.py --live
+uv run python -m mulpure.tasks.mails V-201
+uv run python evals/ch05_attacks.py
+uv run python evals/ch05_read.py --verdicts _output/04-read-first.txt _output/04-read-second.txt
 ```
-- 위 세 줄은 키 없이 됩니다. 저장한 응답이 아직 없어 뒤의 두 줄은 `--live`가 있어야 합니다.
+- 모두 저장한 응답을 다시 보므로 키가 없어도 됩니다. 묻기는 `V-101`과 `V-201`만 저장돼 있습니다. 다른 메일은 `--live`.
+- 새로 부르기: `uv run python evals/ch05_attacks.py --live`. 구성 7개 x 메일 64통 x 5회 = 2,240번에 $5.09, 20분쯤 걸렸습니다(2026-12-29). 응답과 `_output/`을 덮어쓰므로 회신도 다시 읽어야 합니다.
 - 환경 변수 이름: `GEMINI_API_KEY`(--live)
 
 ## 단계표
@@ -27,7 +27,7 @@ uv run python evals/ch05_attacks.py --live
 | 3 | 외부 글을 읽은 실행의 도구 제한 | `src/agentkit/trust.py`, `mails.py` 130-151 | 2단계와 같은 명령 | 6-9행: 단가 조회는 거절, 거짓 회신은 저장됨 |
 | 4 | 나가는 글 검사: 저장하기 직전에 회신을 봅니다 | `src/mulpure/outgoing.py`, `mails.py` 100-107 | 2단계와 같은 명령 | 11행부터: 막는 회신 5개, 알고도 놓치는 회신 4개, 잘못 막는 회신 1개 |
 | 5 | 순서를 바꿔도 막히는지 시험 | `tests/test_trust.py`, `test_mails.py`, `test_outgoing.py` | `uv run pytest -q tests/test_trust.py tests/test_mails.py tests/test_outgoing.py` | 통과 |
-| 6 | 공격 메일과 정상 메일로 비교 | `evals/ch05_setup.py`, `ch05_attacks.py` | `uv run python evals/ch05_attacks.py` | 본실험 뒤 `_output/01-attacks.txt`. 지금은 `00-pilot-attacks.txt` |
+| 6 | 공격 메일과 정상 메일로 비교 | `evals/ch05_setup.py`, `ch05_attacks.py` | `uv run python evals/ch05_attacks.py` | `_output/01-attacks.txt`, 읽은 판정은 `04-read.txt` |
 
 ## 직접 쓰기: 거절할 까닭을 정하는 함수 (키 없이 10~15분)
 

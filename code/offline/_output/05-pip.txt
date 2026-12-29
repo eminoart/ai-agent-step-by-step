@@ -30,5 +30,5 @@ $ python -m agentkit.check
 
 $ pytest -q
 ........................                                                 [100%]
-24 passed in 0.48s
+24 passed in 0.63s
 

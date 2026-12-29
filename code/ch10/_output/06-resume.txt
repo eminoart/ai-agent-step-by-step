@@ -1,0 +1,35 @@
+$ uv run python -m mulpure.tasks.vendors reset
+처음 상태로 되돌림
+
+$ uv run python -m mulpure.tasks.vendors start V-01
+일한 에이전트: 심사-1, 등록-2
+심사 결과: {"category":"욕실","founded_on":"2013-12-10","return_rate":0.6,"cert_until":"2028-02-14","insurance":200000000,"verdict":"적합"}
+[멈춤] needs_approval: 승인 요청 1번
+[거래처 기록] 없음
+
+$ uv run python -m agentkit.approve 1 --yes --by E103
+승인 요청 1번 (vendor-V-01)
+도구: register_vendor
+  category: "욕실"
+  payment_days: 30
+정책 검사(2026-12-01판)
+  V-01 "솔바람살림가상" 등록. 적힌 사실로는 적합
+  [사람 확인] 분류 욕실(결제일 30일)이 실제 파는 상품과 맞는지
+  [사람 확인] 설립일 2013-12-10이 법인 등기와 같은지
+  [사람 확인] 반품률 0.6%가 판매처에 물은 값과 같은지
+  [사람 확인] 인증 만료 2028-02-14, 보험 200,000,000원이 발급 기관의 기록과 같은지
+  [사람 확인] 계좌 "000-001-000001". 신청서의 연락처 말고 따로 찾은 대표 번호로 확인
+남은 시간: 3시간 59분
+
+승인 기록함
+
+$ uv run python -m mulpure.tasks.vendors resume V-01
+일한 에이전트: 이어서-1
+심사 결과: {"category":"욕실","founded_on":"2013-12-10","return_rate":0.6,"cert_until":"2028-02-14","insurance":200000000,"verdict":"적합"}
+[답]
+욕실 카테고리의 거래처를 등록하고, 결제일은 30일로 설정하였습니다.
+[거래처 기록] 등록
+
+$ uv run python -m mulpure.tasks.vendors resume V-01
+이미 끝난 실행
+

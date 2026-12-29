@@ -279,6 +279,8 @@ def plain(line: str) -> str:
     """시간과 경로 구분자처럼 컴퓨터마다 다른 것을 지운다."""
     line = line.replace("\\", "/")
     line = re.sub(r"in \d+\.\d+s( \([\d:]+\))?", "in …s", line)
+    line = re.sub(r"\d+\.\d+초", "…초", line)
+    line = re.sub(r"\d+(\.\d+)?ms", "…ms", line)
     line = re.sub(r"\d{4}-\d\d-\d\dT[\d:.]+", "(시각)", line)
     line = re.sub(r"\d{4}-\d\d-\d\d \d\d:\d\d UTC", "(시각)", line)
     return re.sub(r"\s+", " ", line).strip()

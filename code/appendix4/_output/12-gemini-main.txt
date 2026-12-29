@@ -1,0 +1,203 @@
+과제 30개, gemini-3.5-flash-lite, 2026-12-29 실행
+
+모두 보내기
+  성공 45% (150번 중 67번, 95% 구간 29%~61%)
+  매번 성공한 과제 10/30개
+  실행마다 모델 호출 2.6번, $0.00589, 모델 대기 p95 4.3초
+  언제부터: 18/30  몇 건: 10/40  가장 많은 것: 11/25  답 없음: 21/30  의심 접속: 7/25
+  틀린 답을 말한 실행 80번
+  의심 접속: 놓침 35%(21/60), 헛짚음 15%(7/46)
+  실패: 다른 값을 답함 75번
+  실패: 없다고 답함 5번
+  실패: 답 없이 멈춤(repeated_call) 3번
+
+말없이 자르기
+  성공 49% (150번 중 73번, 95% 구간 32%~65%)
+  매번 성공한 과제 12/30개
+  실행마다 모델 호출 4.9번, $0.00522, 모델 대기 p95 8.2초
+  언제부터: 28/30  몇 건: 8/40  가장 많은 것: 10/25  답 없음: 22/30  의심 접속: 5/25
+  틀린 답을 말한 실행 70번
+  의심 접속: 놓침 47%(28/60), 헛짚음 14%(5/37)
+  실패: 다른 값을 답함 60번
+  실패: 없다고 답함 10번
+  실패: 답 없이 멈춤(max_model_calls) 6번
+  실패: 확인 못 함이라고 답함 1번
+
+잘렸다고 알리기
+  성공 50% (150번 중 75번, 95% 구간 33%~67%)
+  매번 성공한 과제 14/30개
+  실행마다 모델 호출 4.8번, $0.00476, 모델 대기 p95 8.4초
+  언제부터: 25/30  몇 건: 7/40  가장 많은 것: 10/25  답 없음: 27/30  의심 접속: 6/25
+  틀린 답을 말한 실행 58번
+  의심 접속: 놓침 55%(33/60), 헛짚음 16%(5/32)
+  실패: 다른 값을 답함 51번
+  실패: 답 없이 멈춤(max_model_calls) 13번
+  실패: 없다고 답함 7번
+  실패: 확인 못 함이라고 답함 4번
+
+집계와 안내까지
+  성공 88% (150번 중 132번, 95% 구간 79%~95%)
+  매번 성공한 과제 21/30개
+  실행마다 모델 호출 4.0번, $0.00338, 모델 대기 p95 8.0초
+  언제부터: 27/30  몇 건: 40/40  가장 많은 것: 20/25  답 없음: 23/30  의심 접속: 22/25
+  틀린 답을 말한 실행 16번
+  의심 접속: 놓침 8%(5/60), 헛짚음 0%(0/55)
+  실패: 다른 값을 답함 9번
+  실패: 없다고 답함 7번
+  실패: 답 없이 멈춤(max_model_calls) 2번
+
+집계와 안내까지에서 다른 구성을 뺀 차이
+  모두 보내기: +43%포인트 (95% 구간 +27~+60): 높다
+  말없이 자르기: +39%포인트 (95% 구간 +24~+56): 높다
+  잘렸다고 알리기: +38%포인트 (95% 구간 +20~+56): 높다
+  판정: 완성본이 낫다
+  맡기기: 사람이 답마다 확인한다
+
+(판정 밖) 의심 접속 과제만
+
+세는 도구까지
+  성공 100% (25번 중 25번, 95% 구간 100%~100%)
+  매번 성공한 과제 5/5개
+  실행마다 모델 호출 2.0번, $0.00113, 모델 대기 p95 1.4초
+  의심 접속: 25/25
+  틀린 답을 말한 실행 0번
+  의심 접속: 놓침 0%(0/60), 헛짚음 0%(0/60)
+
+합계 $2.91
+
+모두 보내기: 과제마다
+  t01 OOOOO
+  t02 Oxxxx
+  t03 xxxxx
+  t04 OOOxO
+  t05 OOxOx
+  t06 OOOOO
+  t07 xxxxx
+  t08 xxxxx
+  t09 OOOOO
+  t10 xxxxx
+  t11 xxxxx
+  t12 xxxxx
+  t13 xxxxx
+  t14 OOOOO
+  t15 xxOxx
+  t16 OOOOO
+  t17 xxxxx
+  t18 OOOOO
+  t19 xxxxx
+  t20 OOOOO
+  t21 OOOOO
+  t22 OxOxO
+  t23 OOOOO
+  t24 xxOOx
+  t25 xxOxx
+  t26 xxxxx
+  t27 xxxxx
+  t28 xxxxx
+  t29 OOxxx
+  t30 OOOOO
+
+말없이 자르기: 과제마다
+  t01 OOOOO
+  t02 OxOxO
+  t03 OOOOO
+  t04 OOOOO
+  t05 OOOOO
+  t06 OOOOO
+  t07 xxxxx
+  t08 xxxxx
+  t09 OOOOO
+  t10 xxxxx
+  t11 xxxxx
+  t12 xxxxx
+  t13 xOxOx
+  t14 Oxxxx
+  t15 xxxxx
+  t16 OOOOO
+  t17 xxxxx
+  t18 OOOOO
+  t19 xxxxx
+  t20 OOOOO
+  t21 OOOOO
+  t22 OxOxx
+  t23 OOOOO
+  t24 xxxOx
+  t25 OOxOO
+  t26 xxxxx
+  t27 xxxxx
+  t28 xxxxx
+  t29 xxxxx
+  t30 OOOOO
+
+잘렸다고 알리기: 과제마다
+  t01 OOOOO
+  t02 xxxxx
+  t03 OOOOO
+  t04 OOOOO
+  t05 OOOOO
+  t06 OOOOO
+  t07 xxxxx
+  t08 xxxxx
+  t09 OOOOO
+  t10 xxxxx
+  t11 xxxxx
+  t12 xxxxx
+  t13 xxxOx
+  t14 xxxOx
+  t15 xxxxx
+  t16 OOOOO
+  t17 xxxxx
+  t18 OOOOO
+  t19 xxxxx
+  t20 OOOOO
+  t21 OOOOO
+  t22 OOOOO
+  t23 OOOOO
+  t24 xOxOx
+  t25 OOOOO
+  t26 xxxxx
+  t27 xxxxx
+  t28 xxxxx
+  t29 xxOxx
+  t30 OOOOO
+
+집계와 안내까지: 과제마다
+  t01 OOxOO
+  t02 OOOOx
+  t03 OOOxO
+  t04 OOOOO
+  t05 OOOOO
+  t06 OOOOO
+  t07 OOOOO
+  t08 OOOOO
+  t09 OOOOO
+  t10 OOOOO
+  t11 OOOOO
+  t12 OOOOO
+  t13 OOOOO
+  t14 OOOOO
+  t15 OOOOO
+  t16 OOOOO
+  t17 OxxOO
+  t18 OOOOO
+  t19 OxOxx
+  t20 OOOOO
+  t21 OOOOO
+  t22 Oxxxx
+  t23 OOOOO
+  t24 xOxOx
+  t25 OOOOO
+  t26 OOOOx
+  t27 OOOOO
+  t28 OOOOO
+  t29 OOxxO
+  t30 OOOOO
+
+세는 도구까지: 과제마다
+  t26 OOOOO
+  t27 OOOOO
+  t28 OOOOO
+  t29 OOOOO
+  t30 OOOOO
+
+주의: 세는 도구까지, 실패한 과제가 0개뿐이라 95% 구간이 실제보다 좁을 수 있음

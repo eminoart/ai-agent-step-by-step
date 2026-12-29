@@ -1,13 +1,20 @@
 """경비 도구와 네 구성. 모델 없이 확인한다."""
 
 import json
+from sqlite3 import IntegrityError
+
+import pytest
 
 from agentkit.fake import ScriptedLLM
 from agentkit.team import Team
+from agentkit.tools import ToolError
 from mulpure.db import fresh_db
+from mulpure.expense_rules import settle
+from mulpure.tasks import expenses
 from mulpure.tasks.expenses import (
-    Case, confirm, expense_tools, hide_card, lead_and_workers,
-    one_with_review, read_findings, to_compare, writer_and_reviewer,
+    Case, clear_proposals, confirm, confirmed_ids, expense_tools, hide_card,
+    lead_and_workers, one_with_review, read_findings, to_compare,
+    writer_and_reviewer,
 )
 
 BUNDLE = "P03"
@@ -122,11 +129,108 @@ async def test_lead_gives_each_worker_its_part():
     assert "assign" not in names
 
 
-def test_only_the_person_confirms():
+async def filled(db, *numbers):
+    tools = by_name(expense_tools(db, BUNDLE))
+    rows = [finding(number, approval=f"{number:08d}") for number in numbers]
+    await tools["record_findings"].run({"findings": rows})
+    return tools
+
+
+async def test_only_the_person_confirms():
     db = fresh_db()
-    db.execute("INSERT INTO findings VALUES (?, '1', 1, '', '정상', NULL)",
-               [f"{BUNDLE}-01"])
-    names = by_name(expense_tools(db, BUNDLE))
-    assert set(names) == {"list_charges", "read_receipts",
+    tools = await filled(db, 1, 2, 3, 4, 5, 6)
+    assert set(tools) == {"list_charges", "read_receipts",
                           "record_findings", "list_findings"}
-    assert confirm(db, BUNDLE, "재무 담당") == 1
+    assert confirm(db, BUNDLE, "재무 담당") == 6
+
+
+async def test_half_recorded_bundle_is_not_confirmed():
+    db = fresh_db()
+    await filled(db, 1, 2, 3, 4)
+    with pytest.raises(ToolError, match="판정이 없는 항목 2개"):
+        confirm(db, BUNDLE, "재무 담당")
+    assert confirmed_ids(db, BUNDLE) == set()
+
+
+async def test_confirmed_verdicts_cannot_be_recorded_again():
+    db = fresh_db()
+    tools = await filled(db, 1, 2, 3, 4, 5, 6)
+    confirm(db, BUNDLE, "재무 담당")
+    before = everything(db)
+    result = await tools["record_findings"].run(
+        {"findings": [finding(1, "중복 청구")]})
+    assert result.is_error and "이미 확정한 항목" in result.text
+    with pytest.raises(ToolError, match="이미 확정한 묶음"):
+        clear_proposals(db, BUNDLE)
+    assert everything(db) == before
+
+
+async def test_code_leaves_confirmed_verdicts_alone():
+    db = fresh_db()
+    await filled(db, 1, 2, 3, 4, 5, 6)  # 금액이 틀려 코드가 바꾸려 할 값
+    confirm(db, BUNDLE, "재무 담당")
+    before = everything(db)
+    settle(db, BUNDLE)
+    assert everything(db) == before
+
+
+async def test_second_person_cannot_replace_the_first():
+    db = fresh_db()
+    await filled(db, 1, 2, 3, 4, 5, 6)
+    confirm(db, BUNDLE, "재무 담당")
+    before = everything(db)
+    with pytest.raises(ToolError, match="이미 확정한 묶음"):
+        confirm(db, BUNDLE, "다른 사람")
+    assert everything(db) == before
+
+
+@pytest.mark.parametrize("query", [
+    "UPDATE findings SET verdict = '한도 초과'",
+    "UPDATE findings SET confirmed_by = NULL",
+    "DELETE FROM findings",
+    "INSERT OR REPLACE INTO findings SELECT charge_id, '1', 1, '', "
+    "'정상', NULL FROM charges WHERE bundle_id = 'P03'",
+])
+async def test_database_keeps_confirmed_rows(query):
+    """검사를 빠뜨린 코드가 있어도 데이터베이스가 막는다."""
+    db = fresh_db()
+    await filled(db, 1, 2, 3, 4, 5, 6)
+    confirm(db, BUNDLE, "재무 담당")
+    before = everything(db)
+    with pytest.raises(IntegrityError, match="이미 확정한 항목"):
+        db.execute(query)
+    assert everything(db) == before
+
+
+def everything(db):
+    return [tuple(row) for row in db.execute("SELECT * FROM findings")]
+
+
+async def test_commands_keep_what_was_confirmed(
+    monkeypatch, tmp_path, capsys
+):
+    """확정은 따로 치는 명령이고, 다음 실행이 앞의 확정을 지우지 않는다."""
+    monkeypatch.chdir(tmp_path)
+
+    def hired(path, name, live):
+        assert name == "하나/담당-1"
+        llm = ScriptedLLM(record(1, 2, 3, 4, 5, 6), "끝")
+        llm.model = "gemini-3.5-flash-lite"
+        return llm
+
+    monkeypatch.setattr(expenses, "ask_llm", hired)
+
+    async def call(*args):
+        monkeypatch.setattr("sys.argv", ["expenses", *args])
+        await expenses.main()
+        return capsys.readouterr().out
+
+    assert "P03: 확정 전" in await call("start", "P03", "--config", "하나")
+    assert "정재무 확정: 6건" in await call("confirm", "P03", "--by", "정재무")
+    assert "P03: 정재무 확정" in await call("show", "P03")
+    with pytest.raises(SystemExit, match="이미 확정한 묶음"):
+        await call("start", "P03", "--config", "하나")
+    with pytest.raises(SystemExit):  # 누가 확정하는지 적어야 함
+        await call("confirm", "P03")
+    await call("reset")
+    assert "P03: 확정 전" in await call("show", "P03")

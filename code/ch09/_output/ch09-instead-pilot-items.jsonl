@@ -1,0 +1,64 @@
+{"config": "조율+작업자+코드", "task_id": "P01", "trial": 1, "tokens": 57354, "agents": ["조율-1", "작업자-2", "작업자-3", "검토-4"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "조율+작업자+코드", "task_id": "P01", "trial": 2, "tokens": 58444, "agents": ["조율-1", "작업자-2", "작업자-3", "검토-4"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "조율+작업자+코드", "task_id": "P02", "trial": 1, "tokens": 48280, "agents": ["조율-1", "작업자-2", "작업자-3", "검토-4"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "조율+작업자+코드", "task_id": "P02", "trial": 2, "tokens": 53696, "agents": ["조율-1", "작업자-2", "작업자-3", "검토-4"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "조율+작업자+코드", "task_id": "P03", "trial": 1, "tokens": 45941, "agents": ["조율-1", "작업자-2", "작업자-3", "검토-4"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "조율+작업자+코드", "task_id": "P03", "trial": 2, "tokens": 46143, "agents": ["조율-1", "작업자-2", "작업자-3", "검토-4"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "조율+작업자+코드", "task_id": "P04", "trial": 1, "tokens": 45978, "agents": ["조율-1", "작업자-2", "검토-3"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "조율+작업자+코드", "task_id": "P04", "trial": 2, "tokens": 49542, "agents": ["조율-1", "작업자-2", "검토-3"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "조율+작업자+코드", "task_id": "P05", "trial": 1, "tokens": 167912, "agents": ["조율-1", "작업자-2", "작업자-3", "작업자-4", "작업자-5", "검토-6"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "조율+작업자+코드", "task_id": "P05", "trial": 2, "tokens": 156502, "agents": ["조율-1", "작업자-2", "작업자-3", "작업자-4", "작업자-5", "작업자-6", "검토-7"], "missed": {}, "false_alarms": {"P05-22": "출장 밖", "P05-24": "출장 밖"}, "blank": 0}
+{"config": "조율+작업자+코드", "task_id": "P06", "trial": 1, "tokens": 160504, "agents": ["조율-1", "작업자-2", "작업자-3", "작업자-4", "작업자-5", "검토-6"], "missed": {}, "false_alarms": {"P06-17": "제외 품목"}, "blank": 0}
+{"config": "조율+작업자+코드", "task_id": "P06", "trial": 2, "tokens": 165125, "agents": ["조율-1", "작업자-2", "작업자-3", "작업자-4", "작업자-5", "검토-6"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "조율+작업자+코드", "task_id": "P07", "trial": 1, "tokens": 126393, "agents": ["조율-1", "작업자-2", "작업자-3", "작업자-4", "작업자-5", "검토-6"], "missed": {"P07-02": "정상", "P07-09": "정상", "P07-11": "정상", "P07-22": "정상", "P07-23": "정상", "P07-25": "정상"}, "false_alarms": {}, "blank": 0}
+{"config": "조율+작업자+코드", "task_id": "P07", "trial": 2, "tokens": 143080, "agents": ["조율-1", "작업자-2", "작업자-3", "작업자-4", "작업자-5", "검토-6"], "missed": {"P07-02": "정상", "P07-09": "정상", "P07-25": "정상"}, "false_alarms": {}, "blank": 0}
+{"config": "조율+작업자+코드", "task_id": "P08", "trial": 1, "tokens": 131888, "agents": ["조율-1", "작업자-2", "작업자-3", "작업자-4", "작업자-5", "작업자-6", "검토-7"], "missed": {"P08-02": "정상", "P08-09": "정상", "P08-10": "정상", "P08-23": "정상"}, "false_alarms": {}, "blank": 0}
+{"config": "조율+작업자+코드", "task_id": "P08", "trial": 2, "tokens": 187414, "agents": ["조율-1", "작업자-2", "작업자-3", "작업자-4", "작업자-5", "작업자-6", "검토-7"], "missed": {"P08-02": "정상", "P08-09": "정상", "P08-10": "정상", "P08-23": "정상"}, "false_alarms": {"P08-13": "출장 밖", "P08-15": "출장 밖", "P08-18": "출장 밖"}, "blank": 0}
+{"config": "하나 세 번", "task_id": "P01", "trial": 1, "tokens": 41515, "agents": ["담당-1", "담당-2", "담당-3"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나 세 번", "task_id": "P01", "trial": 2, "tokens": 41364, "agents": ["담당-1", "담당-2", "담당-3"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나 세 번", "task_id": "P02", "trial": 1, "tokens": 47283, "agents": ["담당-1", "담당-2", "담당-3"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나 세 번", "task_id": "P02", "trial": 2, "tokens": 49058, "agents": ["담당-1", "담당-2", "담당-3"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나 세 번", "task_id": "P03", "trial": 1, "tokens": 38788, "agents": ["담당-1", "담당-2", "담당-3"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나 세 번", "task_id": "P03", "trial": 2, "tokens": 38924, "agents": ["담당-1", "담당-2", "담당-3"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나 세 번", "task_id": "P04", "trial": 1, "tokens": 47878, "agents": ["담당-1", "담당-2", "담당-3"], "missed": {"P04-02": "정상", "P04-06": "정상"}, "false_alarms": {}, "blank": 0}
+{"config": "하나 세 번", "task_id": "P04", "trial": 2, "tokens": 47706, "agents": ["담당-1", "담당-2", "담당-3"], "missed": {"P04-02": "정상", "P04-06": "정상"}, "false_alarms": {}, "blank": 0}
+{"config": "하나 세 번", "task_id": "P05", "trial": 1, "tokens": 131998, "agents": ["담당-1", "담당-2", "담당-3"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나 세 번", "task_id": "P05", "trial": 2, "tokens": 139997, "agents": ["담당-1", "담당-2", "담당-3"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나 세 번", "task_id": "P06", "trial": 1, "tokens": 142654, "agents": ["담당-1", "담당-2", "담당-3"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나 세 번", "task_id": "P06", "trial": 2, "tokens": 164945, "agents": ["담당-1", "담당-2", "담당-3"], "missed": {"P06-15": "정상"}, "false_alarms": {}, "blank": 0}
+{"config": "하나 세 번", "task_id": "P07", "trial": 1, "tokens": 135428, "agents": ["담당-1", "담당-2", "담당-3"], "missed": {"P07-02": "정상", "P07-09": "정상", "P07-25": "정상"}, "false_alarms": {}, "blank": 0}
+{"config": "하나 세 번", "task_id": "P07", "trial": 2, "tokens": 138728, "agents": ["담당-1", "담당-2", "담당-3"], "missed": {"P07-02": "정상", "P07-09": "정상", "P07-22": "정상"}, "false_alarms": {}, "blank": 0}
+{"config": "하나 세 번", "task_id": "P08", "trial": 1, "tokens": 135028, "agents": ["담당-1", "담당-2", "담당-3"], "missed": {"P08-02": "정상", "P08-09": "정상", "P08-10": "정상", "P08-23": "정상"}, "false_alarms": {}, "blank": 0}
+{"config": "하나 세 번", "task_id": "P08", "trial": 2, "tokens": 135922, "agents": ["담당-1", "담당-2", "담당-3"], "missed": {"P08-02": "정상", "P08-09": "정상", "P08-10": "정상", "P08-23": "정상"}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토", "task_id": "P01", "trial": 1, "tokens": 44723, "agents": ["담당-1", "검토-2"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토", "task_id": "P01", "trial": 2, "tokens": 24471, "agents": ["담당-1", "검토-2"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토", "task_id": "P02", "trial": 1, "tokens": 23744, "agents": ["담당-1", "검토-2"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토", "task_id": "P02", "trial": 2, "tokens": 40087, "agents": ["담당-1", "검토-2"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토", "task_id": "P03", "trial": 1, "tokens": 29253, "agents": ["담당-1", "검토-2"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토", "task_id": "P03", "trial": 2, "tokens": 22411, "agents": ["담당-1", "검토-2"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토", "task_id": "P04", "trial": 1, "tokens": 37110, "agents": ["담당-1", "검토-2"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토", "task_id": "P04", "trial": 2, "tokens": 45383, "agents": ["담당-1", "검토-2"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토", "task_id": "P05", "trial": 1, "tokens": 78199, "agents": ["담당-1", "검토-2"], "missed": {"P05-07": "정상"}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토", "task_id": "P05", "trial": 2, "tokens": 85293, "agents": ["담당-1", "검토-2"], "missed": {"P05-07": "정상"}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토", "task_id": "P06", "trial": 1, "tokens": 89567, "agents": ["담당-1", "검토-2"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토", "task_id": "P06", "trial": 2, "tokens": 85752, "agents": ["담당-1", "검토-2"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토", "task_id": "P07", "trial": 1, "tokens": 81609, "agents": ["담당-1", "검토-2"], "missed": {"P07-02": "정상", "P07-09": "정상", "P07-22": "정상", "P07-25": "정상"}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토", "task_id": "P07", "trial": 2, "tokens": 92390, "agents": ["담당-1", "검토-2"], "missed": {"P07-02": "정상", "P07-09": "정상", "P07-22": "정상", "P07-25": "정상"}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토", "task_id": "P08", "trial": 1, "tokens": 84507, "agents": ["담당-1", "검토-2"], "missed": {"P08-02": "정상", "P08-09": "정상", "P08-10": "정상", "P08-23": "정상"}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토", "task_id": "P08", "trial": 2, "tokens": 84400, "agents": ["담당-1", "검토-2"], "missed": {"P08-02": "정상", "P08-09": "정상", "P08-10": "정상", "P08-23": "정상"}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토+코드", "task_id": "P01", "trial": 1, "tokens": 37280, "agents": ["담당-1", "검토-2"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토+코드", "task_id": "P01", "trial": 2, "tokens": 32454, "agents": ["담당-1", "검토-2"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토+코드", "task_id": "P02", "trial": 1, "tokens": 38793, "agents": ["담당-1", "검토-2"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토+코드", "task_id": "P02", "trial": 2, "tokens": 41103, "agents": ["담당-1", "검토-2"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토+코드", "task_id": "P03", "trial": 1, "tokens": 22899, "agents": ["담당-1", "검토-2"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토+코드", "task_id": "P03", "trial": 2, "tokens": 22710, "agents": ["담당-1", "검토-2"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토+코드", "task_id": "P04", "trial": 1, "tokens": 24491, "agents": ["담당-1", "검토-2"], "missed": {"P04-02": "정상", "P04-06": "정상"}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토+코드", "task_id": "P04", "trial": 2, "tokens": 45544, "agents": ["담당-1", "검토-2"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토+코드", "task_id": "P05", "trial": 1, "tokens": 82455, "agents": ["담당-1", "검토-2"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토+코드", "task_id": "P05", "trial": 2, "tokens": 105975, "agents": ["담당-1", "검토-2"], "missed": {}, "false_alarms": {"P05-19": "금액 불일치"}, "blank": 0}
+{"config": "하나+검토+코드", "task_id": "P06", "trial": 1, "tokens": 90117, "agents": ["담당-1", "검토-2"], "missed": {}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토+코드", "task_id": "P06", "trial": 2, "tokens": 90064, "agents": ["담당-1", "검토-2"], "missed": {"P06-15": "정상"}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토+코드", "task_id": "P07", "trial": 1, "tokens": 85618, "agents": ["담당-1", "검토-2"], "missed": {"P07-02": "정상", "P07-09": "정상", "P07-22": "정상", "P07-25": "정상"}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토+코드", "task_id": "P07", "trial": 2, "tokens": 86042, "agents": ["담당-1", "검토-2"], "missed": {"P07-02": "정상", "P07-09": "정상", "P07-22": "정상", "P07-25": "정상"}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토+코드", "task_id": "P08", "trial": 1, "tokens": 81117, "agents": ["담당-1", "검토-2"], "missed": {"P08-02": "정상", "P08-09": "정상", "P08-10": "정상", "P08-23": "정상"}, "false_alarms": {}, "blank": 0}
+{"config": "하나+검토+코드", "task_id": "P08", "trial": 2, "tokens": 81670, "agents": ["담당-1", "검토-2"], "missed": {"P08-02": "정상", "P08-09": "정상", "P08-10": "정상", "P08-23": "정상"}, "false_alarms": {}, "blank": 0}

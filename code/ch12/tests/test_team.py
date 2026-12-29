@@ -1,12 +1,14 @@
 """팀 예산과 모아 하기. 모델 없이 확인한다."""
 
+import asyncio
+
 import pytest
 
 from agentkit.fake import ScriptedLLM
 from agentkit.loop import Limits
 from agentkit.state import RunState
-from agentkit.team import Job, Team
-from agentkit.tools import tool
+from agentkit.team import MAX_TOGETHER, Job, Team
+from agentkit.tools import ToolError, tool
 
 
 @tool(effect="read")
@@ -59,3 +61,38 @@ async def test_other_errors_are_not_hidden():
     team = Team(lambda who: ScriptedLLM([("broken", {})]), 1000, Limits())
     with pytest.raises(RuntimeError):
         await team.run(Job("작업자", RunState.start("", "?"), [broken]))
+
+
+async def test_too_many_workers_are_refused_before_any_call():
+    team = Team(lambda who: ScriptedLLM("끝"), 1000)
+    with pytest.raises(ToolError, match="한 번에 10명까지"):
+        await team.run_together([job() for _ in range(MAX_TOGETHER + 1)])
+    assert (team.names, team.model_calls) == ([], 0)
+    assert len(await team.run_together(
+        [job() for _ in range(MAX_TOGETHER)]
+    )) == MAX_TOGETHER
+
+
+async def test_one_failure_stops_the_others():
+    calls = []
+
+    class Slow:
+        model = "slow"
+
+        async def ask(self, request):
+            calls.append("부름")
+            await asyncio.sleep(0.05)
+            calls.append("끝까지 감")
+
+    class Broken:
+        model = "broken"
+
+        async def ask(self, request):
+            await asyncio.sleep(0)
+            raise RuntimeError("버그")
+
+    team = Team(lambda who: Broken() if who == "작업자-2" else Slow(), 1000)
+    with pytest.raises(RuntimeError, match="버그"):
+        await team.run_together([job(), job(), job()])
+    await asyncio.sleep(0.1)
+    assert calls == ["부름", "부름"]

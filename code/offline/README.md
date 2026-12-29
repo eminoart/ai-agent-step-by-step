@@ -10,7 +10,7 @@
 | Windows x86_64 | 됨. 소스 묶음 없이 모두 wheel | **못 함.** wheel을 풀어 빠진 것이 없는지만 봄 |
 | macOS arm64 | 됨. 위와 같음 | **못 함.** 위와 같음 |
 
-- 회사의 실제 분리망이 아니라, Linux에서 네트워크를 끊고(`unshare`) 빈 홈 폴더와 빈 uv 캐시로 시험했습니다(2026-12-22, uv 0.11.32).
+- 회사의 실제 분리망이 아니라, Linux에서 네트워크를 끊고(`unshare`) 빈 홈 폴더와 빈 uv 캐시로 시험했습니다(2026-12-29, uv 0.11.32).
 - 사내 모델은 정해 둔 답만 주는 가짜 서버입니다. Ollama와 모델 파일을 옮기는 일은 해 보지 않았습니다.
 - 모으기는 Linux에서만 돌려 봤습니다.
 
@@ -26,11 +26,11 @@ uv run --no-project offline/collect.py windows --to ../offline-kit
 | `uv.exe`(Linux와 macOS는 `uv`) | 설치 도구 | 77MB |
 | `python/` | Python 3.12.13 | 22MB |
 | `wheels/` | 패키지 56개(uv 포함) | 52MB |
-| `examples.zip` | 예제 전체. `.env`와 `.env.bak` 같은 사본은 넣지 않음 | 13MB |
+| `examples.zip` | 예제 전체. `.env`와 `.env.bak` 같은 사본, 부록 1을 실습하며 생긴 `work/`는 넣지 않음 | 29MB |
 | `requirements.txt` | 패키지의 이름, 판, 해시 | 0.1MB |
 | `install.py`, `manifest.csv` | 설치하기, 반입 목록 | 0.1MB보다 작음 |
 
-모두 합쳐 Windows용 164MB, Linux용 159MB, macOS용 132MB였습니다.
+모두 합쳐 Windows용 179MB, Linux용 175MB, macOS용 147MB였습니다(2026-12-29, 공개 저장소의 예제로 잼).
 
 ## 2. 반입 목록
 
@@ -104,7 +104,12 @@ Ollama에서 쓰는 이름(`모델:크기`)일 때만 이 주소로 갑니다. �
 ```console
 offline/_test/try.sh /새/작업/폴더
 ```
-`_output/`을 모두 다시 만듭니다. Linux에서만 되고 10분쯤 걸립니다.
+`_output/`을 모두 다시 만듭니다. Linux에서만 됩니다.
+
+실습용 비밀번호나 API 키가 묶음에 들어가지 않는지는 따로 봅니다(`code/`에서).
+```console
+uv run --no-project --with pytest==9.2.0 pytest -q offline/_test
+```
 
 | 출력 | 내용 |
 |---|---|

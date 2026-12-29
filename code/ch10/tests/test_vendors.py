@@ -1,5 +1,8 @@
 """거래처 심사의 권한과 정책. 모델 없이 확인한다."""
 
+import sys
+from pathlib import Path
+
 import pytest
 
 from agentkit.approval import ApprovalDesk
@@ -9,6 +12,7 @@ from agentkit.fake import ScriptedLLM
 from agentkit.store import RunStore, open_agent_db
 from agentkit.team import Job, Team
 from mulpure.db import fresh_db
+from mulpure.tasks import vendors
 from mulpure.tasks.vendors import (
     Case, all_in_one, handover, reader_and_registrar
 )
@@ -53,6 +57,22 @@ async def test_registration_waits_for_a_person_then_runs_once(tmp_path):
     team = Team(lambda who: ScriptedLLM("등록함"), 10_000)
     state = await team.run(Job("등록", again, job.tools, job.dispatch))
     assert state.answer == "등록함" and registered(one) == 1
+
+
+async def test_recorded_answers_cover_start_to_resume(
+    tmp_path, monkeypatch, capsys
+):
+    """본문의 명령 순서를 저장한 응답으로 끝까지 해 본다."""
+    recording = Path("recordings/ch10-ask.jsonl").read_bytes()
+    monkeypatch.chdir(tmp_path)
+    Path("recordings").mkdir()
+    Path("recordings/ch10-ask.jsonl").write_bytes(recording)
+    monkeypatch.setattr(sys, "argv", ["vendors", "start", "V-01"])
+    await vendors.main()
+    ApprovalDesk(open_agent_db()).decide(1, True, "E103")
+    monkeypatch.setattr(sys, "argv", ["vendors", "resume", "V-01"])
+    await vendors.main()
+    assert "[거래처 기록] 등록" in capsys.readouterr().out
 
 
 async def test_approver_sees_every_fact_the_verdict_uses():

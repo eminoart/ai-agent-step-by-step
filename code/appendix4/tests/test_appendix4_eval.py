@@ -38,10 +38,14 @@ async def test_stops_before_the_call_over_the_cap():
     )
 
 
-async def test_saved_run_is_scored_the_same():
+@pytest.mark.parametrize("model, expected", [
+    ("gpt-6-luna", [123, 109, 127, 149]),
+    ("gemini-3.5-flash-lite", [67, 73, 75, 132]),
+])
+async def test_saved_run_is_scored_the_same(model, expected):
     """저장한 응답을 다시 보면 README의 표와 같은 수가 나온다."""
     tasks = load_tasks("evals/logs-main.jsonl")
-    path = "recordings/appendix4-gpt-6-luna-main.jsonl"
+    path = f"recordings/appendix4-{model}-main.jsonl"
     passed = {}
     with open_recorder(path, live=False) as recorder:
         for name, shape in SHAPES.items():
@@ -49,4 +53,4 @@ async def test_saved_run_is_scored_the_same():
                 name, tasks, attempt_with(shape), recorder
             )
             passed[name] = sum(score.passed for score in scores)
-    assert list(passed.values()) == [123, 109, 127, 149]
+    assert list(passed.values()) == expected

@@ -127,7 +127,9 @@ async def test_finished_company_is_not_asked_again(
     Company.cut = False
     await ch11_change.main()
     assert asked == {"gemini-3.5-flash-lite": 8, "gpt-6-luna": 4}
-    assert "받아 둔 응답" in capsys.readouterr().out
+    printed = capsys.readouterr().out
+    assert "받아 둔 응답" in printed
+    assert "어느 쪽이 덜 놓치는지는 가리지 못했다" in printed
     monkeypatch.setattr(sys, "argv", [*sys.argv, "--again"])
     await ch11_change.main()
     assert asked == {"gemini-3.5-flash-lite": 16, "gpt-6-luna": 8}

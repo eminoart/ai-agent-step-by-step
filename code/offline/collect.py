@@ -48,6 +48,7 @@ TARGETS = {
 SKIP = {
     ".venv", "__pycache__", ".pytest_cache",
     "node_modules", "target", "bin", "obj",
+    "work",  # 부록 1의 실습용 비밀번호와 보관함
 }
 SKIP_ENDS = {".db", ".part"}
 HEAD = ["종류", "이름", "버전", "파일", "바이트", "SHA-256", "출처"]

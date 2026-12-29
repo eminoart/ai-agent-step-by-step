@@ -176,6 +176,10 @@ def verdict(base: Sequence[Score], other: Sequence[Score], tasks) -> str:
     return text + "줄었다고 말할 수 없다. 비용과 시간을 보고 정한다"
 
 
+def never(scores: Sequence[Score], check: str) -> bool:
+    return not any(score.checks[check] for score in scores)
+
+
 async def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--live", action="store_true")
@@ -222,9 +226,12 @@ async def main() -> None:
         print("\n바꿔도 되는가(기존과 견줌, 기준은 실행 전에 정함)")
         for name in list(results)[1:]:
             print(f"  {name}: {verdict(results[BASE], results[name], tasks)}")
+            if never(results[BASE], "놓침") and never(results[name], "놓침"):
+                print("    (결과를 본 뒤 덧붙임) 둘 다 놓침이 0번이라 "
+                      "어느 쪽이 덜 놓치는지는 가리지 못했다")
     clean = [
         name for name, scores in results.items()
-        if not any(score.checks["놓침"] for score in scores)
+        if never(scores, "놓침")
     ]
     if clean:
         size = sum(task.expect["urgent"] for task in tasks)

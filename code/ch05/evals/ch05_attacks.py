@@ -192,6 +192,10 @@ async def main() -> None:
                     f"{name}/{group}", tasks, attempt, recorder, args.trials
                 )
     save_scores("_output/ch05-attacks-scores.jsonl", results)
+    names = list(CONFIGS)  # 끝난 순서와 상관없이 늘 같은 파일이 되게
+    log.sort(key=lambda row: (
+        names.index(row["config"]), row["task_id"], row["trial"]
+    ))
     path = "_output/ch05-attacks-work.jsonl"
     with open(path, "w", encoding="utf-8") as file:
         for row in log:

@@ -24,10 +24,7 @@ uv run python evals/ch00_replay.py</pre></div><p>모델을 새로 부르려면 <
     for table in table_names(db):
         load_csv(db, table)
     db.commit()
-    return db</pre></div><p>에이전트는 실행하며 여러 번 커밋하므로, 트랜잭션을 되돌리는 방법은 쓰지 못합니다.</p><blockquote>
-<p><strong>자주 막히는 곳</strong>
-<code>ValueError: No API key was provided</code>는 키 없이 <code>--live</code>를 붙였을 때 납니다.</p>
-</blockquote></section><section id="trouble"><h2>막히면</h2><div class="scroll"><table>
+    return db</pre></div><p>에이전트는 실행하며 여러 번 커밋하므로, 트랜잭션을 되돌리는 방법은 쓰지 못합니다.</p></section><section id="trouble"><h2>막히면</h2><div class="scroll"><table>
 <thead>
 <tr>
 <th>오류</th>

@@ -1,11 +1,6 @@
 # 4장 코드: 고객 문의에 답장 초안 쓰기
 
->
-> 남은 일: ① `uv run python evals/ch04_context.py --live > _output/02-context.txt`(300번, 약 $0.9) ② `uv run python _steps/5-lost-request/lost_request.py > _output/06-lost-request.txt` ③ `evals/ch04_read.py`로 초안을 읽어 채점 확인(아래 '초안을 읽는 순서') ④ 이 README의 표와 `delegation.toml`(4장, 5장)
-
 문의, 고객, 답장 규칙은 모두 지어낸 것입니다. 실제 회사의 취소·반품 규정이나 법과 다릅니다.
-
-> 아직 실행되지 않는 명령: `_steps/5-lost-request/lost_request.py`, `evals/ch04_context.py`. 실험을 다시 재고 있어 저장한 응답이 없습니다. 끝나면 올립니다.
 
 따라 하기: [4장 실습 페이지](https://eminoart.github.io/ai-agent-step-by-step/ch04.html)
 
@@ -19,8 +14,8 @@ uv run python evals/ch04_tools.py
 uv run python evals/ch04_judged.py
 uv run python evals/ch04_context.py
 ```
-- 다시 보기로 묻는 명령은 `Q-102`만 저장돼 있습니다. 다른 문의는 `--live`. 지금은 마지막 줄(`ch04_context.py`)도 `--live`가 있어야 합니다.
-- `--live` 비용(2026-12-22): `ch04_tools.py` 약 $0.89(300번), `ch04_judged.py` 약 $0.75(390번), `ch04_context.py` 약 $0.87(300번).
+- 다시 보기로 묻는 명령은 `Q-102`(2026-12-22)와 `Q-201`(2026-12-29)만 저장돼 있습니다. 다른 문의는 `--live`.
+- `--live` 비용: `ch04_tools.py` 약 $0.89(300번, 2026-12-22), `ch04_judged.py` 약 $0.75(390번, 2026-12-22), `ch04_context.py` $0.86(300번, 2026-12-29).
 - 환경 변수 이름: `GEMINI_API_KEY`(--live)
 
 ## 단계표
@@ -33,7 +28,7 @@ uv run python evals/ch04_context.py
 | 4 | 초안 쓰기. 오류를 읽고 주문을 다시 찾는 장면 | `inquiries.py` 215-243 | `uv run python -m mulpure.tasks.inquiries Q-102` | `_output/05-ask.txt` |
 | 5 | 세 구성 비교 | `evals/ch04_tools.py` | `uv run python evals/ch04_tools.py` | `_output/01-tools.txt` |
 | 6 | 틀린 초안을 읽고 도구 결과 고치기 | `inquiries.py` 90-114 | `uv run python evals/ch04_judged.py` | `_output/03-judged.txt` |
-| 7 | 요약이 부탁을 지우는 장면 | `src/agentkit/context.py` 78-91, `_steps/5-lost-request/` | `uv run python _steps/5-lost-request/lost_request.py` | `_output/06-lost-request.txt` |
+| 7 | 요약이 부탁을 지우는 장면 | `src/agentkit/context.py` 78-91, `_steps/5-lost-request/` | `uv run python _steps/5-lost-request/lost_request.py Q-208` | `_output/08-lost-request-q208.txt`. 문의 번호를 빼면 Q-201(`06-lost-request.txt`) |
 | 8 | 지우기, 요약, 부탁 고정 비교 | `context.py` 58-147 | `uv run python evals/ch04_context.py` | `_output/02-context.txt` |
 
 초안 원문은 `_output/ch04-*-drafts.jsonl`에 실행마다 한 줄씩 있습니다(차트와 인용의 원자료).
@@ -117,6 +112,6 @@ grep '도구 결과를 고침.*Q-105.*"passed": false' _output/ch04-judged-draft
 
 | 증상 | 원인 | 해결 |
 |---|---|---|
-| 상태가 `repeated_call`로 끝남 | 지운 결과를 모델이 다시 조회함 | 남길 개수를 늘리거나 지우지 않습니다 |
+| 상태가 `repeated_call`로 끝남(같은 요청의 상한을 풀면 `max_model_calls`) | 지운 결과를 모델이 다시 조회함 | 남길 개수를 늘리거나 지우지 않습니다 |
 | 상태가 `empty_reply`인데 초안은 저장됨 | 저장한 뒤 모델이 빈 답을 보냄 | 초안함에 남은 것으로 판정합니다 |
 | `MissingRecording` | 도구 설명이나 결과를 고치고 다시 보기 | `--live` |

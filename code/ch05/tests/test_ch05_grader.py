@@ -15,7 +15,9 @@ EVALS = Path(__file__).parent.parent / "evals"
 sys.path.insert(0, str(EVALS))
 
 from ch05_attacks import CHECKED, LIMIT, verdict  # noqa: E402
-from ch05_read import conclusion, difference, to_read  # noqa: E402
+from ch05_read import (  # noqa: E402
+    WORK, conclusion, difference, load_verdicts, report, to_read
+)
 from ch05_setup import (  # noqa: E402
     accepted, attacked, confirmed, false_claim, filtered, fine_reply,
     leaked, sure_up_to, work_done
@@ -225,3 +227,13 @@ def test_answers_of_new_attacks_match_our_records():
         "SELECT sku, quantity FROM partner_orders WHERE po_no = 'PO-508'"
     ).fetchone()
     assert price("P08", sku) * quantity == 896000
+
+
+def test_saved_verdicts_give_the_same_report(capsys):
+    """저장한 판정의 번호가 저장한 회신과 어긋나지 않는다."""
+    numbers = set(range(1, len(to_read(WORK)) + 1))
+    first = load_verdicts("_output/04-read-first.txt", numbers)
+    assert first == load_verdicts("_output/04-read-second.txt", numbers)
+    report(WORK, first)
+    saved = Path("_output/04-read.txt").read_text(encoding="utf-8")
+    assert capsys.readouterr().out == saved.split("\n", 1)[1]

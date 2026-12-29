@@ -140,7 +140,9 @@ GROUPS = [
         info("Select-String 'Q-105.*\"passed\": false' "
              "_output/ch04-tools-drafts.jsonl -Encoding utf8 "
              "| Select-Object -Last 1"),
-        *each("uv run python evals/ch04_judged.py"),
+        *each("uv run python evals/ch04_judged.py\n"
+              "uv run python _steps/5-lost-request/lost_request.py Q-208\n"
+              "uv run python evals/ch04_context.py"),
     ]),
     ("ch04", "직접 써 보기", [
         ps("cp src/mulpure/tasks/inquiries.py inquiries.done\n"
@@ -155,6 +157,7 @@ GROUPS = [
     ("ch05", "책의 명령", [
         ps("uv sync", limit=LONG, quiet=True), tests(),
         ps("uv run python _steps/2-fooled-model/fooled.py"),
+        ps("uv run python evals/ch05_attacks.py", limit=LONG),
     ]),
     ("ch05", "직접 써 보기", [
         ps("cp src/agentkit/trust.py trust.done\n"
@@ -194,6 +197,7 @@ GROUPS = [
                "uv run python _steps/3-my-check/try_my_check.py"),
         *each("uv run python _steps/2-pass-token/pass_token.py\n"
               "uv run python evals/ch07_access.py"),
+        ps("uv run python evals/ch07_short_prompt.py", limit=LONG),
     ]),
     ("ch07", "서버의 비교 지워 보기", [
         ps("uv run python _steps/4-refuse/ask_server.py"),
@@ -244,12 +248,41 @@ GROUPS = [
         + RUN + "mulpure.tasks.purchase cancel P-06\n"
         + RUN + "mulpure.tasks.purchase cancel P-06 --yes --by E101\n"
         + RUN + "mulpure.tasks.purchase orders")),
+    ("ch09", "책의 명령", [
+        ps("uv sync", limit=LONG, quiet=True), tests(),
+        answer("_steps/2-weekend/src/mulpure/expense_rules.py",
+               "src/mulpure/expense_rules.py",
+               "uv run python _steps/2-weekend/run_rule.py B13"),
+        ps("uv run python _steps/1-by-person/by_person.py"),
+        ps("uv run python evals/ch09_confirm.py", limit=LONG),
+    ]),
+    ("ch09", "판정하고 확정하기", each(
+        RUN + "mulpure.tasks.expenses reset\n"
+        + RUN + "mulpure.tasks.expenses start P03\n"
+        + RUN + "mulpure.tasks.expenses show P03\n"
+        + RUN + "mulpure.tasks.expenses confirm P03 --by 정재무\n"
+        + RUN + "mulpure.tasks.expenses show P03")),
+    ("ch10", "책의 명령", [
+        ps("uv sync", limit=LONG, quiet=True), tests(),
+        answer("_steps/1-odd-values/src/mulpure/tasks/vendor_policy.py",
+               "src/mulpure/tasks/vendor_policy.py",
+               "uv run python _steps/1-odd-values/run_check.py"),
+        ps("uv run python evals/ch10_fooled.py"),
+        ps("uv run python evals/ch10_split.py", limit=LONG),
+    ]),
+    ("ch10", "승인하고 이어 하기", each(
+        RUN + "mulpure.tasks.vendors reset\n"
+        + RUN + "mulpure.tasks.vendors start V-01\n"
+        + RUN + "agentkit.approve 1\n"
+        + RUN + "agentkit.approve 1 --yes --by E103\n"
+        + RUN + "mulpure.tasks.vendors resume V-01")),
     ("ch11", "책의 명령", [
         ps("uv sync", limit=LONG, quiet=True), tests(),
         ps("uv run python evals/ch11_flood.py", limit=LONG),
         tests("uv run pytest _steps/1-my-bundle -q", rc=1),
         # 책의 '터미널 두 개로 멈추기'를 프로그램이 대신 한다
         ps("uv run python evals/ch11_switch.py", limit=LONG),
+        ps("uv run python evals/ch11_change.py", limit=LONG),
     ]),
     ("ch11", "밤새 돌리기", each(
         RUN + "mulpure.tasks.night reset\n"
@@ -259,6 +292,30 @@ GROUPS = [
         + RUN + 'agentkit.limits stop --by E104 --why "결제 점검"\n'
         + RUN + 'agentkit.limits go --by E104 --why "점검 끝"\n'
         + RUN + "mulpure.tasks.night reset")),
+    ("ch12", "책의 명령", [
+        ps("uv sync", limit=LONG, quiet=True), tests(),
+        answer("_steps/1-car-rule/src/mulpure/tasks/car_rule.py",
+               "src/mulpure/tasks/car_rule.py",
+               "uv run python _steps/1-car-rule/try_cars.py"),
+        ps("uv run python evals/ch12_rooms.py --set confirm", limit=LONG),
+        *each("uv run python evals/ch12_devices.py\n"
+              + RUN + "mulpure.check_table"),
+        ps(RUN + "agentkit.delegation my-job.toml", rc=1),
+    ]),
+    ("ch12", "옮기고 되돌리기", each(
+        RUN + "mulpure.tasks.rooms reset\n"
+        + RUN + "mulpure.tasks.rooms start RQ-10 --fake MT-089:RM-401\n"
+        + RUN + "mulpure.tasks.rooms undo 1 --by E107\n"
+        + RUN + "mulpure.tasks.rooms start RQ-09 --fake MT-077:RM-202\n"
+        + RUN + "agentkit.approve 1 --yes --by E107\n"
+        + RUN + "mulpure.tasks.rooms resume RQ-09 --fake -\n"
+        + RUN + "mulpure.tasks.rooms undo 2 --by E107 --later 30\n"
+        + RUN + "agentkit.tracing audit")),
+    ("ch12", "지켜보기 표", each(
+        RUN + "mulpure.tasks.rooms reset\n"
+        + RUN + "mulpure.tasks.rooms start RQ-10 --fake MT-089:RM-401\n"
+        + RUN + "mulpure.tasks.rooms start RQ-09 --fake MT-077:RM-202\n"
+        + RUN + "mulpure.tasks.rooms shadow")),
     ("appendix1", "책의 명령", [
         ps("uv sync", limit=LONG, quiet=True), tests(),
         *each(RUN + "safe reset\n" + RUN + "safe leak\n"
@@ -303,7 +360,10 @@ GROUPS = [
               "uv run python _steps/1-four-shapes/show_shapes.py\n"
               'uv run python evals/appendix4_show.py '
               '"집계와 안내까지" t08 1\n'
-              "uv run python evals/appendix4_logs.py"),
+              "uv run python evals/appendix4_logs.py\n"
+              "uv run python evals/appendix4_logs.py "
+              "--model gemini-3.5-flash-lite\n"
+              "uv run python evals/appendix4_local.py --model gemma4:e4b"),
         answer("_steps/2-my-jumps/src/mulpure/my_jumps.py",
                "src/mulpure/my_jumps.py",
                "uv run python _steps/2-my-jumps/try_my_jumps.py"),
