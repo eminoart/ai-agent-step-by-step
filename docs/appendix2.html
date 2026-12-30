@@ -23,7 +23,7 @@ qwen3.5:4b
             max_retries=0, http_client=inside_http(timeout=1200),
         )
         if not think:  # 생각을 켜면 CPU에서 몇 배 느림
-            self.extra = {&quot;reasoning&quot;: {&quot;effort&quot;: &quot;none&quot;}}</pre></div><p>주소와 이름 말고도 키, 기다리는 시간, 생각을 켤지가 달라집니다. <code>PRICES</code>에는 값을 0으로 적습니다. 어느 클래스를 쓸지는 모델 이름으로 고릅니다.</p><div class="src"><div class="bar"><span>python</span><button type="button">복사</button></div><pre>def new_llm(model: str | None = None) -&gt; LLM:
+            self.extra = {&quot;reasoning&quot;: {&quot;effort&quot;: &quot;none&quot;}}</pre></div><p>주소와 이름 말고도 키, 기다리는 시간, 답하기 전의 추론(코드 주석의 '생각')을 켤지를 정합니다. <code>PRICES</code>에는 값을 0으로 적습니다. 어느 클래스를 쓸지는 모델 이름으로 고릅니다.</p><div class="src"><div class="bar"><span>python</span><button type="button">복사</button></div><pre>def new_llm(model: str | None = None) -&gt; LLM:
     &quot;&quot;&quot;모델 이름으로 부를 곳을 고른다. 자료를 받는 곳도 함께 바뀐다.&quot;&quot;&quot;
     load_dotenv()
     name = model or os.getenv(&quot;AGENT_MODEL&quot;, &quot;&quot;)
@@ -52,7 +52,7 @@ gemma4:e4b
 
 
 def my_choose(inside_only: bool, passed: list, alive: set) -&gt; str:
-    &quot;&quot;&quot;통과했고, 보내도 되고, 켜져 있는 첫 모델. 없으면 &#x27;사람에게&#x27;.&quot;&quot;&quot;</pre></div><p>함수를 채우고 실행합니다. <code>passed</code>는 앞에 적힌 것부터 봅니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python _steps/2-my-choose/try_my_choose.py</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>공개 자료, 둘 다 켜짐: 사내 모델
+    &quot;&quot;&quot;통과했고, 보내도 되고, 켜져 있는 첫 모델. 없으면 &#x27;사람에게&#x27;.&quot;&quot;&quot;</pre></div><p>함수를 채우고 실행합니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python _steps/2-my-choose/try_my_choose.py</pre></div><div class="res"><div class="bar"><span>책의 결과</span></div><pre>공개 자료, 둘 다 켜짐: 사내 모델
 공개 자료, 사내 모델 꺼짐: 싼 모델
 고객 정보, 둘 다 켜짐: 사내 모델
 고객 정보, 사내 모델 꺼짐: 사람에게

@@ -21,7 +21,9 @@ def accounts_server(
         """직원에게 시스템 권한을 준다."""
         token = get_access_token()
         if "access:grant" not in token.scopes:
-            raise ToolError("이 토큰에는 부여할 범위(access:grant)가 없음")
+            raise ToolError(
+                "이 토큰에는 권한을 부여할 범위(access:grant)가 없음"
+            )
         # 아직 실제로 바꾸지 않음. 누구인지는 뒤 실습에서 봄
         return f"통과(토큰의 주체: {token.subject})"
 

@@ -1,17 +1,17 @@
-appendix1: 57 passed in 26.68s
-appendix2: 126 passed in 1.49s
-appendix3: 37 passed in 8.86s
-appendix4: 167 passed in 24.57s
-ch00: 24 passed in 0.49s
-ch01: 48 passed in 1.12s
-ch02: 66 passed in 1.18s
-ch03: 100 passed in 9.38s
-ch04: 210 passed in 9.94s
-ch05: 256 passed in 13.98s
-ch06: 239 passed, 1 skipped in 10.48s
-ch07: 269 passed, 1 skipped in 25.30s
-ch08: 385 passed, 1 skipped in 79.45s (0:01:19)
-ch09: 560 passed, 2 skipped in 57.22s
-ch10: 712 passed, 2 skipped in 60.29s (0:01:00)
-ch11: 910 passed, 2 skipped in 68.18s (0:01:08)
-ch12: 1063 passed, 3 skipped in 72.27s (0:01:12)
+appendix1: 57 passed in 30.43s
+appendix2: 126 passed in 1.62s
+appendix3: 37 passed in 10.07s
+appendix4: 167 passed in 27.34s
+ch00: 24 passed in 0.53s
+ch01: 48 passed in 1.26s
+ch02: 66 passed in 1.36s
+ch03: 100 passed in 10.71s
+ch04: 210 passed in 12.07s
+ch05: 256 passed in 15.66s
+ch06: 246 passed, 1 skipped in 11.52s
+ch07: 276 passed, 1 skipped in 26.62s
+ch08: 396 passed, 1 skipped in 84.44s (0:01:24)
+ch09: 571 passed, 2 skipped in 61.64s (0:01:01)
+ch10: 723 passed, 2 skipped in 65.21s (0:01:05)
+ch11: 922 passed, 2 skipped in 71.60s (0:01:11)
+ch12: 1075 passed, 3 skipped in 74.86s (0:01:14)

@@ -207,7 +207,7 @@ c5 MO-3: 다시 보내지 않음: 보내는 중. 갔는지 확인 필요
     return f"{state.meta['run_id']}/{call.id}"
 ```
 - 명령: `uv run python _steps/1-wrong-key/wrong_key.py`
-- 달라진 결과: 둘째 묶음에서도 `협력사: 2번 MP-1017 200개`가 나옵니다. 모델이 같은 일을 다시 요청하면 요청 번호가 새로 생겨서, 협력사에는 다른 일로 보입니다. `uv run pytest -q tests/test_effects.py`는 `46 failed, 39 passed`다.
+- 달라진 결과: 둘째 묶음에서도 `협력사: 2번 MP-1017 200개`가 나옵니다. 모델이 같은 일을 다시 요청하면 요청 번호가 새로 생겨서, 협력사에는 다른 일로 보입니다. `uv run pytest -q tests/test_effects.py`는 `46 failed, 43 passed`다.
 - 되돌리기: `return f"{state.meta['request_id']}/{call.args.get('sku')}"`
 
 ### 2. 밀폐용기 묶음도 '모두 필요'로 바꾸기

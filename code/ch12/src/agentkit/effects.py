@@ -205,6 +205,7 @@ def resume_started(
                 done = None
             if done is None:
                 ask_person(log, key)
+            log.finish(key, "done", done)  # 아래는 적은 결과만 돌려줌
         return await inner(call, state)
 
     return dispatch

@@ -974,7 +974,7 @@
 "ch06/책의 명령/2": {
 "code": 0,
 "out": [
-"239 passed, 1 skipped in …s"
+"246 passed, 1 skipped in …s"
 ]
 },
 "ch06/책의 명령/3": {
@@ -1195,7 +1195,7 @@
 "ch07/책의 명령/2": {
 "code": 0,
 "out": [
-"269 passed, 1 skipped in …s"
+"276 passed, 1 skipped in …s"
 ]
 },
 "ch07/책의 명령/3": {
@@ -1227,7 +1227,7 @@
 "조회 범위 없음",
 "403 insufficient_scope: Required scope: access:read",
 "조회 범위만",
-"200 도구 오류: Error executing tool grant_access: 이 토큰에는 부여할 범위(access:grant)가 없음",
+"200 도구 오류: Error executing tool grant_access: 이 토큰에는 권한을 부여할 범위(access:grant)가 없음",
 "맞는 토큰",
 "200 됨: 통과(토큰의 주체: access-agent)",
 "",
@@ -1493,7 +1493,7 @@
 "ch08/책의 명령/2": {
 "code": 0,
 "out": [
-"385 passed, 1 skipped in …s"
+"396 passed, 1 skipped in …s"
 ]
 },
 "ch08/책의 명령/3": {
@@ -1810,7 +1810,7 @@
 "ch09/책의 명령/2": {
 "code": 0,
 "out": [
-"560 passed, 2 skipped in …s"
+"571 passed, 2 skipped in …s"
 ]
 },
 "ch09/책의 명령/3": {
@@ -2116,7 +2116,7 @@
 "ch10/책의 명령/2": {
 "code": 0,
 "out": [
-"712 passed, 2 skipped in …s"
+"723 passed, 2 skipped in …s"
 ]
 },
 "ch10/책의 명령/3": {
@@ -2478,7 +2478,7 @@
 "ch11/책의 명령/2": {
 "code": 0,
 "out": [
-"910 passed, 2 skipped in …s"
+"922 passed, 2 skipped in …s"
 ]
 },
 "ch11/책의 명령/3": {
@@ -2769,7 +2769,7 @@
 "ch12/책의 명령/2": {
 "code": 0,
 "out": [
-"1063 passed, 3 skipped in …s"
+"1075 passed, 3 skipped in …s"
 ]
 },
 "ch12/책의 명령/3": {

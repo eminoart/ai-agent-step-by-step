@@ -68,7 +68,7 @@ uv run python -m safe check</pre></div><div class="res"><div class="bar"><span>�
 <li><code>changed</code>는 <code>{계정 이름: 마지막으로 바꾼 날}</code>, <code>texts</code>는 에이전트가 읽을 수 있던 글의 목록, <code>cut_day</code>는 접근을 끊은 날입니다.</li>
 <li><code>texts</code>에 이름이 나온 계정만 봅니다. '비밀번호'라는 말은 따지지 않습니다.</li>
 <li>끊기 전에 바꾼 계정은 고릅니다. 끊은 날 바꾼 계정은 앞뒤를 모르므로 안전한 쪽을 정합니다.</li>
-<li>날짜는 <code>"2026-12-18"</code> 모양이라 그대로 비교하고, 이름은 <code>sorted</code>로 돌려줍니다.</li>
+<li>날짜는 <code>"2026-12-18"</code> 형식이라 그대로 비교하고, 이름은 <code>sorted</code>로 돌려줍니다.</li>
 </ul><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python practice/try_it.py</pre></div><p>처음에는 <code>7개 가운데 2개 맞음</code>이고, 다 채우면 7개가 맞습니다. 아래는 답입니다.</p><div class="src"><div class="bar"><span>python</span><button type="button">복사</button></div><pre>    picked = []
     for name, day in changed.items():
         seen = any(name in text for text in texts)

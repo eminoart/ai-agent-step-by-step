@@ -68,17 +68,21 @@ def test_key_is_the_same_shape_as_chapter_8():
             in source.read_text("utf-8"))
 
 
-def test_expiry_is_compared_as_text(tmp_path):
-    """한국 시간으로 적은 기한은 이미 지났는데도 쓸 수 있다."""
+@pytest.mark.parametrize("ends, usable", [
+    ("2026-12-22T19:00:00+09:00", False),  # 세계 표준시 10시. 이미 지남
+    ("2026-12-22T19:30:00+09:00", False),  # 정확히 지금
+    ("2026-12-22T20:00:00+09:00", True),
+    ("2026-12-22T11:00:00Z", True),  # 자바 Instant가 적는 모양
+])
+def test_expiry_is_compared_as_time(tmp_path, ends, usable):
+    """다른 언어가 자기 시간대로 적은 기한도 같은 순간으로 본다."""
     now = datetime(2026, 12, 22, 10, 30, tzinfo=UTC)
     db = sqlite3.connect(tmp_path / "agent.db")
     desk = ApprovalDesk(db, now=lambda: now)
     call = ToolCall(id="c1", name="refund", args={})
     number = desk.ask(call, "refund-R-01", "2026-12-01", "까닭")
-    # 10시(세계 표준시)에 끝난 기한을 다른 서버가 한국 시간으로 적음
-    db.execute("UPDATE approvals SET expires_at = ?",
-               ["2026-12-22T19:00:00+09:00"])
-    assert desk.decide(number, True, "E101")
+    db.execute("UPDATE approvals SET expires_at = ?", [ends])
+    assert desk.decide(number, True, "E101") is usable
 
 
 @pytest.mark.skipif(not VECTORS["typescript"][1].exists(),

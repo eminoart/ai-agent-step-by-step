@@ -2,9 +2,10 @@
 
 import asyncio
 import sys
-from datetime import timedelta
+from datetime import timedelta, timezone
 
 import pytest
+from pydantic import ValidationError
 
 from agentkit.approval import ApprovalDesk, approval_by, utc_now
 from agentkit.approve import main as approve_command
@@ -96,6 +97,57 @@ async def test_expired_approval_is_asked_again(office):
         await go(approve)
     clock.time += timedelta(hours=4)
     assert not desk.decide(2, approved=True, by="E103")
+    assert done == []
+
+
+def write_deadline(desk, clock, form):
+    """남은 시간은 1분 그대로 두고 적는 모양만 바꾼다."""
+    end = clock.time + timedelta(minutes=1)
+    if form == "시간대 없음":
+        text = end.replace(tzinfo=None).isoformat()
+    else:
+        zone = timezone(timedelta(hours=int(form)))
+        text = end.astimezone(zone).isoformat()
+    desk.db.execute("UPDATE approvals SET expires_at = ?", [text])
+
+
+@pytest.mark.parametrize("form", ["9", "0", "-5"])
+async def test_deadline_is_the_same_moment_in_any_zone(office, form):
+    """글자로 견주면 +9는 지나도 살아 있고 -5는 남아도 끝난다."""
+    desk, clock, done, approve = office
+    await ask_and_approve(office)
+    write_deadline(desk, clock, form)
+    clock.time += timedelta(minutes=1)  # 정확히 끝나는 때부터 쓸 수 없음
+    assert not desk.use(desk.tickets()[0])
+    clock.time -= timedelta(microseconds=1)
+    assert (await go(approve)).text == "됨"
+    assert done == [GOOD]
+
+
+@pytest.mark.parametrize("form", ["9", "0", "-5"])
+async def test_answer_is_refused_from_the_deadline(office, form):
+    desk, clock, _, approve = office
+    with pytest.raises(StopRun):
+        await go(approve)
+    write_deadline(desk, clock, form)
+    clock.time += timedelta(minutes=1)
+    assert not desk.decide(1, approved=True, by="E103")
+    clock.time -= timedelta(microseconds=1)
+    assert desk.decide(1, approved=True, by="E103")
+
+
+async def test_deadline_without_a_zone_is_refused(office):
+    """어느 나라의 시각인지 모르면 읽지 않는다. 승인도 실행도 하지 않는다."""
+    desk, clock, done, approve = office
+    await ask_and_approve(office)
+    ticket = desk.tickets()[0]
+    write_deadline(desk, clock, "시간대 없음")
+    for act in (lambda: desk.decide(1, True, "E103"),
+                lambda: desk.use(ticket)):
+        with pytest.raises(ValidationError, match="timezone"):
+            act()
+    with pytest.raises(ValidationError, match="timezone"):
+        await go(approve)
     assert done == []
 
 

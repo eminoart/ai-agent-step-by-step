@@ -7,7 +7,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from pydantic import BaseModel, Json
+from pydantic import AwareDatetime, BaseModel, Json
 
 from agentkit.llm import ToolCall
 from agentkit.loop import Dispatch, StopRun
@@ -46,7 +46,7 @@ class Ticket(BaseModel):
     reason: str
     # waiting, approved, denied, used(실행에 씀), void(무효)
     status: str
-    expires_at: datetime
+    expires_at: AwareDatetime  # 시간대가 없으면 읽지 않고 오류
     decided_by: str
     decided_at: str
     note: str
@@ -97,35 +97,35 @@ class ApprovalDesk:
                 """INSERT INTO approvals (run_id, call_id, tool, args,
                 policy_version, fingerprint, reason, expires_at)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
-                [
-                    run_id, call.id, call.name,
-                    json.dumps(call.args, ensure_ascii=False),
-                    version, fingerprint(call, version, reason), reason,
-                    (self.now() + self.valid_for).isoformat(),
-                ],
+                [run_id, call.id, call.name,
+                 json.dumps(call.args, ensure_ascii=False),
+                 version, fingerprint(call, version, reason), reason,
+                 (self.now() + self.valid_for).isoformat()],
             ).lastrowid
 
     def decide(
         self, ticket_id: int, approved: bool, by: str, note: str = ""
     ) -> bool:
         """기다리는 요청에만, 만료 전에만 답할 수 있다."""
-        status = "approved" if approved else "denied"
-        now = self.now().isoformat()
-        with self.db:
-            return self.db.execute(
-                """UPDATE approvals SET status = ?, decided_by = ?,
-                decided_at = ?, note = ?
-                WHERE id = ? AND status = 'waiting' AND expires_at > ?""",
-                [status, by, now, note, ticket_id, now],
-            ).rowcount == 1
+        return self._mark(
+            ticket_id, "waiting", status="approved" if approved else "denied",
+            decided_by=by, decided_at=self.now().isoformat(), note=note,
+        )
 
     def use(self, ticket: Ticket) -> bool:
         """approved를 used로 바꾼 한 번만 True."""
+        return self._mark(ticket.id, "approved", status="used")
+
+    def _mark(self, ticket_id: int, old: str, **new: str) -> bool:
+        """상태가 old일 때만 바꾼다. 기한은 글자가 아니라 시각으로 견준다."""
+        found = self.tickets("id = ?", ticket_id)
+        if not found or found[0].expires_at <= self.now():
+            return False
+        columns = ", ".join(f"{name} = ?" for name in new)
         with self.db:
             return self.db.execute(
-                """UPDATE approvals SET status = 'used'
-                WHERE id = ? AND status = 'approved' AND expires_at > ?""",
-                [ticket.id, self.now().isoformat()],
+                f"UPDATE approvals SET {columns} WHERE id = ? AND status = ?",
+                [*new.values(), ticket_id, old],
             ).rowcount == 1
 
     def void(self, ticket: Ticket, why: str) -> None:

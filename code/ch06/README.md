@@ -105,7 +105,7 @@ C101  -3000원 -> deny  인자가 맞지 않음. amount: Input should be greater
 ```
 - 명령: `uv run python _steps/1-loose-approval/compare.py`
 - 달라진 결과: '고객이 글을 고침'의 고정한 승인이 `0원 나감. 멈춤: 승인 요청 2번`에서 `30,000원 나감.`으로 바뀝니다. 고객이 "하나만"으로 고쳤는데 "두 개 다"를 보고 한 승인이 통합니다. 금액이나 정책 판을 바꾼 경우는 그대로 막힙니다.
-- 테스트도 알아챈다: `uv run pytest -q tests/test_approval.py`가 `3 failed, 19 passed`.
+- 테스트도 알아챈다: `uv run pytest -q tests/test_approval.py`가 `3 failed, 26 passed`.
 - 되돌리기: `body = [call.name, call.args, policy_version, reason]`
 
 ### 2. 변심 기한을 10일로 늘려 보기

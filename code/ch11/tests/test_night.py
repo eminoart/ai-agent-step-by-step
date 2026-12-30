@@ -408,6 +408,30 @@ async def test_broken_audit_still_wakes_and_can_go_on(night, capsys):
     assert calls(night)[-1] == ("N-08", "E105", "night-agent", None)
 
 
+async def test_done_but_not_written_is_not_done_twice(night, capsys):
+    """한 뒤의 기록만 실패. 한 일은 남고, '시작'만 적힌 채 밤이 멈춘다."""
+    real = night.audit.add
+
+    def fail_after(run_id, actor, action, target, result, approved_by=""):
+        if (action, result) == ("page_oncall", "함"):
+            raise sqlite3.OperationalError("disk full")
+        real(run_id, actor, action, target, result, approved_by)
+
+    def model(state):
+        turns = [[label("출고")], [PAGE], "끝"]
+        return ScriptedLLM(*turns[state.model_calls:])
+
+    night.audit.add = fail_after
+    stopped = await run_night(night, one(night, "N-08"), model)
+    assert stopped.startswith("crashed: OperationalError")
+    last = night.audit.rows()[-2]  # 마지막 줄은 코드가 부른 알림
+    assert (last["action"], last["result"]) == ("page_oncall", "시작")
+    night.audit.add = real
+    assert await run_night(night, one(night, "N-08"), model) == ""
+    rows = night.db.execute("SELECT kind FROM calls WHERE report_id = 'N-08'")
+    assert sorted(row["kind"] for row in rows) == ["신고", "알림"]
+
+
 async def test_program_error_wakes_a_person_without_its_words(
     night, monkeypatch
 ):

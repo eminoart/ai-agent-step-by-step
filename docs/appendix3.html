@@ -20,7 +20,7 @@ uv run python -m mulpure.refund_web</pre></div></section><section id="s2"><h2><l
 환불하지 않았습니다. 담당자가 거절함: 고객은 두 묶음만 돌려보낸다고 함. 같은 요청은 다시 하지 말 것
 결론: 환불 안 함</pre></div><p>확인했으면 화면과 작업자를 Ctrl+C로 끕니다.</p></section><section id="s3"><h2><label><input type="checkbox" id="appendix3-3"> <span>작업자가 도중에 꺼진 경우</span></label></h2><p>작업자를 일부러 끄고, 기한이 지나도록 시계를 6분 돌려 다시 띄웁니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python _steps/1-crash/crash.py</pre></div><p>셋째 줄에서는 <strong>환불한 금액이 0원이어도 바로 승인을 무효로 하지 않습니다.</strong> 느린 작업자가 살아 있으면 조금 뒤에 환불하므로 두 번 나갈 수 있습니다. 앞의 작업자가 꺼졌는지 먼저 보고, 6장처럼 결제사를 확인한 뒤 무효로 합니다. 그러면 작업자가 새로 승인을 요청합니다. 번호는 화면에서 '멈춤. 결제 기록을 사람이 확인'이라고 뜬 줄에 있습니다. <code>crash.py</code>는 임시 폴더를 쓰고 지우므로 지금은 실행하지 않습니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python -m agentkit.approve &lt;멈춘 번호&gt; --void &quot;환불되지 않음&quot; --by E103 --checked</pre></div></section><section id="s4"><h2><label><input type="checkbox" id="appendix3-4"> <span>직접 써 보기: 사번별 승인 한도</span></label> <span class="tag">직접 고치기</span></h2><p><code>src/mulpure/my_rule.py</code>를 새로 만들고, 승인해도 되면 <code>True</code>를 돌려주는 <code>my_rule(employee, ticket)</code>을 씁니다.</p><ul>
 <li>E103은 100,000원, E101은 1,000,000원까지 승인합니다. 다른 사번은 승인하지 못합니다.</li>
-<li>사번은 <code>employee["employee_id"]</code>, 금액은 <code>ticket.args["amount"]</code>에 있습니다. 금액은 글자로 올 수도 있습니다.</li>
+<li>사번은 <code>employee["employee_id"]</code>, 금액은 <code>ticket.args["amount"]</code>에 있습니다. 금액은 문자열로 올 수도 있습니다.</li>
 </ul><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python _steps/2-amount-limit/try_my_rule.py</pre></div><p>요청은 78,000원과 284,000원입니다. 이렇게 나오면 맞습니다.</p><div class="res"><div class="bar"><span>책의 결과</span></div><pre>E104: 보이는 요청 없음
   1번 승인을 보냄: 서버가 거절함
   2번 승인을 보냄: 서버가 거절함
@@ -45,7 +45,7 @@ uv run python connect.py spring</pre></div><p>30초쯤 걸리고, 이렇게 나�
   맞는 요청: done
 ...
   서버 장애: server_error
-  답이 없음: server_error</pre></div><p><code>--sdk-errors</code>로 장애 처리를 SDK에 맡깁니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python connect.py spring --sdk-errors</pre></div></section><section id="s6"><h2><label><input type="checkbox" id="appendix3-6"> <span>스프링 서버의 환불 도구</span></label></h2><p>같은 <code>check</code> 폴더에서 칩니다. <code>--lose cut</code>은 서버가 환불을 저장한 직후 답을 끊습니다. 다시 하려면 <code>reset</code>부터 합니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python refund.py reset
+  답이 없음: server_error</pre></div><p><code>--sdk-errors</code>로 장애 처리를 SDK에 맡깁니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python connect.py spring --sdk-errors</pre></div></section><section id="s6"><h2><label><input type="checkbox" id="appendix3-6"> <span>스프링 서버의 환불 도구</span></label></h2><p>같은 <code>check</code> 폴더에서 실행합니다. <code>--lose cut</code>은 서버가 환불을 저장한 직후 답을 끊습니다. 다시 하려면 <code>reset</code>부터 합니다.</p><div class="cmd"><div class="bar"><span>터미널</span><button type="button">복사</button></div><pre>uv run python refund.py reset
 uv run python refund.py start R-01
 uv run python -m agentkit.approve 1 --yes --by E103
 uv run python refund.py resume R-01 --lose cut

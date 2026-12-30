@@ -10,7 +10,8 @@ import pytest
 
 from agentkit.approval import ApprovalDesk
 from agentkit.effects import (
-    NoAnswer, StepLog, idempotency_key, need_key, run_once, undo_all
+    NoAnswer, StepLog, idempotency_key, need_key, resume_started, run_once,
+    undo_all
 )
 from agentkit.fake import ScriptedLLM
 from agentkit.llm import ToolCall
@@ -123,6 +124,30 @@ async def test_stops_for_a_person_when_unknown(log, can_find):
     receiver.done, receiver.can_find, sent = ["묶음/a"], True, receiver.sent
     assert (await once(receiver, log)(pay(), STATE)).text == "접수"
     assert receiver.sent == sent
+
+
+@pytest.mark.parametrize("second", [None, NoAnswer()])
+@pytest.mark.parametrize("call", [pay(), pay(count=5)])
+async def test_found_result_is_used_without_asking_twice(log, second, call):
+    """승인이 끝난 일은, 둘째 조회가 어긋나도 새로 보내지 않는다."""
+    receiver, answers = Receiver(), ["접수", second]
+
+    async def find(key):
+        answer = answers.pop(0)
+        if isinstance(answer, NoAnswer):
+            raise answer
+        return answer
+
+    log.start("묶음/a", pay(), "r1")  # 시작만 적고 꺼짐
+    inner = run_once(receiver.dispatch, log, KEYS, find, pause=0)
+    run = resume_started(inner, log, KEYS, find, inner, lambda *_: False)
+    result = await run(call, STATE)
+    assert receiver.sent == 0
+    assert log.get("묶음/a").status == "done"
+    if call == pay():
+        assert result == ToolResult(text="접수")
+    else:  # 적어 둔 것과 수량이 다름
+        assert result.is_error and "다른 내용" in result.text
 
 
 async def test_record_exists_before_sending(log):
